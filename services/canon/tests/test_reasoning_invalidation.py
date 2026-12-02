@@ -9,7 +9,7 @@ from canon.db import Conn
 from canon.reasoning.engine import evaluate
 from canon.reasoning.transition import evaluate_across
 from tests.reasoning_support import _plain_duty, _scope, _with
-from tests.test_annotation import LAW, _doc, _duty, _limit
+from tests.test_annotation import BEFORE, LAW, _doc, _duty, _duty_condition, _limit
 from tests.test_import import _scalar
 from tests.test_incremental import _articles, _first, _law_id, _law_v1, _law_v2, _next
 
@@ -141,6 +141,24 @@ def test_an_invalidated_limit_is_reported_and_new_text_is_not_affected(
     assert amended.verdicts[duty] == "violation"  # 90 > 80，新文字不受裁判影響
     assert amended.limit_sources == {condition: new}
     assert amended.invalidated == ()
+
+
+def test_a_delegated_limit_that_cannot_be_resolved_is_reported_not_guessed(
+    conn: Conn, tmp_path: Path
+) -> None:
+    """授權條文沒有已確認的限值：要件未知並標 unresolved_delegation，不猜值、不冒充失效或缺事實。"""
+    _first(conn, tmp_path, _law_v1())
+    duty = load(conn, _doc(_duty())).ids["duty"]  # 義務委由第 2 條；第 2 條沒有任何限值陳述
+    condition = _duty_condition(conn)
+
+    unresolved = evaluate(conn, BEFORE, {"discharging": 1, "cod": 150})
+
+    assert unresolved.verdicts[duty] == "undetermined"  # 150 看似超標，沒有限值就不下結論
+    assert ("unresolved_delegation", condition) in unresolved.problems
+    assert ("invalidated_delegation", condition) not in unresolved.problems
+    assert condition not in unresolved.limit_sources
+    assert unresolved.missing == ()  # 解析失敗是授權的問題，不是案件缺了事實
+    assert unresolved.invalidated == ()
 
 
 def test_the_lapse_day_is_a_change_of_law(conn: Conn, tmp_path: Path) -> None:
