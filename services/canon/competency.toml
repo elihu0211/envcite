@@ -140,15 +140,36 @@ test = ["tests/test_reasoning.py::test_belonging_follows_the_statutory_definitio
 
 [[question]]
 id = "D1"
-status = "design_only"
+status = "answerable"
+rpc = ["ReasoningService.Evaluate"]
+field = ["EvaluateRequest.disposition_audit", "DispositionCitation.role", "DispositionCitation.in_force", "DispositionAuditResult.d1_citations_complete", "Outcome.disposition_audit"]
+test = [
+  "tests/test_legal_ontology_scoring.py::test_disposition_audit_d1_d2_d3_and_db_matrix_roundtrip",
+  "tests/test_legal_ontology_scoring.py::test_reasoning_codec_roundtrips_new_proto_fields",
+  "tests/test_legal_ontology_scoring.py::test_each_free_string_field_of_the_audit_is_checked",
+]
 
 [[question]]
 id = "D2"
-status = "design_only"
+status = "partial"
+rpc = ["ReasoningService.Evaluate"]
+field = ["DispositionElement.element_name", "DispositionElement.tier", "DispositionElement.fact_summary", "DispositionElement.evidence_kind", "DispositionElement.contradicted", "DispositionAuditResult.d2_evidence_grounded", "Outcome.disposition_audit"]
+test = [
+  "tests/test_legal_ontology_scoring.py::test_disposition_audit_d1_d2_d3_and_db_matrix_roundtrip",
+  "tests/test_legal_ontology_scoring.py::test_reasoning_codec_roundtrips_new_proto_fields",
+  "tests/test_legal_ontology_scoring.py::test_an_unknown_evidence_kind_is_refused_not_counted_as_evidence",
+]
 
 [[question]]
 id = "D3"
-status = "design_only"
+status = "partial"
+db = ["scoring.penalty_matrix", "scoring.matrix_factor"]
+rpc = ["ReasoningService.Evaluate"]
+field = ["ScoringInput.active_benefit", "ScoringInput.passive_benefit", "FactorApplied.factor_role", "ScoringResult.clamped_min", "ScoringResult.clamped_max", "DispositionAuditInput.stated_fine", "DispositionAuditResult.d3_defense_and_bounds_valid", "Outcome.scoring_results"]
+test = [
+  "tests/test_legal_ontology_scoring.py::test_disposition_audit_d1_d2_d3_and_db_matrix_roundtrip",
+  "tests/test_legal_ontology_scoring.py::test_scoring_models_water_air_waste_construction_and_lecture",
+]
 
 [[question]]
 id = "E1"
