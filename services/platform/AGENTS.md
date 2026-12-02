@@ -30,7 +30,7 @@
 - **Data Protection 金鑰**：存於 `TenancyDbContext`（早於租戶解析載入；產生 OpenAPI 時不註冊）。預設明文 XML；成對設定 `Platform:DataProtection:CertificatePath` 與 `CertificatePassword`（密碼只經環境變數）時以憑證加密新金鑰，所有副本須用同一張憑證。
 - **中介層承重順序**：`UseAuthentication` → `UseMultiTenant` → `UseAuthorization` → `UseRateLimiter`。`MultiTenantDbContext` 不得在租戶解析前解析。
 - **跨租戶與無環境租戶操作（`TenantScopes.InAsync`）**：於 `Data` 開設獨立 DI scope 並綁定目標租戶（一個操作一個 `DbContext`）。委派內以 `scope.Get<T>()` 取服務、`scope.CreateDb()` 取 `PlatformDbContext`；禁止手寫 `CreateAsyncScope`、傳出 `TenantScope` 或於其他 async 輔助方法綁定（`AsyncLocal` 返回即遺失）。由 `TenantScopesTests` 守門。
-- **Blazor Server 電路**：為有狀態 SignalR 連線，多副本須設定入口 session affinity（部署庫）或外部 backplane。
+- **Blazor Server 電路**：為有狀態 SignalR 連線，電路狀態只在建立它的程序記憶體。部署庫不設 session affinity 與 backplane：斷線重連落到別的副本時整頁重載；登入 cookie 與 antiforgery 金鑰存在資料庫，不會被登出（部署庫決策紀錄〈Blazor session affinity 不設〉）。
 
 ### 介面與測試策略
 
