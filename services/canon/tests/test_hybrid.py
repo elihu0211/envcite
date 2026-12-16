@@ -9,6 +9,7 @@ from typing import Any
 
 import httpx
 import pytest
+from psycopg.conninfo import make_conninfo
 
 from canon import projection
 from canon.db import Conn
@@ -22,6 +23,7 @@ from canon.embedding import (
 )
 from canon.net import USER_AGENT
 from canon.store.canon_store import CanonStore
+from canon.store.retrieval import SEARCH_POOL
 from canon.vocabulary import Fixed, Vocabulary, serving
 from envcite_jobkit import EndpointError, ExitCode, FatalError, ItemError, Policy
 from envcite_segmenter import Segmenter
@@ -156,6 +158,51 @@ def test_without_a_query_vector_only_the_words_count(conn: Conn, tmp_path: Path,
     hits = _search(dsn, "噪音", None)
 
     assert [(n, s is None) for n, _, s in hits] == [("2", True)]
+
+
+class Spread(FakeEmbedder):
+    """每段文字一個互不相同、彼此都很近的向量：HNSW 才把它們當成各自的節點。"""
+
+    def __init__(self) -> None:
+        super().__init__("fake-spread")
+        self.axes: dict[str, int] = {}
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        out = []
+        for text in texts:
+            v = [0.0] * DIMENSION
+            v[0] = 1.0
+            v[self.axes.setdefault(text, len(self.axes) + 1)] = 0.1
+            out.append(v)
+        return out
+
+
+def test_the_semantic_arm_fills_its_pool_beyond_the_default_ef_search(
+    conn: Conn, tmp_path: Path, dsn: str
+) -> None:
+    """pgvector 一次最多回 `hnsw.ef_search`（預設 40）列：服務要自己要到候選池那麼多。"""
+    texts = [f"第{i}類設備應定期檢查" for i in range(SEARCH_POOL + 10)]
+    _first(conn, tmp_path, _law_v1(LawArticles=_articles(*texts)))
+    embedder = Spread()
+    projection.rebuild(conn, embedder)
+    # 幾十列時規劃器會改用循序掃描（回全部列），pgvector 1.0.0 起預設的 iterative scan 也會
+    # 補足列數；兩者都關掉，量到的才是服務要了多少。
+    forced = make_conninfo(
+        dsn, options="-c enable_seqscan=off -c enable_sort=off -c hnsw.iterative_scan=off"
+    )
+
+    with CanonStore.from_dsn(forced) as store:
+        segmenter = serving(store.retrieval).segmenter
+        hits = store.retrieval.search(
+            segmenter.to_tsvector_input("聲響"),
+            tokenizer=segmenter.tokenizer_id,
+            as_of=ON,
+            limit=SEARCH_POOL,
+            embedding=embedder.embed(["聲響"])[0],
+            model=embedder.model,
+        )
+
+    assert len(hits) == SEARCH_POOL
 
 
 def test_a_failing_embedder_does_not_fail_the_search(store: CanonStore) -> None:
