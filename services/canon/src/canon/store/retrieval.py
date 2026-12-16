@@ -272,7 +272,6 @@ class RetrievalRepository:
         timeout: float | None = None,
     ) -> list[SearchHit]:
         with self._connections.read_connection(timeout=timeout) as conn:
-            set_ef_search(conn, near_rows(SEARCH_POOL))
             return fetch(
                 conn,
                 _SEARCH,
