@@ -44,7 +44,7 @@ from canon.embedding import to_sql
 from canon.settings import DatabaseSettings, ModelsSettings, load
 from canon.store.canon_store import CanonStore
 from canon.store.records import LANGUAGE
-from canon.store.retrieval import SEARCH_POOL
+from canon.store.retrieval import SEARCH_POOL, near_rows, set_ef_search
 from canon.verification import config
 from canon.vocabulary import serving
 
@@ -167,8 +167,12 @@ def collect(
     model: str,
     pools: Sequence[int],
     laws: Sequence[str],
+    ef_search: int | None = None,
 ) -> dict[int, dict[str, list[Hit]]]:
-    """一題在每個候選池下的字面臂、語意臂與服務融合後的清單。"""
+    """一題在每個候選池下的字面臂、語意臂與服務融合後的清單。
+
+    `ef_search` 省略時，各候選池照服務的規則設 `hnsw.ef_search`（`near_rows`）。
+    """
     resources: list[int] | None = None
     if laws:
         row = conn.execute(
@@ -190,6 +194,7 @@ def collect(
         **common,
     )
     for pool in pools:
+        set_ef_search(conn, ef_search or near_rows(pool))
         scope = resources
         fused = arm_rows(
             conn, terms=terms, embedding_sql=embedding_sql, pool=pool, resources=scope, **common
@@ -250,10 +255,6 @@ def cmd_arms(args: argparse.Namespace) -> None:
     pools = tuple(args.pools)
     with psycopg.connect(db.dsn) as c:
         snaps = gre.snapshots(c)
-        c.execute("SELECT '[1]'::vector")  # 載入 pgvector，hnsw.* 設定才存在
-        ef_row = c.execute("SELECT current_setting('hnsw.ef_search')").fetchone()
-        assert ef_row is not None
-        ef_default = ef_row[0]
         gre.require_snapshots(qrels_doc, snaps)
         counts = gre.corpus_counts(c)
     runs: dict[str, dict[str, dict[str, list[list[Any]]]]] = {
@@ -263,9 +264,6 @@ def cmd_arms(args: argparse.Namespace) -> None:
     probe: dict[str, Any] = {}
     with CanonStore.from_dsn(db.dsn) as store, psycopg.connect(db.dsn) as conn:
         conn.read_only = True
-        if args.ef_search is not None:
-            conn.execute("SELECT '[1]'::vector")
-            conn.execute("SELECT set_config('hnsw.ef_search', %s, false)", (str(args.ef_search),))
         segmenter = serving(store.retrieval).segmenter
         law_names = store.retrieval.law_names()
         for done, r in enumerate(rows, 1):
@@ -275,7 +273,8 @@ def cmd_arms(args: argparse.Namespace) -> None:
             vector = embedder.embed([r.question])[0]
             laws = law_names.find(r.question)
             if not probe:
-                probe = near_probe(conn, to_sql(vector), embedder.model, 4 * max(pools))
+                set_ef_search(conn, args.ef_search or near_rows(max(pools)))
+                probe = near_probe(conn, to_sql(vector), embedder.model, near_rows(max(pools)))
             got = collect(
                 conn,
                 terms=terms,
@@ -285,6 +284,7 @@ def cmd_arms(args: argparse.Namespace) -> None:
                 model=embedder.model,
                 pools=pools,
                 laws=laws,
+                ef_search=args.ef_search,
             )
             if args.ef_search is None and SEARCH_POOL in pools:
                 service = [
@@ -323,8 +323,9 @@ def cmd_arms(args: argparse.Namespace) -> None:
                 "embedding_model": embedder.model,
                 "law_names": True,
                 "pools": list(pools),
-                #: 近鄰搜尋一次最多回的段落數（pgvector 的 hnsw.ef_search）；None 為伺服器的設定。
-                "hnsw_ef_search": args.ef_search if args.ef_search is not None else int(ef_default),
+                #: 服務現行候選池的 hnsw.ef_search（近鄰搜尋一次最多回的段落數）；其他候選池照
+                #: 同一規則（`near_rows`）。指定 --ef-search 時所有候選池都用該值。
+                "hnsw_ef_search": args.ef_search or near_rows(SEARCH_POOL),
                 "hnsw_ef_search_is_service_setting": args.ef_search is None,
                 "near_probe": probe,
             },
@@ -660,8 +661,7 @@ def main() -> None:
     a.add_argument(
         "--ef-search",
         type=int,
-        help="近鄰搜尋的 hnsw.ef_search；省略為資料庫現行設定（服務所用）。"
-        "設得比候選池大，語意臂才取得到候選池那麼多條",
+        help="近鄰搜尋的 hnsw.ef_search；省略為服務的規則（各候選池取它的四倍）",
     )
     a.add_argument("--out", type=Path, required=True)
     g = sub.add_parser("grid", help="離線融合各 (P, k)，算指標並與基準檢定")

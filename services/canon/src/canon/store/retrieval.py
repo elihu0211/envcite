@@ -3,7 +3,7 @@
 from collections.abc import Sequence
 from typing import NamedTuple
 
-from canon.db import fetch, fetch_one
+from canon.db import Conn, fetch, fetch_one
 from canon.embedding import to_sql
 from canon.law_names import LawNames
 from canon.store.params import as_of_param, expiry, time_left
@@ -71,6 +71,20 @@ _GUIDANCE = """
 #: 每一臂的候選池（條數）。融合前各取這麼多；取 `limit` 上限的數倍。
 #: 改它要用 `tools/golden_retrieval_eval.py` 在開發集量過。
 SEARCH_POOL = 50
+
+
+def near_rows(pool: int) -> int:
+    """`search_hybrid` 的語意臂向 HNSW 要的段落數：它的 `LIMIT p_pool * 4`，版本與效力在其後過濾。
+
+    pgvector 一次最多回 `hnsw.ef_search`（預設 40）列，`LIMIT` 再大也一樣，所以查詢前要把它
+    設到這個數。
+    """
+    return pool * 4
+
+
+def set_ef_search(conn: Conn, rows: int) -> None:
+    """讓本交易的 HNSW 近鄰搜尋回得出 `rows` 列（pgvector 上限 1000）。"""
+    conn.execute("SELECT set_config('hnsw.ef_search', %s, true)", (str(rows),))
 
 
 class _TokenizerRow(NamedTuple):
@@ -258,6 +272,7 @@ class RetrievalRepository:
         timeout: float | None = None,
     ) -> list[SearchHit]:
         with self._connections.read_connection(timeout=timeout) as conn:
+            set_ef_search(conn, near_rows(SEARCH_POOL))
             return fetch(
                 conn,
                 _SEARCH,
