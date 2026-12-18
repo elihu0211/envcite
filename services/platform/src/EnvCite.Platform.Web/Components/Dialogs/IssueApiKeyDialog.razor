@@ -13,7 +13,7 @@
         else
         {
             <MudAlert Severity="Severity.Warning" Class="mb-3" role="status">
-                @L["這是唯一一次能看到完整的 key。關閉後只剩前綴，無法再取回；弄丟只能撤銷後重發。"]
+                @L["這是唯一一次能看到完整的 key。關閉後只剩前綴，無法再取回；遺失時只能撤銷後重發。"]
             </MudAlert>
             <MudTextField T="string" Value="@_issued.Key" ReadOnly="true" Label="API key" Variant="Variant.Outlined"
                           Class="ep-mono" Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.ContentCopy"
