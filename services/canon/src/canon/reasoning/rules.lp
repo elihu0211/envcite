@@ -272,7 +272,8 @@ justify(necessity) :- yes("ap_necessity"), not yes("ap_necessity_excessive").
 
 % 第三階：阻卻責任事由（§§7–9、期待可能性）— 行為仍屬不法，但免予非難（excuse）
 % 第 8 條但書不在這裡：不知法規不阻卻責任，只是法律效果層次「得減輕或免除」的裁量（見 discretion）。
-% 原因自由行為（§9 V）：因故意或過失自行招致者（ap_self_induced），不適用 §9 減免。
+% 原因自由行為（§9 V）：因故意或過失自行招致者（ap_self_induced），不適用「前二項」，即 §9 III、IV 的心智缺陷；
+% §9 I、II 的年齡不受影響。
 excuse(no_fault) :- no("ap_intent"), no("ap_negligence"), not yes("ap_agent_fault").
 excuse(no_fault) :- intent_negated_by_mistake, not yes("ap_negligence"), not yes("ap_agent_fault").
 excuse(under_fourteen) :- fact("ap_age",V), V < 14000.
@@ -316,8 +317,7 @@ barred(P,criminal_priority) :- open(P), criminal_first, sanction(P,_,fine,_,_).
 barred(P,criminal_priority) :- open(P), criminal_first, sanction(P,_,confiscation,_,_), yes("ap_court_confiscated").
 barred(P,within_cure_period) :- open(P), within_cure_grace_period, trigger(P,_,order_lapsed).
 active(P) :- open(P), not withheld, not blocked(P).
-mitigation(P,youth) :- active(P), fact("ap_age",V), V >= 14000, V < 18000, no("ap_self_induced").
-mitigation(P,youth) :- active(P), fact("ap_age",V), V >= 14000, V < 18000, not yes("ap_self_induced"), not no("ap_self_induced").
+mitigation(P,youth) :- active(P), fact("ap_age",V), V >= 14000, V < 18000.
 mitigation(P,reduced_capacity) :- active(P), yes("ap_capacity_reduced"), no("ap_self_induced").
 mitigation(P,ignorance) :- active(P), ignorant.
 mitigation(P,excessive_defense) :- active(P), yes("ap_self_defense"), yes("ap_defense_excessive").
