@@ -56,6 +56,14 @@ def test_the_general_part_blocks_punishment_and_leaves_the_duty(conn: Conn, tmp_
     assert youth.penalties[0].conditional is False
     assert (fine, "youth") in youth.general.mitigation
 
+    # 第 9 條第 5 項的「前二項」是第 3、4 項：自行招致只排除心智缺陷的減免，不動年齡的減輕。
+    for self_induced in (0, 1):
+        minor = run({"ap_intent": 1, "ap_age": 16, "ap_self_induced": self_induced})
+        assert (fine, "youth") in minor.general.mitigation
+    drunk_minor = run({"ap_intent": 1, "ap_age": 16, "ap_incapable": 1, "ap_self_induced": 1})
+    assert drunk_minor.general.unpunished == ()
+    assert (fine, "youth") in drunk_minor.general.mitigation
+
     assert (fine, "incapable") in run(
         {"ap_intent": 1, "ap_incapable": 1, "ap_self_induced": 0}
     ).general.unpunished
