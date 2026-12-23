@@ -165,10 +165,11 @@ def write(conn: Conn, pcode: str, annexes: list[Annex], *, prune: bool) -> str:
             "  FROM corpus.provision_version AS v"
             "  JOIN corpus.provision AS p ON p.id = v.provision_id"
             " WHERE v.resource_id = %s AND v.superseded_at IS NULL AND p.provision_type = 'annex'"
-            # 舊版本結束後留下的、有終點的列是歷史，不是現行；
-            # 現行的是沒有終點（或起點未知）的那一列。
-            "   AND (v.force_period IS NULL OR upper_inf(v.force_period))",
-            (resource.id,),
+            # 舊版本結束後留下的、有終點的列是歷史，不是現行；現行的是最新版本的列（廢止的法規
+            # 有終點），或舊版本上仍沒有終點（或起點未知）的那一列。兩者同時在，取最新版本的。
+            "   AND (v.expression_id = %s OR v.force_period IS NULL OR upper_inf(v.force_period))"
+            " ORDER BY v.expression_id = %s",
+            (resource.id, reference.expression, reference.expression),
             _Current,
         )
     }

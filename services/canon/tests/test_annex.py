@@ -11,7 +11,7 @@ from pypdf import PdfWriter
 from canon.db import Conn, fetch
 from canon.law import annex, articles
 from canon.law.annex import Annex
-from tests.test_incremental import _first, _law_id, _law_v1, _law_v2, _next
+from tests.test_incremental import V1, _first, _law_id, _law_v1, _law_v2, _next
 from tests.test_judgment_pdf import _pdf_with_text
 
 PCODE = "T0000001"
@@ -206,3 +206,26 @@ def test_a_new_law_version_moves_the_annex_to_it_and_the_old_one_ends_at_its_sta
     ended = [p for p in periods if p[2] and p[3] and p[1] is not None]
     assert ended, periods
     assert ended[0][1] == date(2020, 3, 1)  # 舊版本止於新版本的起點
+
+
+def test_the_annexes_of_a_repealed_law_are_found_again_although_their_period_has_ended(
+    conn: Conn, tmp_path: Path
+) -> None:
+    """廢止法規的現行版本有終點；重跑時要認得已寫過的附表，不能再寫一列與它重疊。"""
+    repeal = "\r\n3.中華民國一百十年一月十日總統令公布廢止"
+    _first(
+        conn,
+        tmp_path,
+        _law_v1(LawHistories=V1 + repeal, LawAbandonNote="廢", LawModifiedDate="20210110"),
+    )
+
+    assert annex.write(conn, PCODE, [Annex("annex_1", TEXT)], prune=True) == "written"
+    conn.commit()
+    assert annex.write(conn, PCODE, [Annex("annex_1", TEXT)], prune=True) == "unchanged"
+    assert annex.write(conn, PCODE, [Annex("annex_1", TEXT + " 更正")], prune=True) == "written"
+
+    assert conn.execute(
+        "SELECT v.content, upper_inf(v.force_period) FROM corpus.provision_version AS v"
+        "  JOIN corpus.provision AS p ON p.id = v.provision_id"
+        " WHERE p.path = 'annex_1' AND v.superseded_at IS NULL"
+    ).fetchall() == [(TEXT + " 更正", False)]
