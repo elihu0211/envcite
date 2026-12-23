@@ -21,9 +21,10 @@ from envcite_jobkit import ExitCode, Policy, RunStats, run
 POLICY = Policy(
     name="guidance",
     open_action="exit",
-    max_attempts=4,
-    backoff_base_seconds=2.0,
-    backoff_max_seconds=60.0,
+    # 來源站的 429／521 與讀取逾時以分鐘計；等待是 [0, 上限] 抖動，底數太小時幾次重試幾秒就用完。
+    max_attempts=6,
+    backoff_base_seconds=30.0,
+    backoff_max_seconds=600.0,
 )
 
 
