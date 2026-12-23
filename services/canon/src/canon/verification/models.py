@@ -11,8 +11,9 @@ import os
 import random
 import time
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Protocol, runtime_checkable
+from typing import Any, NamedTuple, Protocol, runtime_checkable
 
+import httpx2
 import openai
 
 from canon.net import USER_AGENT
@@ -130,6 +131,15 @@ class AnthropicModel:
         return "".join(b.text for b in message.content if b.type == "text")
 
 
+class Reply(NamedTuple):
+    """一次回應裡呼叫端用得到的部分。"""
+
+    content: str | None
+    usage: openai.types.CompletionUsage | None
+    #: 端點自報的模型名（閘道改用備援時與所問的不同）
+    model: str | None
+
+
 class ChatCompletionsModel:
     """OpenAI 相容的 Chat Completions 端點（以官方 `openai` SDK 實作）。
 
@@ -189,28 +199,30 @@ class ChatCompletionsModel:
 
         溫度固定為 0（`assert_distinct` 的別名檢查依賴它）；回應的用量累計進 `tokens`。
         """
-        completion = self._create(response_format=response_format, prompt=prompt)
-        if completion.usage is not None:
-            self.tokens["prompt"] += int(completion.usage.prompt_tokens or 0)
-            self.tokens["completion"] += int(completion.usage.completion_tokens or 0)
-        choices = completion.choices or []
-        content = choices[0].message.content if choices and choices[0].message else None
-        if not isinstance(content, str) or not content:
+        content, usage, _ = self._create(response_format=response_format, prompt=prompt)
+        if usage is not None:
+            self.tokens["prompt"] += int(usage.prompt_tokens or 0)
+            self.tokens["completion"] += int(usage.completion_tokens or 0)
+        if not content:
             raise ModelError(
                 f"{self.name}: empty content (a reasoning model may have used all max_tokens)"
             )
         return content
 
-    def _create(
-        self, *, prompt: str, response_format: Mapping[str, Any] | None
-    ) -> openai.types.chat.ChatCompletion:
-        """送出請求。端點問題（408／429／5xx 與連線失敗）退避重試，其餘狀態直接報。"""
+    def _create(self, *, prompt: str, response_format: Mapping[str, Any] | None) -> Reply:
+        """送出請求。端點問題（408／429／5xx 與連線失敗）退避重試。
+
+        一律要求串流：端點前的代理在一段時間內收不到任何位元組就回 524（Cloudflare 約兩分鐘），
+        長回答在非串流下每次都撞上。
+        """
         extra_headers = {"Authorization": openai.Omit()} if not self._api_key else None
         kwargs: dict[str, Any] = {
             "model": self.model_id,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": self.max_tokens,
             "temperature": 0,
+            "stream": True,
+            "stream_options": {"include_usage": True},
         }
         if response_format is not None:
             kwargs["response_format"] = dict(response_format)
@@ -218,10 +230,7 @@ class ChatCompletionsModel:
             kwargs["extra_headers"] = extra_headers
         for attempt in range(self.max_retries + 1):
             try:
-                completion = self._client.chat.completions.create(**kwargs)
-                if not isinstance(completion, openai.types.chat.ChatCompletion):
-                    raise ValueError("the reply is not a JSON object")
-                return completion
+                return self._read(self._client.chat.completions.create(**kwargs))
             except openai.APIStatusError as e:
                 detail = f"{self.name}: HTTP {e.status_code}: {e.response.content[:200]!r}"
                 retry_after = e.response.headers.get("Retry-After")
@@ -232,8 +241,8 @@ class ChatCompletionsModel:
                     raise ModelError(detail) from e
                 wait = self._wait(attempt, retry_after)
             except (
-                openai.APIConnectionError,
-                openai.APITimeoutError,
+                openai.APIError,  # 連線失敗、逾時，以及串流中途的錯誤事件
+                httpx2.HTTPError,  # 讀串流時斷線，SDK 不包裝
                 json.JSONDecodeError,
                 ValueError,
             ) as e:
@@ -242,6 +251,36 @@ class ChatCompletionsModel:
                 wait = self._wait(attempt, None)
             self._sleep(wait)
         raise AssertionError("unreachable")  # pragma: no cover
+
+    @staticmethod
+    def _read(
+        stream: openai.Stream[openai.types.chat.ChatCompletionChunk],
+    ) -> Reply:
+        """讀完一個回應；不理會 `stream` 的端點回整份 JSON，也照收。"""
+        with stream:
+            if "text/event-stream" not in stream.response.headers.get("content-type", ""):
+                body = json.loads(stream.response.read())
+                if not isinstance(body, dict):
+                    raise ValueError("the reply is not a JSON object")
+                reply = openai.types.chat.ChatCompletion.construct(**body)
+                first = reply.choices[0] if reply.choices else None
+                text = first.message.content if first and first.message else None
+                answer = text if isinstance(text, str) else None
+                return Reply(answer, reply.usage, getattr(reply, "model", None))
+            parts: list[str] = []
+            usage = None
+            served = None
+            finished = False
+            for chunk in stream:
+                usage = chunk.usage or usage
+                served = chunk.model or served
+                for choice in chunk.choices or []:
+                    if choice.delta and choice.delta.content:
+                        parts.append(choice.delta.content)
+                    finished = finished or choice.finish_reason is not None
+            if not finished:
+                raise ValueError("the stream ended early")
+            return Reply("".join(parts), usage, served)
 
     def _wait(self, attempt: int, retry_after: str | None) -> float:
         """退避秒數：整數的 Retry-After 優先（上限一分鐘），否則指數加抖動。"""
