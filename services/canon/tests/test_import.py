@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from canon.db import Conn
-from canon.law import importer
+from canon.law import importer, parsing, write
 from canon.law.moj import Moj
 from canon.law.parsing import PARSER_VERSION
 from tests.sample import stored_snapshot
@@ -173,3 +173,51 @@ def test_dry_run_writes_nothing(conn: Conn, tmp_path: Path) -> None:
     assert (
         _scalar(conn, "SELECT count(*) FROM corpus.legal_resource WHERE local_id = 'T0000001'") == 0
     )
+
+
+def test_a_later_version_ends_the_text_left_open_by_an_unconfirmed_one(
+    conn: Conn, tmp_path: Path
+) -> None:
+    """待確認的那一版不結束舊文字；再下一版帶起點時，隔著它的舊版也要止於該起點。"""
+    steps = [
+        ("20180801", "為防制噪音，特制定本法。", "本法用詞如下：\r\n一、噪音。", ""),
+        (
+            "20200101",
+            "為防制噪音，特制定本法。",
+            "本法用詞如下：\r\n一、噪音管制區。",
+            "\r\n3.中華民國一百零九年一月一日總統華總一義字第 1 號令修正公布第 2 條條文",
+        ),
+        (
+            "20210101",
+            "為維護環境安寧，特制定本法。",
+            "本法用詞如下：\r\n一、噪音管制區。",
+            "\r\n3.中華民國一百零九年一月一日總統華總一義字第 1 號令修正公布第 2 條條文"
+            "\r\n4.中華民國一百十年一月一日總統華總一義字第 2 號令修正公布第 1 條條文"
+            "；並自公布日施行",
+        ),
+    ]
+    # 直接走 `write.apply`：整批驗收的比例門檻不是這裡要驗的。
+    for n, (modified, first, second, later) in enumerate(steps):
+        articles = [
+            {"ArticleType": "A", "ArticleNo": "第 1 條", "ArticleContent": first},
+            {"ArticleType": "A", "ArticleNo": "第 2 條", "ArticleContent": second},
+        ]
+        law = _law(
+            "T0000001",
+            "噪音管制法",
+            LawModifiedDate=modified,
+            LawHistories=HISTORY + later,
+            LawArticles=articles,
+        )
+        parsed = parsing.parse(law, pcode="T0000001", data_date=date(2026, 9, 18))
+        write.apply(conn, parsed, first_import=n == 0)
+
+    assert conn.execute(
+        "SELECT v.expression_date, lower(v.force_period), upper(v.force_period)"
+        " FROM corpus.provision_version AS v JOIN corpus.provision AS p ON p.id = v.provision_id"
+        " WHERE p.path = 'art_2' AND v.superseded_at IS NULL ORDER BY v.expression_date"
+    ).fetchall() == [
+        (date(2018, 8, 1), date(2018, 8, 3), date(2021, 1, 1)),
+        (date(2020, 1, 1), None, None),
+        (date(2021, 1, 1), date(2021, 1, 1), None),
+    ]
