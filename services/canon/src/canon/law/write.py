@@ -270,7 +270,7 @@ def _add_version(conn: Conn, resource: int, previous: int, law: ParsedLaw) -> No
         " WHERE id = %s",
         (law.version_date, previous),
     )
-    _close_previous(conn, previous, law.units)
+    _close_earlier(conn, resource, law.version_date, law.units)
     expression = _insert_expression(conn, resource, law)
     _replace_events(conn, resource, law)
     _replace_headings(conn, resource, expression, law.headings)
@@ -283,11 +283,14 @@ class _InForceRow(NamedTuple):
     force: Range[date]
 
 
-def _close_previous(conn: Conn, previous: int, units: list[ParsedUnit]) -> None:
-    """前一版各單元的效力止於新版的起點（表 tbl:actions 的「新增版本」）。
+def _close_earlier(conn: Conn, resource: int, version_date: date, units: list[ParsedUnit]) -> None:
+    """較早各版單元的效力止於新版的起點（表 tbl:actions 的「新增版本」）。
 
     新版同路徑單元的起點已知者止於該起點；新版沒有該路徑者止於新版各單元已知起點的最小
     值；新版起點未知者不動，待起點確定時由 `_sync_current` 補上。
+
+    要看所有較早的版本，不只前一版：前一版的起點未知時沒有結束它之前的文字，那一列仍然
+    開著，只看前一版會讓新版的區間與它重疊。
     """
     target = {u.path: force_period(u) for u in units}
     starts = [t.lower for t in target.values() if t is not None and t.lower is not None]
@@ -297,9 +300,11 @@ def _close_previous(conn: Conn, previous: int, units: list[ParsedUnit]) -> None:
         conn,
         "SELECT v.id, p.path, v.force_period FROM corpus.provision_version AS v"
         " JOIN corpus.provision AS p ON p.id = v.provision_id"
-        " WHERE v.expression_id = %s AND v.superseded_at IS NULL AND v.force_period IS NOT NULL"
+        "  JOIN corpus.legal_expression AS e ON e.id = v.expression_id"
+        " WHERE v.resource_id = %s AND e.language = 'zho' AND e.version_date < %s"
+        "   AND v.superseded_at IS NULL AND v.force_period IS NOT NULL"
         "   AND p.provision_type <> 'annex'",
-        (previous,),
+        (resource, version_date),
         _InForceRow,
     )
     for row in rows:
@@ -340,10 +345,6 @@ class _VersionRow(NamedTuple):
     rule: str
 
 
-class _IdRow(NamedTuple):
-    id: int
-
-
 def _sync_current(conn: Conn, resource: int, expression: int, law: ParsedLaw) -> Applied:
     # 附表不在全國法規資料庫的快照裡，由 `law/annex.py` 另外寫入：這裡讀的現行版本不含它，
     # 否則每次匯入都會把附表當成「已不在」而結束。
@@ -377,16 +378,8 @@ def _sync_current(conn: Conn, resource: int, expression: int, law: ParsedLaw) ->
         )
     ]
 
-    previous = fetch_one(
-        conn,
-        "SELECT id FROM corpus.legal_expression"
-        " WHERE resource_id = %s AND language = 'zho' AND version_date < %s"
-        " ORDER BY version_date DESC LIMIT 1",
-        (resource, law.version_date),
-        _IdRow,
-    )
-    if previous is not None:
-        _close_previous(conn, previous.id, law.units)
+    assert law.version_date is not None
+    _close_earlier(conn, resource, law.version_date, law.units)
 
     if text_changed or derived_changed:
         touched = (*text_changed, *derived_changed)
