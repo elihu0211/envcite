@@ -10,7 +10,7 @@
 連結不是接受，罰則仍要過各閘門。
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, NamedTuple
 
@@ -152,7 +152,9 @@ _CANDIDATES = (
 )
 
 
-def link_penalties(conn: Conn, model: Model | None) -> Linked:
+def link_penalties(
+    conn: Conn, model: Model | None, stop: Callable[[], bool] = lambda: False
+) -> Linked:
     """把可連的待連結罰則寫成處罰每個被處罰義務的罰則陳述；回傳寫入的陳述數與沒連成的原因。
 
     沒有模型時，已確認的候選有數個的待連結罰則留著不連。
@@ -161,6 +163,8 @@ def link_penalties(conn: Conn, model: Model | None) -> Linked:
     dropped: list[str] = []
     ids: dict[str, int] = {}
     for pending in fetch(conn, _LINKABLE, None, _HeldRow):
+        if stop():
+            break
         doc = pending.document
         held: Sequence[Mapping[str, Any]] = doc["statements"]
         names = f"held {pending.id} ({', '.join(str(s['id']) for s in held)})"

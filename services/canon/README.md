@@ -158,7 +158,7 @@ owns: [canon-entrypoints, sync-exit-codes, models-config, norm-relations, compet
    uv run --env-file .env canon pipeline --pending --limit <N> --models models.toml     # 待辦清單（最多 N 部）
    uv run --env-file .env canon pipeline --law <pcode> --models models.toml --reextract 3  # 最多重抽 3 輪
    ```
-   `--limit` 控制單次模型費用上限。驗證與推論規範見 [`AGENTS.md`](AGENTS.md)，呼叫端用法見 [`proto/README.md`](../../proto/README.md)〈標註與推論〉。
+   `--limit` 控制單次模型費用上限。排程有執行期限時用 `--extract-minutes`（之後不再抽取，改做驗證）與 `--total-minutes`（之後不再開始模型工作，正常結束）；進行中的呼叫會做完，`--total-minutes` 要留下這段餘裕。驗證與推論規範見 [`AGENTS.md`](AGENTS.md)，呼叫端用法見 [`proto/README.md`](../../proto/README.md)〈標註與推論〉。
 2. **重抽機制（`--reextract N`，0–3）**：由視圖 `annotation.reextraction_due` 依資料推得待重抽單元（首次抽取完成、輪數未盡，且有 `unresolved_duty` 或 `duty_gap`），帶審查意見重抽並每輪重新接受；輪數上限由 `extraction_attempt.round` 的 CHECK 強制。
 3. **主體與上位條件（確定性程式：`verification/subject.py`、`verification/carry.py`）**：
    - **主體正規化**：義務與禁止陳述的主體須為單元與上層原文拼出的行為人，否則記為 `statement_slot.unstated`（與其他值互斥，由 CHECK 與觸發器強制；契約不暴露此狀態）。

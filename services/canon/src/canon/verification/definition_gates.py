@@ -8,7 +8,7 @@
 """
 
 import logging
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -206,11 +206,15 @@ _LATEST = (
 _SETTLE = "SELECT confirmed, rejected FROM annotation.settle('definition', %s)"
 
 
-def verify(conn: Conn, gates: Sequence[DefinitionGate]) -> int:
+def verify(
+    conn: Conn, gates: Sequence[DefinitionGate], stop: Callable[[], bool] = lambda: False
+) -> int:
     """對每個 extracted 的定義跑尚無定論的閘門並記錄；回傳新寫入的驗證列數。"""
     written = 0
     ids = [r.id for r in fetch(conn, _EXTRACTED, None, _IdRow)]
     for did in ids:
+        if stop():
+            break
         for gate in gates:
             latest = fetch_one(conn, _LATEST, (did, gate.method), _ResultRow)
             if latest is not None and latest.result != "inconclusive":
@@ -238,10 +242,13 @@ class SettledDefinitions:
 
 
 def settle(
-    conn: Conn, gates: Sequence[DefinitionGate], required: Sequence[str] = REQUIRED
+    conn: Conn,
+    gates: Sequence[DefinitionGate],
+    required: Sequence[str] = REQUIRED,
+    stop: Callable[[], bool] = lambda: False,
 ) -> SettledDefinitions:
     """驗證、接受。定義之間沒有相依，一輪就夠。"""
-    verify(conn, gates)
+    verify(conn, gates, stop)
     row = fetch_one(conn, _SETTLE, (list(required),), _SettleRow)
     conn.commit()
     assert row is not None
