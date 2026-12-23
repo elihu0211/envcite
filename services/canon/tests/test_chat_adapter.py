@@ -22,6 +22,8 @@ class Endpoint:
         self.requests: list[dict[str, Any]] = []
         self.status = 200
         self.reply: dict[str, Any] = {"choices": [{"message": {"content": "答"}}]}
+        #: 設了就以 SSE 逐塊回覆（相當於支援 `stream` 的端點）
+        self.events: list[dict[str, Any] | str] | None = None
         endpoint = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -35,9 +37,14 @@ class Endpoint:
                         "body": json.loads(self.rfile.read(size)),
                     }
                 )
-                data = json.dumps(endpoint.reply).encode()
+                if endpoint.events is None:
+                    kind, data = "application/json", json.dumps(endpoint.reply).encode()
+                else:
+                    kind = "text/event-stream"
+                    lines = (e if isinstance(e, str) else json.dumps(e) for e in endpoint.events)
+                    data = "".join(f"data: {line}\n\n" for line in lines).encode()
                 self.send_response(endpoint.status)
-                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Type", kind)
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)
@@ -75,7 +82,55 @@ def test_one_user_message_goes_to_the_chat_completions_route(endpoint: Endpoint)
         "messages": [{"role": "user", "content": "問題"}],
         "max_tokens": 100,
         "temperature": 0,
+        "stream": True,
+        "stream_options": {"include_usage": True},
     }
+
+
+def _chunk(delta: dict[str, Any], finish: str | None = None) -> dict[str, Any]:
+    return {
+        "id": "c",
+        "object": "chat.completion.chunk",
+        "created": 0,
+        "model": "m",
+        "choices": [{"index": 0, "delta": delta, "finish_reason": finish}],
+    }
+
+
+def test_a_streamed_answer_is_joined_without_the_thinking_and_its_usage_counted(
+    endpoint: Endpoint,
+) -> None:
+    usage = {"prompt_tokens": 7, "completion_tokens": 3, "total_tokens": 10}
+    endpoint.events = [
+        _chunk({"role": "assistant"}),
+        _chunk({"reasoning_content": "先想一想"}),
+        _chunk({"content": "前"}),
+        _chunk({"content": "後"}, "stop"),
+        {**_chunk({}), "choices": [], "usage": usage},
+        "[DONE]",
+    ]
+    model = chat(endpoint)
+
+    assert model.complete("x") == "前後"
+    assert model.tokens == {"prompt": 7, "completion": 3}
+
+
+def test_a_stream_that_stops_before_finishing_is_not_taken_as_the_answer(
+    endpoint: Endpoint,
+) -> None:
+    endpoint.events = [_chunk({"content": "只有一半"})]
+
+    with pytest.raises(RuntimeError, match="ended early"):
+        chat(endpoint, max_retries=1, sleep=lambda _: None).complete("x")
+
+    assert len(endpoint.requests) == 2
+
+
+def test_an_error_event_inside_a_stream_is_a_model_error(endpoint: Endpoint) -> None:
+    endpoint.events = [{"error": {"message": "backend fell over"}}]
+
+    with pytest.raises(RuntimeError, match="backend fell over"):
+        chat(endpoint, max_retries=0).complete("x")
 
 
 def test_a_reasoning_models_thinking_is_not_taken_for_the_answer(endpoint: Endpoint) -> None:

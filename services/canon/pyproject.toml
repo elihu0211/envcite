@@ -17,6 +17,7 @@ dependencies = [
     "grpcio-reflection",
     "grpcio-status",
     "httpx",
+    "httpx2",
     "jinja2",
     "lxml",
     "openai",

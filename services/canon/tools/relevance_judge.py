@@ -58,7 +58,6 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Protocol
 
-import openai
 import psycopg
 import yaml
 
@@ -67,7 +66,7 @@ from canon.settings import DatabaseSettings, ModelsSettings, load
 from canon.verification.config import load as load_models
 from canon.verification.config import load_judges
 from canon.verification.distinct import assert_distinct
-from canon.verification.models import ChatCompletionsModel, Model, ModelError
+from canon.verification.models import ChatCompletionsModel, Model, ModelError, Reply
 
 PROMPT = """\
 給定一個關於臺灣法規的問題與一條法規條文，你必須以 0 到 3 的整數評分，意義如下：
@@ -289,12 +288,9 @@ class Judge(ChatCompletionsModel):
         self._lock = threading.Lock()
         self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "failures": 0}
 
-    def _create(
-        self, *, prompt: str, response_format: Mapping[str, Any] | None
-    ) -> openai.types.chat.ChatCompletion:
-        completion = super()._create(prompt=prompt, response_format=response_format)
-        served = getattr(completion, "model", None)
-        usage = completion.usage
+    def _create(self, *, prompt: str, response_format: Mapping[str, Any] | None) -> Reply:
+        reply = super()._create(prompt=prompt, response_format=response_format)
+        served, usage = reply.model, reply.usage
         with self._lock:
             self.usage["calls"] += 1
             if usage is not None:
@@ -302,7 +298,7 @@ class Judge(ChatCompletionsModel):
                 self.usage["completion_tokens"] += int(usage.completion_tokens or 0)
         if served is not None and served != self.model_id:
             raise ModelError(f"{self.name}: the endpoint answered as {served!r}")
-        return completion
+        return reply
 
     def failed(self) -> None:
         with self._lock:
