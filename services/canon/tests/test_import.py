@@ -211,6 +211,8 @@ def test_a_later_version_ends_the_text_left_open_by_an_unconfirmed_one(
         )
         parsed = parsing.parse(law, pcode="T0000001", data_date=date(2026, 9, 18))
         write.apply(conn, parsed, first_import=n == 0)
+        # 每次匯入各自一個交易：`superseded_at` 必須晚於 `recorded_at`。
+        conn.commit()
 
     assert conn.execute(
         "SELECT v.expression_date, lower(v.force_period), upper(v.force_period)"
