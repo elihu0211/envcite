@@ -5,7 +5,8 @@
 
 import argparse
 import logging
-from collections.abc import Sequence
+import time
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -41,6 +42,10 @@ from canon.verification.selection import (
 log = logging.getLogger(__name__)
 
 
+def _never() -> bool:
+    return False
+
+
 @dataclass(frozen=True)
 class Run:
     """一次 `run` 的結果：處理的單元、抽到與丟掉的數量、接受結果、定義與抽取過程的計數。"""
@@ -65,6 +70,83 @@ class Run:
     shape_failures: int = 0
 
 
+@dataclass
+class _Extraction:
+    """抽取階段累計的計數，欄位語意見 `Run`。"""
+
+    units: int = 0
+    skipped: int = 0
+    extracted: int = 0
+    dropped: int = 0
+    definitions: int = 0
+    calls: int = 0
+    repairs: int = 0
+    syntax_failures: int = 0
+    shape_failures: int = 0
+
+
+def _extract(
+    conn: Conn,
+    extractor: Model,
+    laws: Sequence[str],
+    agent_version: str,
+    stop: Callable[[], bool],
+) -> _Extraction:
+    """逐部抽用語定義與陳述；`stop` 回 True 後不再開下一個單元。"""
+    n = _Extraction()
+    for law in laws:
+        if stop():
+            break
+        # 先抽用語定義：陳述的要件要指名本法已定義的用語，兩邊代碼從源頭一致。
+        # 定義項（「本法用語，定義如下」之下的款）不當規範抽取，只抽定義。
+        in_definitions = set(definition_paths(conn, law))
+        for path in units_of(conn, law):
+            if path not in in_definitions:
+                continue
+            n.units += 1
+            if already_extracted(conn, law, path, extractor.name, agent_version):
+                n.skipped += 1
+                continue
+            if stop():
+                break
+            found = extract_definitions(conn, extractor, law, path, agent_version=agent_version)
+            record_attempt(conn, law, path, extractor.name, agent_version, found)
+            n.definitions += found.loaded.definitions if found.loaded else 0
+            n.dropped += len(found.dropped)
+            for reason in found.dropped:
+                log.warning("丟掉定義 %s %s：%s", law, path, reason[:300])
+        terms = defined_terms(conn, law)
+        punished = penalized(conn, law)
+        for path in units_of(conn, law):
+            if path in in_definitions:
+                continue
+            n.units += 1
+            if already_extracted(conn, law, path, extractor.name, agent_version):
+                n.skipped += 1
+                continue
+            if stop():
+                break
+            out = extract_unit(
+                conn,
+                extractor,
+                law,
+                path,
+                agent_version=agent_version,
+                defined=terms,
+                punished_by=punished.get(path, ()),
+            )
+            record_attempt(conn, law, path, extractor.name, agent_version, out)
+            n.extracted += out.loaded.statements if out.loaded else 0
+            n.calls += out.counts.calls
+            n.repairs += out.counts.repairs
+            n.syntax_failures += out.counts.syntax_failures
+            n.shape_failures += out.counts.shape_failures
+            n.dropped += len(out.dropped)
+            for reason in out.dropped:
+                log.warning("丟掉 %s %s：%s", law, path, reason[:300])
+    return n
+
+
 def run(
     conn: Conn,
     extractor: Model,
@@ -78,82 +160,50 @@ def run(
     gates: Sequence[Gate] | None = None,
     definition_gates_: Sequence[DefinitionGate] | None = None,
     reextract_rounds: int = 0,
+    stop_extracting: Callable[[], bool] = _never,
+    stop: Callable[[], bool] = _never,
 ) -> Run:
     """對一批法規抽取、驗證、接受：先抽用語定義與陳述，再接受、重抽、連結罰則，最後接受定義。
 
     寫入資料庫並分段 commit；不取流程鎖，由呼叫端先 `try_lock`。`check_distinct` 為真時先對
     所有模型做別名檢查，同一個模型的兩個名字丟 `SameModel`。`required` 只管陳述；定義的必要
     方法固定為 `definition_gates.REQUIRED`。
+
+    `stop_extracting` 回 True 後不再開新的抽取，已抽到的照常驗證、接受；`stop` 回 True 後任何
+    模型工作都不再開始。兩者只在單元與陳述之間檢查，進行中的呼叫會做完；剩下的下次接著做。
     """
     if check_distinct:
         assert_distinct([extractor, *verifiers])
-    units = skipped = extracted = dropped = definitions = 0
-    calls = repairs = syntax_failures = shape_failures = 0
-    for law in laws:
-        # 先抽用語定義：陳述的要件要指名本法已定義的用語，兩邊代碼從源頭一致。
-        # 定義項（「本法用語，定義如下」之下的款）不當規範抽取，只抽定義。
-        in_definitions = set(definition_paths(conn, law))
-        for path in units_of(conn, law):
-            if path not in in_definitions:
-                continue
-            units += 1
-            if already_extracted(conn, law, path, extractor.name, agent_version):
-                skipped += 1
-                continue
-            found = extract_definitions(conn, extractor, law, path, agent_version=agent_version)
-            record_attempt(conn, law, path, extractor.name, agent_version, found)
-            definitions += found.loaded.definitions if found.loaded else 0
-            dropped += len(found.dropped)
-            for reason in found.dropped:
-                log.warning("丟掉定義 %s %s：%s", law, path, reason[:300])
-        terms = defined_terms(conn, law)
-        punished = penalized(conn, law)
-        for path in units_of(conn, law):
-            if path in in_definitions:
-                continue
-            units += 1
-            if already_extracted(conn, law, path, extractor.name, agent_version):
-                skipped += 1
-                continue
-            out = extract_unit(
-                conn,
-                extractor,
-                law,
-                path,
-                agent_version=agent_version,
-                defined=terms,
-                punished_by=punished.get(path, ()),
-            )
-            record_attempt(conn, law, path, extractor.name, agent_version, out)
-            extracted += out.loaded.statements if out.loaded else 0
-            calls += out.counts.calls
-            repairs += out.counts.repairs
-            syntax_failures += out.counts.syntax_failures
-            shape_failures += out.counts.shape_failures
-            dropped += len(out.dropped)
-            for reason in out.dropped:
-                log.warning("丟掉 %s %s：%s", law, path, reason[:300])
+
+    def no_more_extraction() -> bool:
+        return stop() or stop_extracting()
+
+    n = _extract(conn, extractor, laws, agent_version, no_more_extraction)
+    if no_more_extraction():
+        log.info("抽取時間用完，沒抽到的單元留到下次")
     chosen = gates if gates is not None else gates_for(verifiers, allow_same_family)
     # 綱要只讓罰則處罰已確認的義務：先接受，再把待連結罰則寫成陳述，再接受那些罰則。
-    before = settle(conn, list(required), chosen)
+    before = settle(conn, list(required), chosen, stop=stop)
     for _ in range(reextract_rounds):
-        redone, again = reextract(conn, extractor, laws, agent_version, reextract_rounds)
+        redone, again = reextract(
+            conn, extractor, laws, agent_version, reextract_rounds, stop=no_more_extraction
+        )
         log.info("重抽：%d 個單元，%d 個陳述", redone, again)
         if not redone:
             break
-        extracted += again
-        after_round = settle(conn, list(required), chosen)
+        n.extracted += again
+        after_round = settle(conn, list(required), chosen, stop=stop)
         before = Settled(
             before.confirmed + after_round.confirmed,
             before.rejected + after_round.rejected,
             before.rounds + after_round.rounds,
         )
-    linked = link_penalties(conn, extractor)
-    extracted += linked.statements
-    dropped += len(linked.dropped)
+    linked = link_penalties(conn, extractor, stop=stop)
+    n.extracted += linked.statements
+    n.dropped += len(linked.dropped)
     for reason in linked.dropped:
         log.warning("待連結的罰則沒連成：%s", reason[:300])
-    after = settle(conn, list(required), chosen)
+    after = settle(conn, list(required), chosen, stop=stop)
     log.info("待連結罰則：%s", held_states(conn))
     settled = Settled(
         before.confirmed + after.confirmed,
@@ -166,22 +216,30 @@ def run(
         if definition_gates_ is not None
         else definition_gates.gates_for(verifiers[0] if verifiers else None, allow_same_family)
     )
-    defs = definition_gates.settle(conn, chosen_defs)
+    defs = definition_gates.settle(conn, chosen_defs, stop=stop)
     return Run(
-        units,
-        skipped,
-        extracted,
-        dropped,
+        n.units,
+        n.skipped,
+        n.extracted,
+        n.dropped,
         settled,
         linked.statements,
-        definitions,
+        n.definitions,
         defs.confirmed,
         defs.rejected,
-        calls,
-        repairs,
-        syntax_failures,
-        shape_failures,
+        n.calls,
+        n.repairs,
+        n.syntax_failures,
+        n.shape_failures,
     )
+
+
+def _elapsed(started: float, minutes: int | None) -> Callable[[], bool]:
+    """從 `started`（`time.monotonic`）起過了 `minutes` 分鐘沒有；None 表示不限時。"""
+    if minutes is None:
+        return _never
+    deadline = started + minutes * 60
+    return lambda: time.monotonic() >= deadline
 
 
 def main() -> None:
@@ -199,6 +257,16 @@ def main() -> None:
     )
     parser.add_argument(
         "--limit", type=int, help="與 --pending 併用：一次最多處理幾部法規（控制模型費用）"
+    )
+    parser.add_argument(
+        "--extract-minutes",
+        type=int,
+        help="開跑幾分鐘後不再開新的抽取，改做驗證與接受（預設不限）",
+    )
+    parser.add_argument(
+        "--total-minutes",
+        type=int,
+        help="開跑幾分鐘後不再開始任何模型工作，正常結束（預設不限；要比排程的期限短）",
     )
     parser.add_argument("--models", type=Path, required=True, help="模型配置檔（models.toml）")
     parser.add_argument(
@@ -222,6 +290,13 @@ def main() -> None:
         "--no-distinct-check", action="store_true", help="略過「同一個模型的別名」檢查"
     )
     args = parser.parse_args()
+    started = time.monotonic()
+    for flag, minutes in (
+        ("--extract-minutes", args.extract_minutes),
+        ("--total-minutes", args.total_minutes),
+    ):
+        if minutes is not None and minutes < 1:
+            raise SystemExit(f"{flag} is a positive number of minutes")
     if not args.check:
         if bool(args.law) == args.pending:
             raise SystemExit("give --law (one or more) or --pending, not both and not neither")
@@ -267,6 +342,8 @@ def main() -> None:
             gates=gates,
             definition_gates_=definition_gates_,
             reextract_rounds=args.reextract,
+            stop_extracting=_elapsed(started, args.extract_minutes),
+            stop=_elapsed(started, args.total_minutes),
         )
     logging.getLogger(__name__).info(
         "單元 %d（略過 %d），抽取 %d 個陳述（含連結的罰則 %d 個；丟掉 %d）；"

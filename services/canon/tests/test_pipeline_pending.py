@@ -1,6 +1,7 @@
 """The pipeline as a scheduled job: it finds its own work, converges, and runs one at a time."""
 
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import psycopg
@@ -97,3 +98,68 @@ def test_only_one_run_holds_the_lock(dsn: str) -> None:
         while not try_lock(second) and time.monotonic() < deadline:
             time.sleep(0.05)
         assert try_lock(second) is True  # advisory lock 可重入：已持有時再取仍成功
+
+
+def _after(calls: FakeModel, n: int) -> Callable[[], bool]:
+    """模型答過 `n` 次之後就算時間用完。"""
+    return lambda: len(calls.prompts) >= n
+
+
+def test_no_unit_is_started_once_extraction_time_is_up(conn: Conn, tmp_path: Path) -> None:
+    _load_law(conn, tmp_path)
+    model = FakeModel(EXTRACTED)
+
+    run(conn, model, [], [LAW], agent_version="1", stop_extracting=lambda: True)
+
+    assert model.prompts == []
+    assert pending_laws(conn, "fake:model", "1") == [LAW]
+
+
+def test_the_units_left_over_are_taken_by_the_next_run(conn: Conn, tmp_path: Path) -> None:
+    _load_law(conn, tmp_path)
+    model = FakeModel({"concepts": [], "statements": []})
+
+    run(conn, model, [], [LAW], agent_version="1", stop_extracting=_after(model, 1))
+    assert len(model.prompts) == 1
+    assert pending_laws(conn, "fake:model", "1") == [LAW]
+
+    assert len(_run(conn, {"concepts": [], "statements": []}).prompts) == 1
+    assert pending_laws(conn, "fake:model", "1") == []
+
+
+def test_what_was_extracted_is_still_verified_after_extraction_stops(
+    conn: Conn, tmp_path: Path
+) -> None:
+    _load_law(conn, tmp_path)
+    model = FakeModel(EXTRACTED)
+
+    run(
+        conn,
+        model,
+        [],
+        [LAW],
+        agent_version="1",
+        required=DETERMINISTIC,
+        stop_extracting=_after(model, 1),
+    )
+
+    assert _scalar(conn, "SELECT count(*) FROM annotation.verification") > 0
+
+
+def test_nothing_is_verified_once_the_whole_run_is_out_of_time(conn: Conn, tmp_path: Path) -> None:
+    _load_law(conn, tmp_path)
+    model = FakeModel(EXTRACTED)
+
+    run(
+        conn,
+        model,
+        [],
+        [LAW],
+        agent_version="1",
+        required=DETERMINISTIC,
+        stop=_after(model, 1),
+    )
+
+    assert len(model.prompts) == 1
+    assert _scalar(conn, "SELECT count(*) FROM annotation.verification") == 0
+    assert _scalar(conn, "SELECT count(*) FROM annotation.statement") > 0

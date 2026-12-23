@@ -1,7 +1,7 @@
 """抽取紀錄與審查後的重抽。"""
 
 import logging
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import NamedTuple
 
 from canon.db import Conn, fetch_one
@@ -69,7 +69,12 @@ _PROVISION = (
 
 
 def reextract(
-    conn: Conn, extractor: Model, laws: Sequence[str], agent_version: str, max_round: int
+    conn: Conn,
+    extractor: Model,
+    laws: Sequence[str],
+    agent_version: str,
+    max_round: int,
+    stop: Callable[[], bool] = lambda: False,
 ) -> tuple[int, int]:
     """義務沒有定論的單元各再抽一輪（帶審查意見）；回傳（重抽的單元數，寫入的陳述數）。
 
@@ -86,6 +91,8 @@ def reextract(
         terms = defined_terms(conn, law)
         punished = penalized(conn, law)
         for due in todo:
+            if stop():
+                return units, statements
             provision = fetch_one(conn, _PROVISION, (law, due.path), _ProvisionRow)
             assert provision is not None
             out = extract_unit(
