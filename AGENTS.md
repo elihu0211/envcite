@@ -82,6 +82,7 @@ DISABLE_TELEMETRY=1 npx @bufbuild/buf@<BUF_VERSION> breaking --against '.git#bra
 - 共用 agent 設定（`.agents/`、`.gemini/`）只放倉庫根，服務層不重複。
 - 倉庫專屬 skill 寫在 `.agents/skills/`，`skills-lock.json` 有列的才是共用的；`.claude/skills/` 內只放 symlink，**不要**另立一棵樹。
 - 共用 skill 不手改：改在其來源 repo（`elihu0211/agent-skills`），再照技能 `maintain-agent-context`〈更新專案技能〉更新：`update_skills.py start` 在一次性 worktree 更新並提交，審 diff 後把該分支開 PR 並 squash 合併，再跑 `finish`。不在主目錄跑 `npx skills update`，也不另設排程開 PR 的 workflow（只留這一條更新路徑）；有 `skills-lock.json` 後，`sys-update -n` 的 `pskills` 會提醒落後。全域安裝（`-g`）只放本倉庫流程不依賴的個人工具。
+- 宿主掛鉤（`.claude/`、`.gemini/`、`.agents/hooks.json`）每個事件只接 `dispatch-skill-hooks` 一條，由它分派各技能的檢查；本庫自己的檢查也寫成 `.agents/skills/<name>/`（`host-hook.json` 與 `scripts/hook.py`），不另在宿主設定接指令。
 - 只服務單一服務的 skill 放 `services/<name>/.claude/skills/`（Claude Code 會巢狀探索）。
 - 基準只有本檔：不新增 `.cursorrules`、`GEMINI.md`、`CLAUDE.md` 或其他平行基準檔。Claude Code 只在工作目錄及其上層沒有任何 `CLAUDE.md`／`CLAUDE.local.md` 時才讀 `AGENTS.md`（v2.1.277 起），所以個人覆寫放 `~/.claude/CLAUDE.md` 與 `.claude/settings.local.json`。
 

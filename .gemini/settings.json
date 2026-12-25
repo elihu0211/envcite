@@ -1,5 +1,21 @@
 {
   "context": {
-    "fileName": ["AGENTS.md"]
+    "fileName": [
+      "AGENTS.md"
+    ]
+  },
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --quiet --no-project \"$GEMINI_PROJECT_DIR\"/.agents/skills/dispatch-skill-hooks/scripts/hook.py --adapter gemini --host gemini --event pre_tool",
+            "timeout": 600000
+          }
+        ]
+      }
+    ]
   }
 }

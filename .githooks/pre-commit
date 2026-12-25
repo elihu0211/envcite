@@ -1,4 +1,5 @@
 #!/bin/sh
-dir=$(dirname "$0")
-"$dir/block-main.sh" commit || exit $?
-exec "$dir/format-staged.sh"
+root=$(git rev-parse --show-toplevel) || exit 1
+uv run --quiet --no-project "$root/.agents/skills/guard-default-branch/scripts/hook.py" \
+  --adapter plain --files "$root" || exit $?
+exec "$(dirname "$0")/format-staged.sh"

@@ -1,0 +1,116 @@
+# 宿主清單：掛鉤寫在哪個檔、事件與工具叫什麼、逾時的單位、怎麼從輸入認出是誰。
+# 新增或修改宿主只改這份，再跑 `uv run scripts/sync.py`；輸入與輸出的協定（adapter）在 hook_runtime.py。
+#
+# file          專案裡的設定檔
+# adapter       用哪一種輸入與輸出協定
+# section       設定檔裡放事件的鍵
+# flat          這些事件的 handler 直接列在事件底下，不包 `{matcher, hooks}` 群組
+# root          新建設定檔時最上層必要的鍵
+# skills        指令裡技能目錄的寫法；省略時是 `"$<project_dir>"/.agents/skills`
+# project_dir   宿主帶給掛鉤的專案根環境變數
+# timeout_unit  設定檔裡 `timeout` 的單位，省略時是秒
+# payload       輸入同時有這些鍵就是這個宿主（多組擇一）；env 是 `--adapter auto` 的後備判斷
+# reads         也會執行這些宿主設定檔裡的掛鉤，所以不主動替它新建設定檔
+# user          使用者層（家目錄的同一個檔）可以接線
+# matcher       設定檔裡的工具名，和輸入裡的不同時才寫
+# turn_end      收尾事件的這個欄位不是這個值時，一輪不是正常結束，不分派
+# input         工具參數的別名；Grok 的 `StrReplace`、`Write` 用 `path` 與 `contents`
+# tools         輸入裡的工具名，依「編輯檔案／執行指令」分類
+
+# https://code.claude.com/docs/en/hooks、https://code.claude.com/docs/en/tools-reference（2026-12-22 核對）
+[claude]
+file = ".claude/settings.json"
+adapter = "claude"
+section = "hooks"
+project_dir = "CLAUDE_PROJECT_DIR"
+user = true
+[claude.events]
+pre_tool = "PreToolUse"
+post_tool = "PostToolUse"
+stop = "Stop"
+session_start = "SessionStart"
+session_end = "SessionEnd"
+[claude.tools]
+edit = ["Edit", "Write"]
+shell = ["Bash"]
+
+# Grok Build 終端版（`grok`）：https://docs.grok.com/build/features/hooks 與 CLI 2.0.21 內附的 10-hooks.md（2026-12-22 核對）。
+# 帶 `if` 的 handler 它整條略過；工作階段結束時會補送一次 `reason` 不是 `end_turn` 的 Stop。
+[grok]
+file = ".grok/hooks/dispatch-skill-hooks.json"
+adapter = "claude"
+section = "hooks"
+project_dir = "CLAUDE_PROJECT_DIR"
+payload = [["hookEventName", "workspaceRoot"]]
+reads = ["claude"]
+turn_end = { reason = "end_turn" }
+input = { file_path = ["path"], content = ["contents"] }
+[grok.events]
+pre_tool = "PreToolUse"
+post_tool = "PostToolUse"
+stop = "Stop"
+session_start = "SessionStart"
+session_end = "SessionEnd"
+[grok.matcher]
+edit = ["Edit", "Write"]
+shell = ["Bash"]
+[grok.tools]
+edit = ["search_replace", "hashline_edit", "write", "StrReplace", "Write"]
+shell = ["run_terminal_command", "Shell"]
+
+# Grok Build 桌面版（原 Cursor）：https://docs.grok.com/build/agents-window/hooks 與
+# https://docs.grok.com/build/agents-window/reference/third-party-hooks（2026-12-22 核對）。
+# `afterFileEdit` 沒有寫明回饋欄位，沒過的檢查由收尾補上；`stop` 的 `status` 是 completed、aborted 或 error。
+[cursor]
+file = ".cursor/hooks.json"
+adapter = "cursor"
+section = "hooks"
+flat = ["post_tool", "stop"]
+root = { version = 1 }
+project_dir = "CURSOR_PROJECT_DIR"
+payload = [["cursor_version"], ["edits"], ["loop_count"]]
+env = ["CURSOR_VERSION", "CURSOR_PROJECT_DIR"]
+reads = ["claude"]
+turn_end = { status = "completed" }
+[cursor.events]
+post_tool = "afterFileEdit"
+stop = "stop"
+[cursor.tools]
+edit = ["Write"]
+shell = ["Shell"]
+
+# https://geminicli.com/docs/hooks/reference/、https://geminicli.com/docs/reference/tools/（2026-12-22 核對）
+[gemini]
+file = ".gemini/settings.json"
+adapter = "gemini"
+section = "hooks"
+project_dir = "GEMINI_PROJECT_DIR"
+timeout_unit = "ms"
+env = ["GEMINI_CLI", "GEMINI_PROJECT_DIR"]
+[gemini.events]
+pre_tool = "BeforeTool"
+post_tool = "AfterTool"
+stop = "AfterAgent"
+session_start = "SessionStart"
+session_end = "SessionEnd"
+[gemini.tools]
+edit = ["write_file", "replace"]
+shell = ["run_shell_command"]
+
+# https://antigravity.google/docs/hooks/ 與 CLI 1.5.31 內附的 hooks.md（2026-12-22 核對）。
+# 指令的工作目錄是 hooks.json 所在的 `.agents/`，沒有專案根變數，也沒有工作階段結束事件。
+[antigravity]
+file = ".agents/hooks.json"
+adapter = "antigravity"
+section = "dispatch-skill-hooks"
+flat = ["stop", "session_start"]
+skills = "skills"
+payload = [["conversationId", "workspacePaths"]]
+[antigravity.events]
+pre_tool = "PreToolUse"
+post_tool = "PostToolUse"
+stop = "Stop"
+session_start = "SessionStart"
+[antigravity.tools]
+edit = ["write_file", "edit_file"]
+shell = ["run_command"]

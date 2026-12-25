@@ -16,11 +16,12 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Edit|Write|NotebookEdit",
+        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.githooks/block-main.sh 改動"
+            "command": "uv run --quiet --no-project \"$CLAUDE_PROJECT_DIR\"/.agents/skills/dispatch-skill-hooks/scripts/hook.py --adapter claude --host claude --event pre_tool",
+            "timeout": 600
           }
         ]
       }

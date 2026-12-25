@@ -89,7 +89,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sh ci/test-retry-transient.sh
-          sh ci/test-block-main.sh
+          sh ci/test-guard-default-branch.sh
           sh ci/test-check-scripts.sh
           sh ci/test-build-image.sh
           sh ci/test-restore-dotnet.sh
