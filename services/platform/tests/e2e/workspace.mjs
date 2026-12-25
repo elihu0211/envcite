@@ -624,14 +624,37 @@ const scenarios = {
         });
 
         // 進場動畫從首次繪製就開始，forms.js 常常晚一點才執行（前面還有要下載與執行的腳本）。接續的起點若取腳本執行的時刻，
-        // 接手時動畫會被往回倒一段。把 forms.js 壓晚 250ms，在進場中途模擬接手，區塊的可見度不得倒退。
-        await step("接手發生在進場中途：接續不往回倒", async () => {
-            const context = page.context();
-            const late = await context.newPage();
+        // 接手時動畫會被往回倒一段。把 forms.js 壓晚，在腳本執行後模擬接手，區塊的可見度不得倒退。
+        // startTimeHeld：瀏覽器要等合成器回報才填得出 startTime，主執行緒忙的時候腳本執行當下還是 null。回報的時機
+        // 控制不了，所以在頁面裡扣住 startTime 與 ready，等腳本跑完才放行。
+        const handoverAfterLateScript = async ({ delayMs, startTimeHeld }) => {
+            const late = await page.context().newPage();
             await late.route(/design\/forms[^/]*\.js(\?.*)?$/, async (route) => {
-                await new Promise((resolve) => setTimeout(resolve, 250));
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
                 await route.continue();
             });
+            if (startTimeHeld) {
+                await late.addInitScript(() => {
+                    const startTime = Object.getOwnPropertyDescriptor(Animation.prototype, "startTime");
+                    const ready = Object.getOwnPropertyDescriptor(Animation.prototype, "ready");
+                    let held = true;
+                    const released = new Promise((resolve) => {
+                        window.__release = () => {
+                            held = false;
+                            resolve();
+                        };
+                    });
+                    Object.defineProperty(Animation.prototype, "startTime", {
+                        configurable: true,
+                        get() { return held ? null : startTime.get.call(this); },
+                        set(value) { startTime.set.call(this, value); },
+                    });
+                    Object.defineProperty(Animation.prototype, "ready", {
+                        configurable: true,
+                        get() { return released.then(() => ready.get.call(this)); },
+                    });
+                });
+            }
             await late.addInitScript(() => {
                 window.__rise = [];
                 const tick = () => {
@@ -645,11 +668,11 @@ const scenarios = {
                 requestAnimationFrame(tick);
             });
             try {
-                const loaded = late.waitForResponse(/design\/forms[^/]*\.js/);
-                await late.goto(`${base}/ui/login`, { waitUntil: "commit" });
-                await loaded;
-                await late.waitForTimeout(40);
+                // forms.js 在 body 尾端、會擋住剖析：DOMContentLoaded 到了就代表它執行過了，不靠固定的等待時間。
+                await late.goto(`${base}/ui/login`, { waitUntil: "domcontentloaded" });
                 await late.evaluate(async () => {
+                    window.__release?.();
+                    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                     const body = document.querySelector(".ep-auth-body");
                     const blocks = [...body.children];
                     const marker = document.body.appendChild(document.createComment("/bl-root"));
@@ -668,6 +691,15 @@ const scenarios = {
             } finally {
                 await late.close();
             }
+        };
+        await step("接手發生在進場中途：接續不往回倒", async () => {
+            await handoverAfterLateScript({ delayMs: 250, startTimeHeld: false });
+        });
+        await step("腳本執行時 startTime 還沒回報：接續仍不往回倒", async () => {
+            await handoverAfterLateScript({ delayMs: 250, startTimeHeld: true });
+        });
+        await step("腳本晚到進場已播完：接手不重播", async () => {
+            await handoverAfterLateScript({ delayMs: 1200, startTimeHeld: false });
         });
     },
 
