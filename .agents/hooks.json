@@ -1,0 +1,16 @@
+{
+  "dispatch-skill-hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --quiet --no-project skills/dispatch-skill-hooks/scripts/hook.py --adapter antigravity --host antigravity --event pre_tool",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -19,7 +19,7 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 # 產生物與相依套件目錄，連同 worktree、快取等點開頭目錄一併略過。
 SKIP_DIRS = {"node_modules", "bin", "obj", "__pycache__"}
 NOT_NODES = {"AGENTS.md", "DESIGN.md", "SKILL.md"}
-NOT_NODE_DIRS = ("services/canon/eval/",)
+NOT_NODE_DIRS = ("services/canon/eval/", ".agents/skills/dispatch-skill-hooks/")
 
 
 def parse_meta_lines(lines):
@@ -165,7 +165,7 @@ def is_node(rel):
 def main():
     root = Path(__file__).resolve().parent.parent
     files = sorted(
-        str(p.relative_to(root))
+        p.relative_to(root).as_posix()
         for p in root.rglob("*.md")
         if not skipped(p.relative_to(root).parts)
     )
