@@ -278,31 +278,30 @@
     // （等授權與資料）晚幾毫秒才到，所以不能只在換根的那一刻處理一次。從 bl-root 被抽換起開一段短窗口，窗口內新長出來的
     // ep-rise 動畫都接回原本的進度（已經跑完的直接收尾）。不分區塊與位置：內容裡的提示（ep-alert）、分頁面板是同一支動畫。
     const handoverMs = 600;
-    let riseOrigin = performance.now();
     // 起點要是 SSR 進場動畫真正開始的那一格，不是腳本執行的時刻：首次繪製常比 forms.js 執行早（前面還有要下載與執行的腳本），
-    // 拿執行時刻當起點，接手時動畫會被往回倒一段。只往前取：動畫還沒開始（startTime 為 null）就維持現在，
-    // 它們之後才開始，現在比它們早，接續只會稍微超前，不會倒退。
+    // 拿執行時刻當起點，接手時動畫會往回倒。瀏覽器回報真正的時刻是非同步的（startTime 要等合成器回覆，腳本執行當下
+    // 可能還是 null），所以用事件收，只往前取：收到之前維持腳本執行的時刻。
+    let riseOrigin = performance.now();
+    const rewindRiseOrigin = (time) => {
+        riseOrigin = Math.min(riseOrigin, Number(time));
+    };
+    // 腳本晚到、進場已經播完時沒有動畫物件可問，只剩首次繪製的時刻。
+    new PerformanceObserver((list) => list.getEntries().forEach((entry) => rewindRiseOrigin(entry.startTime)))
+        .observe({ type: "paint", buffered: true });
     const syncRiseOrigin = () => {
         for (const animation of document.getAnimations()) {
-            if (animation.animationName === "ep-rise" && animation.startTime !== null) {
-                riseOrigin = Math.min(riseOrigin, Number(animation.startTime));
+            if (animation.animationName === "ep-rise") {
+                // 節點被換掉時動畫取消、ready 以拒絕收場：沒有起點可取。
+                animation.ready.then(() => rewindRiseOrigin(animation.startTime ?? riseOrigin), () => {});
             }
         }
     };
-    const continued = new WeakSet();
     const continueRise = () => {
-        const elapsed = Math.max(0, performance.now() - riseOrigin);
         for (const animation of document.getAnimations()) {
-            // 只接新長出來、還沒開始（startTime 為 null）的動畫。已經在跑的是預先渲染的舊節點，馬上就被換掉；
-            // 動它們會把畫面往前推（效能時間比時間軸的快取時間新），新節點隨後從正確進度開始，反而比它們慢、看起來倒退。
-            if (animation.animationName !== "ep-rise" || animation.startTime !== null || continued.has(animation)) {
-                continue;
-            }
-            continued.add(animation);
-            if (elapsed >= animation.effect.getComputedTiming().endTime) {
-                animation.finish();
-            } else {
-                animation.currentTime = elapsed;
+            // 只接新長出來、還沒開始（startTime 為 null）的動畫。已經在跑的是預先渲染的舊節點，馬上就被換掉。
+            if (animation.animationName === "ep-rise" && animation.startTime === null) {
+                // 直接給起點，不拿 performance.now() 換算已過的時間：新舊節點走同一條時間軸，進度一致（跑完的就是終點）。
+                animation.startTime = riseOrigin;
             }
         }
     };
