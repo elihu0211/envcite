@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:89d3f07d07d2cd866c05d4dc43b81f6df74fd9c5606a7b208858a38e84cab123",
+  "claims": [
+    {
+      "id": "claim_8cb6b18450af494182c9ad70d6ac7669",
+      "statement": "標註管線無人工審核且冪等，以 PostgreSQL 諮詢鎖限制單一執行。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/verification/run.py#L1-L4",
+          "version": "repo-lines-v1:sha256:a7ad3ab4eab235302c655e47719dd42bc7a4dd7bf935ace915b9805ba363bbb1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI2M2Q0ZDE2ZDRhMjJkN2NiODhmYjY4ZWUzMDVlMzI5ZjVjM2QwNjkxYzI2ZjUyZTBlZjgzNGVmOTUzNGQwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJmNzhjOTZmNWE5OGIwZTQ1NzA3MjM2ZmMzZmNlZTc2MmJiOWNiMjRmMTY0NjViYzdmN2IwMjZjNWNkNjQ1NSJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/verification/selection.py#L35-L37",
+          "version": "repo-lines-v1:sha256:6b33b5b5aca0169d4bb241d3286a886a2bb40431ef049ef19eddffcb786d9fdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk1NTYwNTMzN2NhNzM1ZjQ5ZDJmNTJlNTIzNTEwNTc5ZjMwMmJmNjVkY2U4YWVkNzFhNjg3OTBjYTk3MTNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VkZWVlMGE1NDBmMmM5MWY2MTE4YjlkNmQxOTg4NzY4MTVjN2Y2NDA2YTRhZmQzODlkYmJlODI5M2FmM2JiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU2MjMzY2YwNzQxMDk3NTM5NWM3Y2ExMDI4YWY5YWVkNGE5MWQwY2Y5YTBmMTc1NjZiNzc1OTQ3NWFmZjE4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2QyMDY0YTgwOTg1YWIxYjViZDNlYWQ2OGFkNTc1NmJkNzE2YmIyNjE3Mjc0MzQ1Zjk2ODc4NDcxYTg4NzA2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9318c3b1483e41ed883f6fab8b30e6ed",
+      "statement": "預設確定性閘門為 numbers、references、executable、proviso，模型錯誤記為 inconclusive 而不駁回。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/verification/methods.py#L26-L27",
+          "version": "repo-lines-v1:sha256:1cb625747db300eaea53107e9013f92c6402ee8c2f7df2d2cc8f4731ed9bfd17:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk2NmY4N2YxMzVlMDZkMzE2MmMwNzgyOTlkZmQwOTM5MzQ1ZjEzZjk5ZGMxNmU1NmIzODhlYjNmOTdiODNkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJhY2M0ZmIzNmFkZGYwY2UyMTMyZWJiMzJlNjczMTUwM2ViMTc3OGNlYzgwODdmMGVkZTJiZTQ5MWMzMGM4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQ0ZWM4NWRkN2M1M2EyNjk2OGI2OWYyNjU3NjlmNDVhN2E0OWZkN2Q5OTc0ZjMyYmZmMzg3NDZmMGE2ZmY5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZhNTE3MzkyNGUxNzdmNjkwMjkwOGM5MmUwNDA4MDE2ZmM2NWY2ZDI4NTQxNDA1OTE4ODlmYmMzZjkyYmU4MiJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/verification/pipeline.py#L57-L94",
+          "version": "repo-lines-v1:sha256:d8a42f7c4533f2436a394ef6eae17e090f603f3c5503719a0c54342249e74e07:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4YzgyOGM3NGI3YjliOGRhMTllNjdjODk2MjU3ZWZlMzZhOGUyMDBkZDhlZjU5YzMzYjA2ODcwY2I4NzFkMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZGM3ODI2MmNjMTE3OWMzYWRlZDlkN2VmZThlNTgwMzllZjBhNmI3MTliNGE1NGI2N2E4YjU0ZDFkNmNiNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNzM3ZGRmM2RjOWM1YjZmZjAyNGI3Mzg5NGUzMDg4ZmJiYmZlODA1MWViYTZhNGQzMGNmNWIyMjgyMjlhNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ZWRkYTc1MDIwYjg4YTUyNTIxNWEwZGI3ZDAxMjliOWNkMWQzM2EwNDYwMDAwZjU4ZTlkY2VjMmQ3Yzk0NWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cbf77e22b494954a879eccb64402ed7",
+      "statement": "annotation.settle 依驗證紀錄決定 rejected 或 confirmed，罰則需被處罰陳述已 confirmed，並記 policy 列；pipeline.settle 重複到無進展。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/migrations/0001_baseline.sql#L715-L775",
+          "version": "repo-lines-v1:sha256:a628c1faf8728f6fa1cbd798b8ee6c9c787be7d54632df72fadcfe63dc71e9b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MWM2M2E3MGQzYWRkZTIzYzgyY2QwNDk3YmEyYjg4ZDZmOWNkNmRkNWEyNGU5ZDYxZGVkOTdkZTE2ZTYzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMzQ2YjNlYzhlNDY1Zjc5MTMzZTQxYjU0NzdhNzRkZGNmNTc3YzE1YjNmNWUzZDczOTRhOTEyZDE5Zjc0ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNzRlOWJhMDE0M2Y5NjBmNGIyM2JmOGYwZWU0ZTFkZmNkZDVmOWFlYWVlMmY0NjQ5YWRkODQyNTY0OTNkYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViNGUxYWQyZWYyOTEzN2UxOTBhYzk1ZTdkNjEyMmViOWNjMjg4MDU4YjIyNjkyYmNmYTJjZGI5NDM5ZmQyZjMifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/verification/pipeline.py#L97-L116",
+          "version": "repo-lines-v1:sha256:1143fafc0183339d6b41c2419340c4fb8a7bfd34330a4b050053fdde1ec65d6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNWFlODM2YjVlYzJkYWZmN2U2NThmMjkyMjE1NGI2YmQ4MDIwMGM1NDM5OGQzMWJhMDE2NDJlZTI2MGJmNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzODU0OWI4ZGI1YzQ0ZjIxOWE1MzFjMzIzOTZlNDdhOGYzMWZjMDQ3NzUwNDI3OTE5ZWZmMTNhOTY0ZTU2MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1MjAxOWNhZGEyNTI5ZjExNWE2NGIxYzQ4N2FmZTliODk1ZTBmZWFjNTY5NzcxOTMzY2Q4OTM4MmZhYTI5ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4a484721e354180840565cc81194813",
+      "statement": "只有 confirmed 或規則推導的陳述參與推論，沒有確認標註時 verdict 清單為空。",
+      "evidence": [
+        {
+          "resource": "repo://proto/envcite/canon/v1/reasoning.proto#L15-L17",
+          "version": "repo-lines-v1:sha256:7b8b63213c355dbfd87c4a0e423d9d2df378e841a02c3628b582c7c7f6362d0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxYjEyMjYwNTJhZTM3MGQ5NDI2YmNlZWI5NzcyYTkwMjEyMGUxOWYxNGY5OGZlOTU2NjFlNjBjMzQ0NDRhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNiZGJmODBkZjAxYTAyMTdhMGY2ZjE1YmJiMDY5YzBlMjVlYjNkNzYwZGU4MDNmYzk0MjE5MGYwZjM0MDZlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdlZTU0MDg2ZjY3Y2NjMWFhNDRiMTNjMjg0OGE0MGEwMmEzNGI5YTYzMDU2NTEyM2U5NDNhOGMyOTk3MmYyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI1YTI1NjQ0ODY1YzQ4YjQ2NDFmZjMxYzI1NWQ3M2VkZGZmZmQzYjMwZWRiODE4MDUwNjc4NDVlMWI5ZDAxMyJ9"
+        },
+        {
+          "resource": "repo://services/canon/migrations/0001_baseline.sql#L462-L462",
+          "version": "repo-lines-v1:sha256:af7010f5323b22be4d2cd4221d78630a21e262b87e0512b1f65f4418d854ef34:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY3MDEwZjUzMjNiMjJiZTRkMmNkNDIyMWQ3ODYzMGEyMWUyNjJiODdlMDUxMmIxZjY1ZjQ0MThkODU0ZWYzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY3MDEwZjUzMjNiMjJiZTRkMmNkNDIyMWQ3ODYzMGEyMWUyNjJiODdlMDUxMmIxZjY1ZjQ0MThkODU0ZWYzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE5NDVhODgwZTU0YTcyYzUyZTA1MjIzMTY5OTBhMjU0YjNmZDg1MDU5ODI4NjY1Zjc5NzY5YTg4MGY1MTY4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTlkZWRiNzlmNTkyNzliMTY0ZTg2OTA1NzE2ZDVmNTlkNmI2NGIwMjZhOGQzNGM2ODI1MjMzNmY2YTRjNWQ4NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b17bd1484994488d8c3e0f4fd337d666",
+      "statement": "推論用 clingo 通用 rules.lp 不含法條，結論為候選，罰鈣不代裁量。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/reasoning/engine.py#L1-L10",
+          "version": "repo-lines-v1:sha256:100f0fc56b87f92965832ceb9ebc484fb595b526cc1c0cbd598d79af31bb8453:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NjdhMTQ2ODNmNmRiZTNkN2YxYTlkOTA2YTdlMTQ4NDkxYjk0NmU2ZjJlMDgxMmYxMGZjYjA5ODNhYzQyZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NTc5ZWUwZWJiYjFkZjBkOGFkYTc2YTlkOWUyNWQ4YmU1ZmVhNzdmNjRhODJmYzM2YThlODk3ZDc0ZjE5ZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5ZGIwMGI5M2U3NjgyNTVmYTdjZDA5YWZlN2Q3YzQyNmFlNjBkNDk4NmM4MzI2YzhlOTkzNjI1NDc1MTA5ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69602ad6339849e88dccea5b2ff2d233",
+      "statement": "evaluate_across 列出行為日到裁處日的不同陳述組，不選最有利者，並以 uncovered_laws 標出語料未涵蓋的法規。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/reasoning/transition.py#L1-L14",
+          "version": "repo-lines-v1:sha256:a98d52612e19c6dcdee88d912498092204e5f04e8726412f0c7b8a46481baef6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNmQ1Y2I0ZTc0M2VkZGUzZjhjMzMxNGY0NjYyMTE2ZDlkNWU2YzkyNzkyMzA4ZDJmMmI1YmZhOGM1NjY1ZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyOTlmYjQyNGJlNDVmN2IwOGRlMDg4ZTJiNThhOGJiNmVjZWIxMTI1OGNhMmM1MjM4Zjk2OWE2NGFkYmJmZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d78eebe87ff542d195c71283d31b273d",
+      "statement": "行政規則與行政法院裁判以裁處日附在推論結果，不進前提。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/reasoning_service.py#L292-L295",
+          "version": "repo-lines-v1:sha256:fbed6dcf1ed931b1c9ae405eb99097cccf3fc74d35bf7922394e76e511f9b362:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFhODcwMjVmZTU1NjI4MzM1NDMyNTBhYzc5NmNmYTcyMTFhNzUxMjQ5NWRlNzg0M2ExNmZlYzE1MTQ5NmE2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNhYjQ1MGJkZjBiMjllMjU0MGQ4NDg1MGY5NWYxMzVlYzFlNDNkNGNjMzMyZTgyNmJkOGFmNDJmMTI0YzI2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI5OTZjNTZjYzc5OWNkYjE2Y2FiMzE3M2NlMzA3NGU3NTBmMjJlOTRiNGNhNDcyZWZlMTE2YTU4MmJlZjc1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmE0YTRjMGY1ZDJiYzViYmM2YTE1NGVjYzRhOTdjMDk3ZjhjNDYzMGNmMWNhNzZlYTQxOWNmOWNlNTcwMDAyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f702443b80e14ae2ae98a3bb8b80fd6b",
+      "statement": "Evaluate 並行上限 2、ExtractFacts 上限 3，取不到名額回 BUSY，查詢逾時回 EVALUATION_TIMEOUT。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/reasoning_service.py#L220-L224",
+          "version": "repo-lines-v1:sha256:d3066762d8267cde8ffa0b24cb22ce747948a7f04abe4d8a3b69c2dced290262:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg1M2Q0ODQyOTEzZmU1NDQyOTNiOTRkOGRjOTZlNmI5MDg1NzZhM2NiOWE1MGQyNzZlN2I0YTM2NTRiMzIxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE1NTU4YWQyMzE1ZGNkYzJhOTNmNGQwMWEwNzA1MjE5OTM2N2I5NWM0ZWUzZjE0Yzg1MzhkNjdiYjIxMjYxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA0MDM5NDhkY2I2MzI4YTg3NzNjMTU2MzA5ZWEwYzc5YmMxZGRiNGRmNTJjZDc4NzhhNzA1MjU4ZWU4OWUxYyJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/reasoning_service.py#L323-L328",
+          "version": "repo-lines-v1:sha256:83ea3ef1e0b48f1b5b3a72cf48886800e1090bc1593d55526066f6fc3e368f9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmVlZDM0YTA4Nzg2MTkyZmRiZjJiYmRmZDFkODc4MGRlNjEzZDc4MTI0OTRhNmE5MjE0Y2Q5YjJjMjFmODE1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRiZDIwZjNlMGUxZjBlN2NkNjMxYmI0NTZkODUzNmM0NDQ3ZDJjNTg2MWQyNDk0MWE5YWU5ZjU3NzRkMmIzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU2NDY1ZTRiMTI0YzRkZDI0NTU1ZGU4NGViZGExZDE1MmM2N2ZkYzBlNzY2MWNhODUzMTRmOTQ1MzNhZWQ3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjg0N2FjZGUwOGQ5NDg4NjYzNjQyMDk2ZDM3MDE2Y2VhMjNhNTgwNGFiNzAxZTdlNTkxYzNhN2ZkMTA3MDVlNCJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/reasoning_service.py#L50-L57",
+          "version": "repo-lines-v1:sha256:76aa6d05f7a2ebea632d1a4860ae98055bc75032777c1d7503f74f2227487d2c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZiNTZkYjllZDMxNGE2MDkzMjRjNTYyZmM5MDNhNzk0NmU4YTEyMzg3N2ZhZDhhNGZiYTBkYmJhZjU2MDJiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI4YTBhMjZkYTU0NDVkMzFiODY1ZTFjMjM4ZDZlZTUwNTE3YTUxNzI0YjEwMGE0MDFkZDFkNWFhMzY0ZWNlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTM4OWRkNzI3YmRjODRlMzNjOWNkNTczYzY5NWEyNmYyODY1NDkxZmYyODIxMzMyMTllOTE1YzYwZTllYzgzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRjYmNjZGI3N2NiYjllNTEyYTY3YTZmOGNjYTExMDgzMWVkMDViMzBjMzUxMzcwZjQ2ZWY1NzViYjUwMTlhMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1ac9c9c1c2a4503a3db793623fa2453",
+      "statement": "推論請求日誌只記字數或事實個數，conduct_on 晚於 decided_on 回 DATE_ORDER。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/reasoning_service.py#L137-L138",
+          "version": "repo-lines-v1:sha256:32295cbfbafa6ccc8d4cd1f2aec0ec39d8110ecb5852b31acfde9260d9c127c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBhMmNhYWFjNDVmMTZmODhhZWE1ZjhkZTJjM2UyZTE1OTQzZDljOTA0M2M4Y2MwZTExZTdlNDYwNWZkMTRlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwMDYyNzE5ZDYwYjBhYzU4YzdkYTFkY2E2OWE1YjFmNWUzYzU1YmRkMTE5MWIxOWRlYmE5MWMzMjI5NDIyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYThkNzczNjU4Y2UyZTdmNDAyZWFmY2Y3NDc0OGI4NWZmOTk2NDNlMDA4OTU0M2RiNTg1MTM1OWMzMjM1YTIxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2UyMWVmZGE0M2FjZjVmOWFhODM5M2EzZWEwNjcyYzE0MjM2Mjc5NjMzZjM0YjVmOTMzYjM2N2Q1MDRhNWIyMSJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/reasoning_service.py#L197-L209",
+          "version": "repo-lines-v1:sha256:839d7cee498ea936609ec8fbeb70b036bf4ba85bd809d520438af1b228103f7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZTYyYzg0MWJlNGJmMzVmNDg3ZDQ4ZDU3ZTAxMWM2NWVlY2Y5OTVkOWEyMGM3YTQzZWVhMmQ2MDNjOWQzNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMzljZTgyMWJmMTJhZmNlZDVjZWE4OWRlMjg4ZTg1YWU3MDY3ZDdhMzE2M2E1ZTNiNmM4YmEyMTM4YThjN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmZGY3NzU0MDc4M2Q0YTY1ZTZiZjVjYmQ4YzVhY2M5Y2UwNTU0ZDVlMDg5OGVlMmY5ZWRkZGEzYzQ0NzkzNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyYmY4MWM4NmQ2YWFhMmRjNTdlOGJkNzAyYzI3NmI0NTM0YzQ4NTVlNTI4MmZhYWM1NTEzMjJlYWU1NzBkZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3873a6c3f5ef47e2b22c571e6a0b26f6",
+      "statement": "ExtractFacts 的詞彙快取 300 秒，超過 12 個概念以嵌入挑候選，空詞彙不呼叫模型。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/case_facts.py#L279-L343",
+          "version": "repo-lines-v1:sha256:2fb0501faa37387ea0e1d0d4040ae777ba945855a0b13602371018ea3b3966cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNmYwZGUxNzRiNGM4OGNiMGRiYjU3ZWE0N2I1Yjc0YjZmMDYwZTM0MGM0ZGIwNTU2M2RkZjUyZGEwOWI5ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZjc5Yzk0ZjJjY2M5MWFlMTFmZTA2NmI5ZWJkZTg3YmQxMmY5MDU0M2UxZjJiZmZlZTNlZDMyMTAwYWFiMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YTNiZWU0NjRkMDFjNThjOWZkNWIyNzk5YjY0ZDc4NTRmYWJlY2Q2MGE5YTlhOTM1ZWI1ZGViNTMzNmFkNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzYjBlZGUyZDgyYzRkYjk2NmRiMTIyZjQ2MDg1ZTc1NWRkZmMzZTFhY2U4YzZjMzUzOTkyMDFjMzQ0ZWMyYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8962119c9e4454483ebbbd7040fcdb3",
+      "statement": "ExtractFacts 的程式檢查要求概念在候選集、型別相符、原文片段與數字在問句內，否則丟棄。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/case_facts.py#L217-L237",
+          "version": "repo-lines-v1:sha256:7194d07db098ca10e94786c55635176a0895a6cbf82bd4c19486e4e3a726b33e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4OWJjNzc3MDYwODI4Yzk1NTdhMGYyMzEyZWIzMjk3MmZhMTMyMjQxMTI3YTRjY2NkODE3MmViMjBkMDEwNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzN2FiNDg4NzY3MzJjYTJhNTM0MmQ2OWMwMTM3ZGNlN2YzOTc1ZGZhYjdiNWQ3YzFkMjk3MDY3YWM0MmFjZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwZDFmYWRjM2ZlMDQxNDZkZDE4OTVkNzk4Zjg4ZTdlODM2NzZkZTEyOTc1NTQ5Zjc0YTljMTExMjg4NjRiNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NWEwZWM3NmM3NjVlMzk3NmQ3YzRlYmU3MzkzODliZmFjNzBkOGIyYmEyY2QxY2VkNDYyOTNiOTE1MjA4NmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d77650bbf91f4a10aed10703bc6002ab",
+      "statement": "ExtractFacts 失敗分為 EXTRACTOR_NOT_CONFIGURED、EXTRACTION_UNAVAILABLE 與 BUSY，問句上限 2000 字。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/reasoning_service.py#L139-L178",
+          "version": "repo-lines-v1:sha256:a05c50d56704af744135e1d041bb82aae7bcd714209b6f12a67974e07c5acd95:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDg3MTA3ZmFkZTI4ZGU4OWEzMDlmOTgwNzNlYTM2NzRlZmRlNDFkYzU0YWNkZmZmMjg0YzUwZjM1ZGZjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxOTMxMDhjNWQyYzI5N2RjNjA1NDBjODQ1ZmRmYjBmZWQxYzJkZmFhZDlmZjdjOTM0NjM4ZjdkNDhkZGU2OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YWYwNzQ5NGM5OGE0OWZjMmY5MWM2MzU0NGY3NmZjMmYwNDhiYWJlMTgzNzE1Mzc3NWMwZWViMTE0N2YxMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MmI4Y2QxMDcxNDdhOTg0YzJkOWFmMmY0Y2I0ODc0YjhiYjU3OGVmY2EwMjAwYTFkM2MwZjFmOTE3ZDBmM2QifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

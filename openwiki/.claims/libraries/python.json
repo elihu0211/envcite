@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d2c1317fd8e488979792ebe32c820699ef8f4f33f66c7e55edafd223869c2428",
+  "claims": [
+    {
+      "id": "claim_bc337ce068f947e6b369208c260e0a8f",
+      "statement": "libs/python/* 是 uv workspace 成員，canon 以 workspace 來源引用四個套件。",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L5-L6",
+          "version": "repo-lines-v1:sha256:de2e6d0b8f2a5ea251cd2d44e9cc71821bbd88fc3012b848c828279b821be7dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVkNDQ4YTRkMTY2Mzg3ZmMzOWE2ZDE0NjBiNDNmZWIwZDc3YmIyNjAzYmY2YzM4NjBjNmVlODkyZTAxNjUwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ3OTI1ZjAxOWUwNDhlNGUzYjU5ZWJlN2M0YWVmYzVkZDJmY2Y5YzE2YTk0NGRiYmM3ZDViYjFmNDdiMGY3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWUyMGI2MDIxZWZjMDJjNDAzODA2YWU0NjY1YjcwYmUxM2FmZmRjYTQ0M2YyMjE2NDcxNjJkMGI0NTJiYTQzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNjYmRiZTBhZjM1MDYxYTVmMTY5ZDlmNDBhM2Y0M2JiYzg0MGJmOWQ3YjlkMGE3Nzg4ZmNlOWJmMDY0N2FlMCJ9"
+        },
+        {
+          "resource": "repo://services/canon/pyproject.toml#L37-L40",
+          "version": "repo-lines-v1:sha256:4825d4f96d740102ac7b7ab002b5337e6159487860dcd8851385372d471c1dc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBkODY0NTNiOThlNGRhMzRmMTU1MTBkYTVjNDZmZmY2MzI3OTVhMDA0MGNhM2NiZGYyZjIwZjU0MzU0ZDlkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMwNjMzNmI4NDBmYTJlMmVkNWI5NWI3ODBmYWNhYjhlNmY3NTRiMmEwYWIwMzVlYjUwNzMwYWVlZjRmNWRjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAwYmI0YmU3MDYwYTQ0NDVmNjVhNTc0OTEwYTA3NDQwZThmYzhmZWM0NzQwY2ZmODBjYmQ2NjMxYzEwMzkxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk3ZWZhMDU4OWY4MjRhZGY3MGY1MDFlOTdkOWRiYzBkNDUzM2ZjYmRjZWI3M2E4ZmFhYTJlYTE1OGJhNjJhNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d81a5f709280496d993ba9006d123d6a",
+      "statement": "envcite-grpc 的伺服器連線年齡 5 分鐘、最短 ping 間隔 30 秒必須小於客戶端 keepalive 60 秒。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/connection.py#L20-L33",
+          "version": "repo-lines-v1:sha256:a8776634212d682d40387cb9e20ae94ea412b97e4ac8d5046c45a7a2b0ec82a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MTExMzAwZjlkNmI0ZGIxNzQ0YTg4OWI3MWQxNDY3NGRhMDI4NmVmNGJhMGMzZDJiODg4N2EwYTQyODIwMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMjRkNTcxZDlhODEwZjBhNmI5ZDEzYmZhM2QwYzIwMjk1ZTIyMTk4N2YzMTBiZDhjN2Y1ODk0ZjVjM2NjM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOGUxYWM3NTQ4Mjc0ODg1ZWEyNzA1ZjBiYWNjNzY5NjllN2E2N2Q0YTNkMjUwYjI4Njk5MmNhMGMwYWU2MzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad851366f52b4cc498399c6a9008c01d",
+      "statement": "client_options 只對指定的唯讀服務開 UNAVAILABLE 重試並含 retry throttling。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/connection.py#L36-L61",
+          "version": "repo-lines-v1:sha256:1a2244e0fbf01f36b38b3e30e8cfcbee07f0a44baa48a36425d26ccb2151af96:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NTJlNGVjOWExNmMwYTk3MWQ4OTZkMTBhOWRmZWYwMzhiYjEyNGNmOTliN2FmZjkxY2EyYjdjMTZkNzg2ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMTY1ZmIyNDNjM2U4ZjAwOTNkZDU5MmUzNTIxZDg3YjRhMmY4NGVhZGRjYmU5MTU5MjFhOWU2MmU0YWI5YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_894c840ae3134cbda93fc95cde1cbdd1",
+      "statement": "remaining_seconds 把沒有期限正規化為 None。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/deadline.py#L7-L14",
+          "version": "repo-lines-v1:sha256:8e491b99644dc693909a7e257f2aee07c4822a39c9f8a352209e8a7acc9535df:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk4ZjBhYTI2OWFjMzhlN2Y1MDAzZjYwNmRhMjI0MWRiMWY5ZGY5YjQ4NWY2NmQ3NDYxNzgwNjExYmUzYjc3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZlYWFhNmVlN2YxNzYzZTIxZjA5MzMyMzgxMjNlNmY4MDY5ODg0MTgxYjgzY2VmNzM1MTJmMDc2ZWIyODM1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I5NGZhZGE0NzgxMGY4YmE2NzYwOGE2NmM1ZTNlOGU4OTE3ODIyNTRjOGNiNTRhMjBhMTlmMmUzOGRjNTgxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_50081d17e1234ec195e08aea1492d06e",
+      "statement": "stop_on_sigterm 先回報 NOT_SERVING 排空 3 秒，總寬限 25 秒。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/shutdown.py#L15-L48",
+          "version": "repo-lines-v1:sha256:a298a20373588769b6b2ae5d2893992ad18f195d6f5b0b1f4bb44c4af7760792:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZTg2ZGZkZjg5NGZmNmE0MzgzNjQyZTAzYTUzMmRkOGQxYmU4ZTVjYjJiNWRhNjA4NWI4NGM1NDQ3Y2EyMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMmM4MjMwNjRjMmE5MGZmZmRmMjBjMTM5YmZkY2QyODUzZjk2OTI4YjI3ZTQxOGJjMzM3MjUyYzBlNjExZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bce882d69d94d2ab6e68b6f6b224032",
+      "statement": "沒設 OTEL_EXPORTER_OTLP_ENDPOINT 時遙測不載入 SDK 且不加攔截器，RED 指標標籤為有限集合。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/metrics.py#L59-L68",
+          "version": "repo-lines-v1:sha256:8ded39c9ce8125b2cdb3b2b1c41630de46b949478dd4fa610cb7c7eafc3d210c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxOGFkZjZiNDAyZTQ3MWI1OTA4ZDQ1NjY2YzFmYzU3NmZmMjY0MGQ2NjQ4OTVhNmI3Nzg0OTk3Y2QyMmVmYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlYzFiMzVmYzk0OTA4OGYxZTRhZmVmZThkODU0Y2NkYmEyNjI3Y2Q0YTA1ZjIxYjQ2NmQ5YzkxODY1MTgyZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhN2IzY2Q5NDc0MmVmNWM4YmJhODFmNGMxN2FlZTA1NGU1NjQxNTgyYjNhMzRlM2U1NmExOWI3NmUyOTIyMWEifQ"
+        },
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/telemetry.py#L24-L54",
+          "version": "repo-lines-v1:sha256:0c0c59f1a57acadd11de6faef1c6ddc2cd74eb9752de08cbffc81c4826237bce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxYTdmMDYwZTkyMjZjODgxNDU3NmM1Y2E0NzU0MWJmNTI3YzFkZmM0Y2FkYjYwYzcwN2EwMTY0NTM4ZWYzY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYjdhMWFiZjgzZGI4MmQ4MzY2NDU5YjVlNDNmOWJiYTYwNThhYzNmZGZlMDgyM2MxZGI2NjA5MjlhOWU4ZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMWZiNDAzYzY1OTM5YmQ2MzRmMjY3ZDA0ZjM5ZmNkMTFkZWE2ZjVkZTg1YTQ1ZjJlMGQ5YjUzZmVmMmZjMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04c7b7dee635465590b203a58fe6450c",
+      "statement": "jobkit 依 Disposition 決定隔離、斷路重試、FATAL 或 FAILED，預算用完回 OK。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-jobkit/src/envcite_jobkit/errors.py#L62-L68",
+          "version": "repo-lines-v1:sha256:e3e8f365e49d3027004dad14ccd4547c58d2e3dc1ab6d617466594f210ddd823:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M2YjI5N2EwNWExN2ZiZGM4OWUzOTNlMzYwNmQ5NGMxNTBiMjcxMWVhMWQzYzM0MzhiNjE4YzQ2N2ZkNGQwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMzZjE4NzM3ZmQ0ZjI2MDg5N2U3N2JkZGFiMGYyNThmOWZlYWI2YTA4ZjI5MjU0MzM4MWExMDBmZDdhMWYzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFiNjA1OGMxNDZiYTkyYWQ0NGJmNzFiMTAzNjhjODNkYmYzMzk1Y2JhYzhlY2Y5MGIyOWI1NDQ1ZWM0NGQyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://libs/python/envcite-jobkit/src/envcite_jobkit/runner.py#L161-L188",
+          "version": "repo-lines-v1:sha256:4e45edd19c7dc4e6d63ec393b6522628b2156071b6c812745b0e283893ffdff0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YTU3NDAwMWJjNzQ4MTQ0MGNjZjkzMzk3M2M5YjMxOThiNmZiY2I2NTZlMDcwNGVjNTI1ZmFkNGI3YTdjODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5N2M3MTI0N2FmM2NkMWVkZjU1NWE3ZDEwNzU5MzE1N2Y2ZGMyYTIyYWYwZGU4MmU3Nzc0YWJmMTBmOGFkZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwYzk2Njk4N2MyOTFhYzJjNGU0N2QzZTE5NmQyMmFmZmZhMjI0MGNmMDU5ZjllMGVhMTlkNDM4NmQwMzA1MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MTBjZDU0MDdmMDliMWI1MDNiOGM0NWE5ZmM2YWE3MDZkNDk1NjcwN2ZjMzk4ODQ0Y2M4NjgwOTQ5YzkxNmMifQ"
+        },
+        {
+          "resource": "repo://libs/python/envcite-jobkit/src/envcite_jobkit/runner.py#L75-L90",
+          "version": "repo-lines-v1:sha256:c8b32aba6c678722c5e77b243003285715e24bce62e7163bda4d46a692bde3fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YjYxNTFkMzlhOTY3Y2ZjYjEzOTdlOTk3M2RiMGM1MTQ4MDE2ZTFlOThjMzUwNzM3YjI4YjY3ODJjYThjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZjJhMDk2NzUxNmFhZjUyOTczYTE3MzM3MmM3MzlhOWRiODc5NGYyZWFlNWJhNTU0OGRmYmJlNTA3ZWUxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZTBhNzA0ZTc3YTYzYTA2ZDgxMDAyM2U5ZDRlZTg3MjMwNzJjMGNiYjE3ZTNjMDJkNWQxNWYzZGY0MGRmY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2MzZlYWYyMGJhNDlkYjYxY2ZhMWUxYjMwMDkwMGI0NzQ0MTZlM2M1MjgwNDkwYWE3MGFiMDc3ODg5MjdiN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b490c887f29a44b1b1508c27d063c123",
+      "statement": "ExitCode 是 Job 結束碼契約：OK=0、FAILED=1、FATAL=2、TEMPFAIL=75。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-jobkit/src/envcite_jobkit/exitcodes.py#L1-L14",
+          "version": "repo-lines-v1:sha256:82da57cd360781bb5a2607f9e6861a159536f0263c0ee736d5294eb18af73298:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMmJkNWU0NmJhZDBmYWRiNWNkYWFhYTQxNWM5MmNkOTg3OTk5NTgzMzIyMWFlMDRkZjZiMDFiMTI4ZGRmNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZTc4NDkyNTgwM2NlM2I2YWZjNjQ4OWY3MGUxYTI2MzliYzBkOWVmYmE2ZTk4MDUwNzMwOTVjZDM2ZTlkMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_411ed2a59ce54e80b864297821f669cc",
+      "statement": "Policy 優先序為環境變數、設定檔、呼叫端預設、內建預設，未知欄位報錯。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-jobkit/src/envcite_jobkit/policy.py#L122-L146",
+          "version": "repo-lines-v1:sha256:7a6c875c6e74f6f83fc89ed762129a97cc3562b73b11fbf09c63dc9b4dbe45c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMTUyMDI1MDgwMzY0ODg0YTYxNGJiYzU1ODM1ZmU4YjQ4NzczZjg4ZGExN2UwNTExYTYyM2M1NWZiMDE4NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkOGQyOWQyNGEwNDdjOTgzNWI5ZmI5NjdhNDBiOTJiNjFiMmFhNDUxY2ZiYzllMjQ0N2E3NzEwNmJkY2IzYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c92b3d75609345f7bd2c2722136fa060",
+      "statement": "envcite-jobkit 與 envcite-segmenter 沒有第三方依賴。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-jobkit/pyproject.toml#L7-L7",
+          "version": "repo-lines-v1:sha256:8bfea17e6b2d7883cf14a2a33d25532281b01c08658f2349179dbae7ec9a5b7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmZWExN2U2YjJkNzg4M2NmMTRhMmEzM2QyNTUzMjI4MWIwMWMwODY1OGYyMzQ5MTc5ZGJhZTdlYzlhNWI3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmZWExN2U2YjJkNzg4M2NmMTRhMmEzM2QyNTUzMjI4MWIwMWMwODY1OGYyMzQ5MTc5ZGJhZTdlYzlhNWI3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2I5MmFhMmFhMDJhMjY0YWEwZjFhYTRkODQxYTU1ODJjNjM4OThiODlhYzdiOGQzNmQ1ODE1OTZkZGYyMGI5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNmN2YzZjIyMGZmNjc1YjgzMmNkZTU0NWI0ZDUwYjBlNjhlODg2ZDc3YzFiYTlkMGYwZjRjOGFhNDVjYzJiNyJ9"
+        },
+        {
+          "resource": "repo://libs/python/envcite-segmenter/pyproject.toml#L7-L7",
+          "version": "repo-lines-v1:sha256:8bfea17e6b2d7883cf14a2a33d25532281b01c08658f2349179dbae7ec9a5b7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmZWExN2U2YjJkNzg4M2NmMTRhMmEzM2QyNTUzMjI4MWIwMWMwODY1OGYyMzQ5MTc5ZGJhZTdlYzlhNWI3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJmZWExN2U2YjJkNzg4M2NmMTRhMmEzM2QyNTUzMjI4MWIwMWMwODY1OGYyMzQ5MTc5ZGJhZTdlYzlhNWI3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRhNjFiZjA1MDc2MzU0NGRiMDI1MTQ4Y2E2YmRhYWMzMzFjNTJkNDQ3NjRlYWNhYjhiM2MyNjM0MDEyYTNiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNmN2YzZjIyMGZmNjc1YjgzMmNkZTU0NWI0ZDUwYjBlNjhlODg2ZDc3YzFiYTlkMGYwZjRjOGFhNDVjYzJiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf235b4b89d949d29e3dba9d633924a7",
+      "statement": "segmenter 以 lexicon 最長匹配加漢字二字組斷詞，tokenizer_id 由演算法版本與 lexicon 摘要組成，兩端不一致會無聲失效。",
+      "evidence": [
+        {
+          "resource": "repo://libs/python/envcite-segmenter/src/envcite_segmenter/__init__.py#L1-L11",
+          "version": "repo-lines-v1:sha256:e19b1ad3c3095a0789d1a3da5b5c23cee4cb1883ac41616b54945b9d4783da8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZWYzNzMxZjhkMDM3MjI3ZmViNjVlZGM1ZjQwNDRlMzg2OTk4MTc5MDI5YThkNWZjMTU2ZTU0YjYwYWVjZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://libs/python/envcite-segmenter/src/envcite_segmenter/__init__.py#L34-L40",
+          "version": "repo-lines-v1:sha256:5ecc8a78b00d4e8cfae013022de7e1f8ac0f94443a054957a236194daa07db6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRiOWUzODU3NTQzZjFhYjBlNzg4MWRmZTRmZDg1Y2ZmYjVhOTYwNWI4Mjc3MmFiZWU0ODRlYTJhYmM1NTI2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2MDIxOTI3YmM3N2IzNzBiMzY2MzZjYmM1ZDM1MjliMzRjZGY5ZjMyZmUyMWFmMGIxNTE2OGQyNWEwZGM4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGNmNmZjZDY2ZTFhZWNhY2UzZDA3ZTQ1MmJmODg5MmIyNTM4YzkxMTEyMDc1M2EwYmE0MTA5N2M4YzE1ODE0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmMwNWE0ZTBmZjJiZDc2NDRjNjI4MjJlOWFhZDRjOWU5NGI0MWMyMWEzNTcyZTczM2U2Mzk2MmMwMTNlMWRkYiJ9"
+        },
+        {
+          "resource": "repo://libs/python/envcite-segmenter/src/envcite_segmenter/__init__.py#L86-L127",
+          "version": "repo-lines-v1:sha256:fb4604975000ea11f6f679f79068c112f16f883b0e0f50b37ed69bab09a4b6ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTg3NzUzZGUzZDEwYzNlZDY4NTk3YzA2NWVlYTIyZmVjNjk3MTg2OWU5MWQ5ZmRiNzllYjE4YWJiZGZmMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NWZjYThlNTI5MDRjMmUzMWU2M2M2YzQ5YmQ0Y2U4YTY3OWI1MDczYjFiNTc5YTdmYWExN2UzZjk2M2MyOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNDM4Yjk2YzBlODRkN2MyY2FjMTYyYjJiYzk0M2YyMDMwZmJkMTRkMDA1ZDgwOThjN2RiMjE1OTY5MDdlNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ZDY0YjI1MDk3YTRjNTQxYTU4NzgwZjEwNTE0NzQ2NjU2NWI1MTQzZmI5NTA2NjFlOWQ2ODYyNDkxNTkwNzAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9631da30ed705a07b0fb9f7af7fe3bc2686e5a9c70a02003806cbaaca895dfcb",
+  "claims": [
+    {
+      "id": "claim_1bf602a66ee94688963cec3490f4d099",
+      "statement": "ci.yml 在 pull_request 與推送 main 時執行，changes job 以 detect-changes.sh 分流，gate job 永遠執行。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L46-L82",
+          "version": "repo-lines-v1:sha256:25d71cb6b689ead4081a0221741fba0fa09b26322f62ad2beb791cd9dfbbe838:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MWZhY2U2ODBhMzQ0YzcxNjc2Y2ExNjEwNTgxMzkwZWU3Mzk5YmNjN2IxMDA3MzM1NGE5MmNlNzdlMDRhMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3Y2Q5OGE3ZTdkMGU4NDZjMjQxZjI3MzUyOWZkZGY2ZDJiOWYzMjc0ZDc3M2NjODI3ZDBkODlhMGU4YWVjMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMTg5ZmI5ODI4MTRlYTQxYjVlMzQ5MzMwOTIzMTFhYWM5NDNiOWJiMGY3YWZlNDA3NTNjMGNiYTNlYWQzZTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L5-L8",
+          "version": "repo-lines-v1:sha256:2c0e0549d6301cba7847d5549dead9ccdfad54550451c0fee075aecd3167663d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAxOGZiYzc4YjI2OTQyNTRjMzA2ZGM3ZDdlMTI1OTNmYjYxNzUwYzljNDRhOTAxNzRjMDAwYTlhYmYxMjk2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU2MWIwZDUzM2RkZDE2OTFlNjY0ZGJjMzRjYzczYWRhNTgwZmU1OTI0OWNmOGQzYjNkODNiZDc0ZDNmYWM2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0eaa4c8843ae421785c16f441e111636",
+      "statement": "test-platform-neutral.sh 擋下 ci/*.sh 與 .githooks/* 讀取 CI 平台變數。",
+      "evidence": [
+        {
+          "resource": "repo://ci/test-platform-neutral.sh#L9-L31",
+          "version": "repo-lines-v1:sha256:27bf2f25bec5dcf6c3298907f4c1c5b5759141bb1f8c585a3e4c771f18147737:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMzY5MzI4MGQ3YzQ5MDhhMTk2NzVhM2YxMmE0ODVlYjBmMWQ0YjM2ODUzZDE1NmM1N2JkZjFiZTRiNTE4ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYjZlMzhkNmJiYjQ5ZDAwYWRjOTA3OGRjYzQ0MWJiMTBkMDg4MTgwOGY5MDIwNmM1MjgzODUwOWI5MWU5NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZDE2OGI2MzAzY2ZiYjFhNjJmZmY0ZmQ5Mzg0YjEyOGNmZTFmMDBhZGYxZmQ2MGI2ZWQ0Yzc4NmJjMWIwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26498a4e0f4a4b3791b2667f9b23227a",
+      "statement": "ci-scripts job 執行 ci/test-*.sh 離線測試。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L84-L98",
+          "version": "repo-lines-v1:sha256:38e7af88014cd90351eccd2749450fe970d79d1734176785157e0c7cf7894f42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjIwY2NhMWFlOTk3ZWExNGQ0NTcwNjlkMzM3YjgwYTg0Nzg5Njg3ZWU5MzI3ZGFlYmY1YmZkNzg4MmFmMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNjQ4NzAwZDg4MzM1Mzg0OWM4NzgyZGNmMDI1NTQ5MDU4Zjg2MTkzYjk4NjMwMmU5NWYzZjlmMjNmOWE5OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNDVmMjAyOWZhNmFjYzcxYzYzZDFiOTYxN2YxZWRmNmYyZTg1Y2I5Mjk4YWQ4ZTVhMzk5OTJmZmE1NmYwYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNjE2NDk4YmFlNjVkYzJkYWEyOTY5MTRlNGY3ZjA3NDZkMWY4MTI2ZTgyYzJkZTVlNmYyNTk4ODE2NjQ4NDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07c7bdf0bba841d2a27d81d46e538e49",
+      "statement": "platform job 建置後用 check-no-changes.sh 確認 openapi/ 已提交，canon job 以 pgvector PostgreSQL service 跑 ruff、mypy、pytest。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L194-L202",
+          "version": "repo-lines-v1:sha256:2c7c64cec086a344c0688178317e47c49cb2e5192ac75da34fd632c41412a33d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA1MjY4MDg1YzAzZTViYWUxMjliYmJmYzFjMmFjNWNlM2FiNTM4MWM0MjcxMGQzZTBjODkwNmZkOTc4YmQ5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I3ZmNkYjAzMjYyMTNhMTdlY2IyOWU2Yzk3Yzc3Y2I0NmMyMzhiN2EzMTcyNTljMzkyOTU1YjE4ZjM5ZjMxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmVkZGZkMDliYWIwOTc3MWQzZDk5Y2Y0MjNkNGZlOWY3NTI1ZDYxZjdjZWVjZDc3ZDQyZWQwZGQ1MmM3NzdiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY0MDliZGVlODc2ZTI1MGYzYjUwNzhkNjY1MWZiMzdiYjNkNGY4NzRkODVhZjVlN2FjZGQzODk3NWVhMjA2ZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L262-L291",
+          "version": "repo-lines-v1:sha256:ca7e69414c2b697aa3efb13966b2680babe968fa931313ce5c9f6ef6e2bced79:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmFkNzZhMzI2NDg3YTgzOWZmYmYyNDc4YzI2YWUxOTlkZjBkZmViZWU1YjNkNWJlMmE0M2FkM2NjZTcwODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOTQ5ODFjZGU5OGEyOTI2OTM3NDA3ZDdlMWFkM2IzYzRkZjBkNDk4ZDRmNDMyNDljNTYxN2FkZDNiZWU3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiOGE4MmE2OTdkYjRkMDRhMjhlMzU3MzZiM2NiNDA2NWFmNGQ4OWRkYWFlY2QyNGU4NjYzOWU4Yzc3YTUzNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MTFmNjhiZTJlZjk0MzY4MTBkMjcwOWNiZDVjNDc1YjVlZTkzMjQ3OTRhYTRmYjQyMTA2ODU0ZmUwNDVkNjgifQ"
+        },
+        {
+          "resource": "repo://ci/check-no-changes.sh#L17-L24",
+          "version": "repo-lines-v1:sha256:e37e794b330cd0b1a0d55bdfba36bf5d55c2c348c383280cebfe6b218b90f08c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjJmZGFjZjAzOGVlNTViYWM4N2I0ZTM4ODA5MDZhNGQ3OGM4NmY5Mjk0MzE2N2E2YzRhYWY2YzlhYjNjZGZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVkZWFmZWZhZjJlNTNhMDZlOGI3OTlkZmU4NTYzMTE3Mjg2YWNjOWQ5ODc2MDkwMjkwNWIyODczNTRmMGNkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM5MTg0Yjk2YjhkNDQyZTM1ODQ5ZWEzNzJiMmM2NzkwZmEzN2MyNGQ0ZTliYTBiYWQ5MWM2NDE2NmY1YjEwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ebfe930a6604a1bab8857fdc16a91be",
+      "statement": "check-regenerated.sh 以重新產生前後的快照比對，不依賴 git。",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-regenerated.sh#L6-L36",
+          "version": "repo-lines-v1:sha256:4fc8b90f109b2af1fd051083c4117a79bdd9c881e6a97a10eec6cb31cbf0f03e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmM2RhY2M4M2MyOTZjYjNlMDQ4MGYwMmQ0MDVjODM2OWE4YzE1ZDFiMTBmZjgwYWRiYTFjZDJmMDNlMDQ3MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZDc4MTllYjQ2MjQ5OWQzZTJlZGQ1OGJlZGQzNjczZDkxNDc2OWIyODAyNTgzYjVlYmY1OTM4MmQ3MTA2MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwOGY1N2U0NTczMDBlYmRhMTI4YTliODliNmU1OGRmNTcwYjEwNDE0Yjc1YWE0ZGE1MjIwYWIyMjJiMTRkYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12796c6bfaca42a58a6c4b168af63d15",
+      "statement": "check-openapi.sh 預設對 ERR 等級破壞失敗，--allow-breaking 由 workflow 依 api-breaking 標籤傳入；基準無規格則跳過。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L145-L149",
+          "version": "repo-lines-v1:sha256:f3d1cc542c78655539e1916e2510369bff06e8a45aa9683f64d83275f52ec16c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU3NWIzZTcxNzQ4MWE4NGU5YWJlMWNmMmZhY2U1MmIwZjVlMzcyOWY0MWVmMjEzNWY1Nzc4NjE5NjViOTNkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE1MjQ4YmNlODRmYzk4MTFkMDg3ZjdlZDYzMWQ5ODg2ZWU2OWMwM2E0MTU1Yjk2NTY2M2ZjZjNiNDFiM2RhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I5ZGZkNzA1YThlNzA3MDVmNTRlMGM5YTM0NDZhM2JkMGJmMGE0MDgyNzFiZjA1YjBjYzQxZWE1NjQwZWI0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGRiNGRjYWJkZmZhMmFmOWJkYTdjMWViMmU2ZmYzMGM4NWJlOGEwNzNiODdlYjRlY2ViYTBmZjhhOWEyNGFjMCJ9"
+        },
+        {
+          "resource": "repo://ci/check-openapi.sh#L25-L42",
+          "version": "repo-lines-v1:sha256:34280f240147b1c21ed24104ec03248f31f26005431ef3f1e591a3426092beb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OWZmODk0NzQwNTE3MTg5MjQ4MzZmMTcyZDE4MTFhMGMwM2VlMDVlMDUyZDIxMTM2ZGI5Y2ZjZTI4OGRmZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2M2RlNzg0MDExYTY3YWU0NDc5ZjU3Y2ZlNDFmZGQ3MTEzZTQyOWQ1M2QwNDk2Zjk1ZTYwOTM2MGQ0NWNiMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_329690afba6b41d09b82d5aeb98b5889",
+      "statement": "check-docs.py 要求知識節點的 front-matter 包在 HTML 註解、type 為四種之一、owns 唯一，並檢查相對連結與錨點。",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-docs.py#L105-L147",
+          "version": "repo-lines-v1:sha256:f30eef7a4d7f5559a209a05ca046a221a56548cf390763bf5f73f37ccd701abd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTA2ZTZmNDFkMDIyZWQ4YzQ0OGY4YjdlYzE2MmVkZTM0ZDg3MTU1ZDIzODI0ZTY0ZTcyZTRkNGNhOGNhNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YWY3YzJhYzIyNzk2MGZjZDVjM2NjODgwZDViMDhjZmIzOTcxMTJkYTgxMGJmNzVjM2Y0ZWJhYTNhMzdlNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NGE4MmQ5MjY2MTMxMGY1NjRmMGM0NmM2MjZhODJiMWE3YjFiODM2ZmJiNmQwYzI5YjJmMTlhMjk2MGFhNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMWY5Y2FlYTc5NjQ2NjAxMDQ2Yzk4YWVlYmM2NTI0MzNjNTNjOTQyZDU5ZjJkN2ZhYWRjMDk0OWU4NDg3MTUifQ"
+        },
+        {
+          "resource": "repo://ci/check-docs.py#L13-L23",
+          "version": "repo-lines-v1:sha256:dc1eb70d972e57c2312b750630163abcf19b102c9b0eb138489d37568b9e4352:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYjczMTUwYWRiOWUzMjUzZDU4ZmJhY2EwMzAwNGM0NTI0OWQyZmIzOWZmOTQxYjVjODMwNjQyZTcwOGIyOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5ZjFiZmEyMjNiOGU0OGIwMTRmNzY1MjIxZWMxNDM0Zjk3NWNiMjVmNGVjMzYzMjkwNjcxNzk4NWIxMDY0MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZTE4NDQ4MzQ2NDQzOGZmODU3Y2EwZTk2YTc0YzU4MTE5NTJmNDMxYjk5ZjkyZGE1M2E3Yzg4OTAwZmY2MWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de547152bdd14db3bc49effaee5aada9",
+      "statement": "check-docs.py 只略過點開頭目錄（.agents 除外）與固定的產物目錄，所以 openwiki/ 下的 Markdown 會被當成知識節點檢查。",
+      "evidence": [
+        {
+          "resource": "repo://ci/check-docs.py#L154-L181",
+          "version": "repo-lines-v1:sha256:ff15c253472051d18d37ae50ce845a7646275480d79dadaab84e7f7c3b04053f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YWFkMzM3YzBiYTVjYTcyYTFmMTQ1NDEwYWFlYTEzODM2ZmI3MzI5ZDYwNjMzNjUxOGRhMTZmYWZiNjg2NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMWViNjZmODFiZjNjYzhlNWRjNWJmMDNlZmQ2MDY3NDQzMmU0YTRjZGE4ZDEwMTA0MDE4NDQxYWQwZWU1NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MDhiNTE1NzA2ZWExNDAzMjk2NWE2YWYxNjUxYWNiZmFmYTZlNDM0OTcxYWM3YzdkMjNiMjZjZWIxNTA2NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjYzk2MDBmMTBlNWI1ZmUzMzBjODJlZDM4YjQ1OTcyYzRiNTYxZmFhNTE2YTk0MmZhNjM4YTIyYzVjYWQ1ZGUifQ"
+        },
+        {
+          "resource": "repo://ci/check-docs.py#L19-L23",
+          "version": "repo-lines-v1:sha256:cd6c4a87616e57f52ab465c4c38112ebdbf30c3e88296a9fa866d83c0be6824d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2RkZGM0MzlmZjFjMjZiZjMzZWQ3MTE5YmEyMDk1NmJlYmUzNmU1M2U1ODhiZTRjOWJhYTA0MjdiZTgyYWVkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjcxYTlhMTBhYjU1ZTQxOGMzYzc3OWM1NDU3YjBkOWMzYjVkYzFmYjRkM2RhMGIxMDg3ZDZlYzg4NzA2MGYzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNlMTg0NDgzNDY0NDM4ZmY4NTdjYTBlOTZhNzRjNTgxMTk1MmY0MzFiOTlmOTJkYTUzYTdjODg5MDBmZjYxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e3b102bc8274c23a4164bd9466112ce",
+      "statement": "映像僅在 push main 時推送 ghcr.io，release-images.yml 可手動一次推三個服務映像並從 ci.yml 讀版本。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L355-L371",
+          "version": "repo-lines-v1:sha256:569752eb25c960457d8aca120eeed8eb0f10a9fca9ec0f59d0bd7e64a1fef0b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZDRkZmM5NjM1OGJkMGM5YTRhYTRlM2MzMzgwNjNjYzJmNmQ3YTM3NTkzNjFmZmNlMGFlZDllMGUwNWM4MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjOWNkMDE3ZmQwNTM3NmNlMDFmMTBlZTIzZWE1YzJlMzc4M2Y4NDBjZmI3YWIyMDM2MmVjZmVmYTI0OTE2OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZjQ0ZDQ3MGNlMThkNzA0YTA1ZGU5NmE1ZTAwYTFlZWE3NDZkNjc3YWRlMGNkMWM2M2M5MDI3NmRkZmNmOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ZGI2OWU1N2Y3MDJlZDAxOWY1ZTg1MWQyMjAzNzJmMTM0NGRlM2EwNmQwZjEzMWRmMWM3MjMxZjhlMjNhZDAifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/release-images.yml#L6-L39",
+          "version": "repo-lines-v1:sha256:e537c0a7f738508e7ed080f24c3d4ad4913bf5ee2892af5ee6f49d629c931208:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0Y2RkOGYxZDIyMmVkODlmMWExYjIxMjRiZDkxNzlhNTM5OTY5NmQ4MjEzNzlmNjg3NGRiNDI3ZTU5YmZjYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzN2MyZWY3OTQyYjM0YmQxYjBjNTBkYTg2ODBmOGE4N2Y5Y2M0NWRmNWQ0OTRlOWIxYjA4YzQwYjdhOTA2ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5M2E3OTk5NGYwMjhkOWJlMGZlNmVjZWE0NDk0MmFjNGU0YjdmM2IzODcxMTViOWUwN2Q0N2QwN2ZhYTk0ZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0eb4dcaa862d4104b736e6dff61df6ab",
+      "statement": "build-image.sh 只有 --push 才推送，密碼從 REGISTRY_PASSWORD 經 stdin 傳入；retry-transient.sh 只重試暫時性錯誤。",
+      "evidence": [
+        {
+          "resource": "repo://ci/build-image.sh#L13-L19",
+          "version": "repo-lines-v1:sha256:1b7638642024e421022998e619bd8e1c34fd0b9f999a6692be1e73af07ef1410:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI2NWMyODJiYjdkYjdiYzA5MWQ4OTlkN2NkNTQ5YTE5MTYzODczZGY3OGExODc5YzhhY2Y2NzhkNGVjN2VhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZmYmMzNWYyYmY5NGQ0M2RmNjEyZTAyN2RiMTk4M2QwMjBmYTMyMGVhMzU5YTJkNTdhNDFiMDcyYzg3M2JiZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFiMDZmZDg5NTdmODE1MmM0MDJlOTcxM2E1MDA1Zjc2MGU3YmRkZGMwZGZhYjRkZmM0MGExYTU1ZGRhOTkyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFmNjNiNDQ0NGZhZjE0MTQwN2M0NzQ3ZDQ3OTg5YjEyODNhYjJiNjQ1ZTc3ZGE4MzI4ZGJjNGI2NGYxYjMzMiJ9"
+        },
+        {
+          "resource": "repo://ci/retry-transient.sh#L6-L12",
+          "version": "repo-lines-v1:sha256:b808756ebf3399d1074a612ca13a55166bbf02fa3467332ecff42cf014024a98:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM5ZWU2NmNjNjJmM2E2NzNkMDcwOWU5YmUyMTIxM2NiZGEyODQ2MzIxNTI2ZGQ2ZTBhMjc4MWY4ZjAzN2E5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA2NWIxMjg3MzM0NTlhNDUyZGQzYzFhMzgwNGNhOWQ4YzIxNzdmYmYxMjZlZDAwZmE5YTRlMzBjYWMwMzYxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ViYjQ1YjIxNzU2MDExNDc2ZWNkOTFlMWU2OGU0Yjc2ZWE4ZDUyMzE4Y2E4OGNkYWVkOGZkY2I0ZGUwMWZjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkxNzZkZDQzN2JiY2YyOWY2OTNkZmFlM2ViYmMxMzMzYWU4YzAzNTE1YTg5ZTRmMDNiZjBmYTU4NjNhMDFmMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f6ea9ddb91c4daf939684ecf36165b1",
+      "statement": "pre-commit hook 先跑預設分支守門再跑 format-staged.sh。",
+      "evidence": [
+        {
+          "resource": "repo://.githooks/pre-commit#L1-L5",
+          "version": "repo-lines-v1:sha256:0a1669167969e96ced1b895c01c2807d595e3a70ba9f372441522c7e06b6dfd9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgwNzZkM2QyOGQyMWUwMjAxMmIyMGVhZjdkYmY3NTQwOWE2Mjc3MTM0NDM5MDI1ZjI4MmUzNjhlMzMwNWFiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZmMzVkZDRhMDdjODFmMTk5YTE5MTZhMDJkN2MwNGZjZjkzZjJjMTY4Y2IzMzQ5ZjAxZjJmNmE4ZWFkM2Q3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

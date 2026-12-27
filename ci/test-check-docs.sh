@@ -49,5 +49,6 @@ assert "--" in broken.split("-->", 1)[0]
 assert not mod.skipped((".github", "SECURITY.md"))
 assert not mod.skipped((".github", "ACCESSIBILITY.md"))
 assert mod.skipped((".github", "pull_request_template.md"))
+assert mod.skipped(("openwiki", "quickstart.md"))
 print("ok   front-matter 包在註解裡；裸的 YAML 被擋下")
 PY
