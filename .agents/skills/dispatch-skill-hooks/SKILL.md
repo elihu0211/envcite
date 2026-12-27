@@ -1,6 +1,6 @@
 ---
 name: dispatch-skill-hooks
-description: "一個事件只接一條宿主掛鉤，由派發器讀各技能的 host-hook.json 分派，之後裝新掛鉤不用再改宿主設定。用於替專案或所有專案接上派發器、用派發器停用某個技能或事件的掛鉤，或掛鉤重複觸發、沒有觸發時。"
+description: "以單一派發器取代逐項接線：每個事件只留一條宿主掛鉤，讀各份 host-hook.json 分派，並提供 --check 供 pre-commit／CI 整批檢查。用於替專案或全域接上派發器、停用某個技能或事件的掛鉤（skip／enable／args），或掛鉤重複觸發、未觸發時；不處理技能本體的新增、移除、更新與指示檔維護。"
 license: MIT
 compatibility: 需要 uv（Python 3.11+）。派發器裝在專案的 .agents/skills/，或家目錄的同一位置。
 metadata:
@@ -31,7 +31,7 @@ metadata:
 
   ```json
   {
-    "skip": ["structure-docs", "build-tech-deck:post_tool"],
+    "skip": ["structure-docs", "build-deck:post_tool"],
     "enable": ["build-knowledge-book"],
     "args": { "audit-obsidian-vault": ["--strict"] }
   }
