@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:93cfef5bce1059a545a3698ebf71f440277ebfb3c2bbab843d98cb68c9cb3560",
+  "claims": [
+    {
+      "id": "claim_79e620676c464fb18f615814a4d45943",
+      "statement": ".NET 與 Python 服務只有設定 OTEL_EXPORTER_OTLP_ENDPOINT 才匯出遙測。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/Telemetry.cs#L38-L39",
+          "version": "repo-lines-v1:sha256:b10b7ad33e1d0cd95641e17e14f8a8bfa030957317933b1fba8674bc7da225cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjcwYTkwOTY1OGRhMGQ5Y2VhYjcxZDA1ZmUyN2IwMzU0MjMzZmUxOWUzMjAzMTdkOWM5MWI2ZmJmODY3OWM4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU5ZjFmZTY2MmU0ZDkwMjJmNDAzZTNhY2ZlNTA0YzNhNzRmM2M5NGUxMTc4NmI0ZjA3ZDJmMWZjYjI0NDZmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGU2YWE0MzdkMGEyZDU2MzdkNjE3ZWViMTY4MDMzMTVkYTZlNzQ5MmQwNDg2Y2M0MmZlYjFlNGRjMjFlNWJiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2M1ZWRjNWVjOWZjNGU1MjY2MWM0ZTNmMzBiODI4MTQ0N2QyMWRmNTczMDkzYzhkMzdhMGRmNTUzOWE5YTJiZCJ9"
+        },
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/telemetry.py#L29-L30",
+          "version": "repo-lines-v1:sha256:158c7f9ff91fd061073a42963b41a1fec075d512b0b32497729d270700d8674e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWNhMzUyZTE5MDg5NzkzMTJjYzlhMjExMDI4YjhmZGIyMTJmYjg3YWNiMzUyMjNmNjM4ODZkNDM4MzQ4ZjU0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmIxYmY5MmY1YzA0MWQ3YWQ3NzE0ZTAwMzlkYjk3MGMyZThkNWJjZmZmMWY3ZGIxMjBjZjM0OTM4MmY1Y2VjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkyNzU4NjE5NWIxMzdhZWUwZTFkZmEzYmQ0ZjYzYTZjYjdkMWViNDY2ZDNiMDgxMGE2Yzk0MDhmNzJiZWIxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTUxZjE4ZWU3MmEwOGJkMmJlZjlkOGVkNDEzOWNmODEyODYzMjgwODE3NGQ3NmEzOWNhOTE4MWYyNmQzMDViMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e01263eb0caf4aabad5e9442c48426d0",
+      "statement": "gRPC RED 指標兩側標籤只有 rpc.system.name、rpc.service、rpc.method、rpc.response.status_code。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/RpcMetrics.cs#L22-L28",
+          "version": "repo-lines-v1:sha256:7c6f593c76c0c875b6036f406ba3c802ad793ebd8fc0a7a5e9901d6d83cd9941:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY3OGRiYTcxYWE0NjA0NjIxZGYwM2VmYmYxOGVlNTVlZTJmNTY3YTAyMDk0MDg0ZjMwZjJjNmIwM2RkY2M2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZTEyNTQ2NDI1NTc2ZDNkZWFlOGM5YjlkYmYxMjhkNWQ2ZGRhZjVkN2ZlODU3OTM0OTI3ZGVmZmEzYjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNlNzc1MDVkNzZhZDU0ZDg3ZmVhNDViOTcwNzJiZWUxZDliODMwMWU4NjFjZWNkOTYzNWY3MzFlMzBlZWU3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ3Yjg2ODA5MTQyNmExMzg5ZmJmYzA5YTY3Zjk5MjMzNDViZjUwY2JjNWNjNzU4YWYzYzNmYWU5MWE3MzI1MiJ9"
+        },
+        {
+          "resource": "repo://libs/python/envcite-grpc/src/envcite_grpc/metrics.py#L60-L67",
+          "version": "repo-lines-v1:sha256:b678dfd24752589134653ceb61ccfe2ab6e560327267b418c9b440ef8a0e5fce:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWExZTgyMjA1ZDgzZjhkNjM2YTcyNThjN2I0M2VhZWI0ODE5MjczM2MxNmQ2NGI4YWNhNjQyMTIyYWY5NWU3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0Y2VmZTE4YzYwNGVjZmM2M2VjMTk2OTE1NTZkZWRlM2JhMWRjY2I3OGFiY2FiZDIwMjgyMzRiMjcyMTQxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzBjODdmNjc1ZjRjZDg3OTRlM2QzMGYyNDIyYjgwNzNmNTVlZDlmZTViZWNkMDY1YWY5MWVjOTkzYmRjNmE3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlmYWZhNTc3MjUxNmU1NDVlNzE4NjUyNTA1NjE0YzY2M2FmMjhiMmJhOTkwZmQxY2ViODJkYTk0OWJlNjRkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_78a9a148db8a4198b15ed6c7264d4123",
+      "statement": "consult 的 rpc.server.call.duration 只掛在 ConsultationGrpcService，健康檢查不量；canon 以 RedMetricsInterceptor 量伺服器端。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/server.py#L130-L131",
+          "version": "repo-lines-v1:sha256:095050d9de3f2e9eef3dfc72e395777aa76fad1cd660f95d0fe2be76e8acce10:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY3MzBlODk5ZWE3ZGQ2ZGI3ZTE5MTA0N2VmNjcxNmFlZDBkZGRjNmI3Y2NjMGQxYjE5NTcwMGE3ZGEyZDBmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2YzE1ZmNlMjA5MmZjMmIyNWQwMzQ0MzIyYjhlOTAzNzY3OTk3ODU0OGNjZDZlMmJhODg2Yzc1NjE5ZWZlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWY4Njk2OGU2NzU1OTk5MTkyZjIxNWJiZWMwMDI2YWJiYzlkY2JlMWIyNzM1N2RkMjQxZjU3YWNiODRjMzgyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQzZjUzYmNkMDYxOWFiNTkzYTA3ZmE5OTMwNmY0YzkxMmZjN2Q5NTg5ZDdiOThjODNhOGViMGE2OTJmMGQzZCJ9"
+        },
+        {
+          "resource": "repo://services/consult/src/EnvCite.Consult/Program.cs#L23-L24",
+          "version": "repo-lines-v1:sha256:a4de5ffc22d15c6fc32772bbb8a6c3bd18c79797bb71e2e19cf6ccaea8a8e08c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODYxYzU0YmFhZTQ2NDA1NWQ4YjUxNGU4OGM1NzJjZjhiOTgwNzI3NzRiMTM5NjgzNzUxYmJmMGUxNzgyYWExYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZkNDAxYmMwNmJkMjE1NWQ3NDJmMTNlNTM3NTFmY2YwNjk4ZjFkY2Y2ZTFhYzA2YTAxMzRkNWE0YTljMTdlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQyNzMzNzhkNDQyNzk2YTE1MzgxMzUwOTdhNGI0YjE4OWI5OWZmMzllOWYwMDE5MTJmZTcwODE2Nzk2MTYzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWYxNGRhMGIzNmFkOGY4NTJjZmMyYjU0NzE4MTg1NzVlYjdjYzJjMmNiMmZlMGJiMWNkNzRhNzg3MDMzYzAwYSJ9"
+        },
+        {
+          "resource": "repo://services/consult/src/EnvCite.Consult/Program.cs#L42-L43",
+          "version": "repo-lines-v1:sha256:05912c29442ea46eb96dcefa32d6d77f95a50a675914a0c41ded3d4a5593b870:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE4Zjc1MWZlOWE3ZjIzYzEyNDI3YTg4ZGJjOTIyZjY0YWVjMWRhMjU4YWY0M2ViZDY2ZjZhNzAyMTNlYTkzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJiODI3YzA1ZjE1ZWM3YzQyOWVhNTVmOThlM2Q2ZDgwZTA3ZGZmNGY0MWQzMGVjMDAxNDJmYjE2YmVlOTBhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZiYWE3NDE5MTA4ODAwNjg5NDA2ZGY4YzFmMDE5YWExMzlhNDEyZjJjMGY2ZjA0YTQ2MzY2NGU4YjZiNTE1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBjMzQ2NzlhNmUxMzU1MDI0NGU1YjU4MzBhN2UwMzdkODI0MGNlNTk2ZmRhZWIyZjVmOWIxYWZhYTU3NjVkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_491ccd0975e7479fa754661074630072",
+      "statement": "platform 的 liveness 不查依賴，readiness 查租戶資料庫並有 2 秒逾時，探針不進 HTTP 指標。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Api/Observability.cs#L27-L46",
+          "version": "repo-lines-v1:sha256:f17c7054864f0b78e957f7ae6c62fdb46f8509da46e1e9563871f3744534f73e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNzg2ODBhOTNlOWQ4YTc0YWYwOWZkNmJkNTMyMjdlNjhkYTIyZGI4NWExYjUxMzY4YTcyNmM4ZjhhYWM0YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzEzNTkwNjY1NjMyM2QxYzVlYTQxNjU0ZWU2NmFmYjU4NWFjZGNmYWVhY2ExMjFkNWUzMGJmMTkzZWVkZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4YzI1MTZlNjNkNDJhMGNjOTc2MDg2YTE2MmY1ZTUyYzM5Y2U1ODIwMzViZThmNDc5NmJhMjFjNTk0MTdjM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ZTcxM2YxYTBiMjc2ZjAyMWIxNTU2MGYyMzIzNGY5MmY3MGJkOTk0OTM2YzJkODdkZGYzMzAzNjcwZjI5YjMifQ"
+        },
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Api/Observability.cs#L71-L83",
+          "version": "repo-lines-v1:sha256:875e050d920c5216f2fb55683d1a3a7b16b13c7e09ff53c3b0df2fd2c40f9b9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MTk3YmM5YzdiMjg0NWE0ZWE3ODdmMDllNjAyOWQ0OTA3M2I1OTkyNzEzM2ZkMjg3ZDE5OTIzNmFjMmI1MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0OGUyNmZjZWNiYTllMTI4ZjlmN2U5YzhkODk1MTI2YTM0ODVmZDRkMzgzNDIzYzU4YmUxYjc0MDU3YTMyZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0ZTJjNjM2MDYxOTVmYTFkOGM2MjhhOWI3ZDIzMGRlYTg3YzVkZmEwYTA4OThmNDAzYjY4OWIxZTY5MmI3OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExYzVmNjM2ZjRmMzczMWEzNDE2MWU1YzkwMzA4YjNmOTdlOGY4Y2EwOTAyNGM2ODg0NzlmY2MzOGE0NDEzNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d4578d0c84248b5b71cb2d26fa5a085",
+      "statement": "consult 的 gRPC health 只反映排空狀態而不查依賴。",
+      "evidence": [
+        {
+          "resource": "repo://services/consult/src/EnvCite.Consult/Program.cs#L33-L37",
+          "version": "repo-lines-v1:sha256:ee7fa2b70395d296814a0455c0df2fcbf39a02348cdb378ddacedad605934e2a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlkYzM0MTExYWMxMjU4Nzk0ZjViNDk0OWIxMzJkZTY3ZTZhZTdmMDllNTg4ZmE0NDUwNmMyMDVjNzc3MTExOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEyZDQzMDk2MWNiYTY1ZWM1NmJhZmFlODVmZjkwMzBhNjU1NjYyODRlMzE1MDFlZDQwZWY0YTk0N2I4ZGVkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNjZDExZDQxZjg3OTMyODIzMDRmZTU4YzdlYTk2N2VkMDkwY2RhOTNiNDdjZWVlNjRiODU0OTg4OTE3ODA5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQ5N2RjZGI5ZmQxYjgxY2ZmMWE1YTcxMjM1MDg0YzAwMmY4YzE2ZmVmNTFmNWZmNzIxMzEzZWZlMTFiOGFjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc80b429a5ce464ba8b158615dc64d12",
+      "statement": "租戶只記在追蹤（tenant.id），測試斷言沒有任何指標標籤含租戶。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Api/Observability.cs#L55-L63",
+          "version": "repo-lines-v1:sha256:069351e7834d2f12db3e2f36645098968f12926c00ede97a0db4ecbfab03e95a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRhZTdiZWI3NzI4ZGVlOTQ1ZmM1Y2RmZjFkM2YwNGEzOGRjOTA2M2Y1YTFhNDIyZDA0NWRiN2ZkMjM2MjNlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTljMTM1OTA2NjU2MzIzZDFjNWVhNDE2NTRlZTY2YWZiNTg1YWNkY2ZhZWFjYTEyMWQ1ZTMwYmYxOTNlZWRkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc0NTAyNGJmODg4ODZhZGNjMTM3YjkxYWE5YTU2M2E5ZDAxYWIwZmE5OWM2ZWY1NDZjYzFjMjExMjgyZjU1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUwY2RhOWQzNDk0NjU4ZGFmZTQwZGU3NmZiYjM3MzNiZWNjNmNhZTI5YmM1Y2IyNzBhNGQ4MWE2Mjg1M2QwMiJ9"
+        },
+        {
+          "resource": "repo://services/platform/tests/EnvCite.Platform.Tests/RedMetricsTests.cs#L76-L78",
+          "version": "repo-lines-v1:sha256:5330af89e273973342dd2caeab6ea513864eaa7193395caf42a9001529b50e15:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE0YzhlYWNkZWQ2YzAyOGZhOTg1OWQ0YjhiMjkzZGE1YzNjNWZkMWQ5NzM5MDdjZjk4NzQ3ZDdjYzBmMzhmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBiOWFiZjIwN2VjNTZjYzcwOTYzZTRmYWI3OWE3M2ZjYWFjYWJkOTllNzNlMmNlZWZhOTM2ZGU0MjU4YmJhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4MTc5ZmRkYjIwMzhlYTg4YzdkZjQyN2FmMTQxZDI0ZDkyNzBmZmM2MWFhZTI0NGM3NGQwNGFkODA0NGM0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdlYmMzYWIxYTQ3ZWU3MzBmMDNjMzUxMzM3OTEyYTVlN2QyZjBlNmE0NDczMDk0NWQ5NTQ3YTY1MDlkODEwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_523632861f734ae782f1bbf83f4099f9",
+      "statement": "consult 的 ground outcomes 指標只有 outcome 與 local_marker 兩個固定值域標籤，失敗呼叫不計。",
+      "evidence": [
+        {
+          "resource": "repo://services/consult/src/EnvCite.Consult/GroundingMetrics.cs#L6-L49",
+          "version": "repo-lines-v1:sha256:ad0576e0e0e8ee483a2979882aa5a6f373bbfbb3ba56e9aa787e5c340f73c81e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMTk3YjE5MDQ4M2YxYjcwZDQxNDEwNmFlNjEyYzk5ODdlMjczMjY3MDE1MGJjYTBjMmM5NzRmNzkzYzBhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkM2RjNWRhYWQ0NzA5NzYzZGZiZGNkOGI0ZDRhNzhmMjI0ODFlMzNlMzlhYzIxOTkwMzU4MGQ4YTQ5MGY3ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_edc166da186d4e63918947968cc2e641",
+      "statement": "canon 自訂 Evaluate、ExtractFacts、rerank 與標註健康度指標，健康度回呼失敗只記警告。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/telemetry.py#L31-L81",
+          "version": "repo-lines-v1:sha256:27b826380d7f7bd078b6256dbcf2731fc80380976a15b4da345e4764ee40d451:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNWI1NjY3NTYwOWRmYTFkZjQwZTVkNWVlOTYwMWJiYWRlNDBkM2YxOTYzN2UxYjFiNDA1MzE2Y2U5ZTQ1NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmMGRhM2U1MmIwM2Q5YmU5Y2NkYzU2ODU1YjBiZjg4ZGM5NjY0NWRlODAzY2QwMDQzYTQxNmY3NTMxZTBiYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMjUwMDgxNGJiMDhlYTFjMGRmMDljYjY2NDkyMWVjODVmMzRkZGNlNTM0MTdhM2MzODc2YWI3OGUwYTRlOTMifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/telemetry.py#L95-L131",
+          "version": "repo-lines-v1:sha256:0ec1f9552a1a0e25a017a0cf7b5a38a7b4e8df69a974767c0d4f8ded0e38b9a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMDZlOWNhZjA4NjkxZWQ1ZGM3MzM3M2ViODg3OGNiNjM5NjFlYWI1YjNlOTJmMjcwN2YzMDgyZDkwNDNiNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMWJmOTJmNWMwNDFkN2FkNzcxNGUwMDM5ZGI5NzBjMmU4ZDViY2ZmZjFmN2RiMTIwY2YzNDkzODJmNWNlY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkMjM1MGUwZTdhODVhNTkxMzUwZjcwMzg5M2NmYWJkM2Y3NmU3NzViOWQ2NzA4Njg5YWM3MGZhZTBlY2E4ZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ce27e0150df4e5d8e98dfd1a7a243d7",
+      "statement": "platform 另掛 Npgsql 追蹤與目錄同步、作答的 meter。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Api/Observability.cs#L31-L34",
+          "version": "repo-lines-v1:sha256:52a5a66b8998aabb53723c88ff821fde301c94325e714b4a8125794994c39380:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY2MGE1ZGNkOTY3OTc5ZGU1ZmY1YTg0NDdkOGM2YzdhMmMxNTJkMjMzZDU0OWZmNmUyMzg0MjI1ZTM0ZTBiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU2NjZhM2IwNjNjY2RhZDA2MDI3NWVmMjA1M2ZhM2NkMDE1MWZlOGE0MDY4M2VmZWIzNzVlZjBhZGRmMGVhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzZDZjMWFkNWNiMWNkYjI2MjZkNTdiM2RmOGY1ZmQxZjhiYjc3MmI2NWMwYTBlMGE5MDc1NGU5MjA2MmJlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Q1ZDMzYTc3NzA5ZDVhN2RkMTMwYzAwNWY0MGY4Zjc1NThkMTJjYzZmM2M2MjA2ZTYwNTFlN2NmYTk5YTIyYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

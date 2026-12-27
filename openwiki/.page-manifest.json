@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/grpc-contracts.md": {
+      "pageVersion": "sha256:93937c5875e6a395a920e9c80d4bf80924dedea2eddd345b18127dea8fc329cf",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:13ae89e1716d7499ae4bb9bcea7877e0d316f4594efc26b71ae87f02d5c5451a",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/libraries/dotnet-service-defaults.md": {
+      "pageVersion": "sha256:616226dc60db29abb72e2997564820859aa163fd01e4519a30ded534204ea723",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/libraries/python.md": {
+      "pageVersion": "sha256:d2c1317fd8e488979792ebe32c820699ef8f4f33f66c7e55edafd223869c2428",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/operations/ci.md": {
+      "pageVersion": "sha256:9631da30ed705a07b0fb9f7af7fe3bc2686e5a9c70a02003806cbaaca895dfcb",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/operations/observability.md": {
+      "pageVersion": "sha256:93cfef5bce1059a545a3698ebf71f440277ebfb3c2bbab843d98cb68c9cb3560",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:70e697f387855c8483145a5de99c3554fa7b33e664e4bf0a35c0cc7e5df8c7bc",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/services/canon-corpus.md": {
+      "pageVersion": "sha256:d56d205e96f832724fe18c4a8b144eaec671d6da597f6d44152087de2317f3f1",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/services/canon-reasoning.md": {
+      "pageVersion": "sha256:89d3f07d07d2cd866c05d4dc43b81f6df74fd9c5606a7b208858a38e84cab123",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/services/canon.md": {
+      "pageVersion": "sha256:91c05f93ec8856422e3a4128c2735b6d054b78462afef13e44413729bc2b31ef",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/services/consult.md": {
+      "pageVersion": "sha256:b8eed20096d4fa7cabe1b89af91e902e5be515e9bef738db34ae9173716e481b",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/services/platform-answer.md": {
+      "pageVersion": "sha256:0764e2fc0c4b4844c12038573542002a084c194e56ccaa64c21d869c2c802744",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/services/platform.md": {
+      "pageVersion": "sha256:24db829beee31a727c53106dc57ef53eceebed51345a28924125bdfc7c0d8187",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    },
+    "/openwiki/workflows/grounding.md": {
+      "pageVersion": "sha256:81d051b45e85f22877a885b399a463d3896f1366af9e9b3f611f94ca9b77a088",
+      "completedBy": "claude-code",
+      "completedRunId": "c2e33a75-40ba-408a-8c75-f926e5008e30",
+      "gitHead": "6a298dca3314a2d13639cde97f002397533f8fbb",
+      "sourceFingerprint": "sha256:121dffa5f2bb768ef05c323b720a187226a977fe7d22e4a690f8c84130941a79"
+    }
+  }
+}

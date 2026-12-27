@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:616226dc60db29abb72e2997564820859aa163fd01e4519a30ded534204ea723",
+  "claims": [
+    {
+      "id": "claim_1195924f129f42e8a337e999a7c8e300",
+      "statement": "AddSectionOptions 繫結 ISectionOptions 宣告的區段並於主機啟動時驗證，validator 以 TryAddEnumerable 註冊。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/SectionOptions.cs#L23-L39",
+          "version": "repo-lines-v1:sha256:d47a0f4c4fc264d98860e464bfb2594968ccc09e4df799c2ef7349ed96a3fb50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2YTc0ODU3Y2U4NDgxYjVlODdiYWIxOTUwYjhhMmZhOGUzNDdiZTU3NzQ4NWQ4ZmRhZjExNmRkMWY0MTFmY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhY2QzZThiZDNhMjJkZDJhMjE3OWQ5N2I0MDYwNThmMDg0MWM4MjYwZTdhNzk3NWQ5ZGYyZjYwMDMxZjM4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27b50b82f02d4a0bb4e6b915c316a5ac",
+      "statement": "只有 ENVCITE_ 前綴的環境變數進設定（__ 轉為 :），OTEL_* 原樣保留。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/ServiceEnvironment.cs#L25-L49",
+          "version": "repo-lines-v1:sha256:6e8e12d2b3e5e329fa23959775c3e7a46a8692ee88001cb3a00316cba5134973:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNWNmZTIyZDAzNjMxMmVhYmQyOTJiMTU1ZTM0YmRmZGNlNTkzNWE1ZGM0MTcyOTk5NWFiMTM1YzcyOWFlNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMTBmNTQyYjMyMDM1ODVhYTRkYmUzY2E0ZjVkMWRlMjc2N2E2YmIyMzA0M2MwNTg3MTkwNDAwZDJmNTQ2N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_787142c074c64e618d352e058b811483",
+      "statement": "內部 gRPC client 沒有 deadline 的呼叫套用設定逾時（預設 5 秒），Address 與 Timeout 經驗證。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/InternalGrpcClient.cs#L18-L37",
+          "version": "repo-lines-v1:sha256:eeffd87536842f0bbf1fc028568927fb9912945e46450d6d09458ea76691e5fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MGE2NTUzYmU3ZWJhN2UwNDYwZDI5ZDkxMWMzMGJkMWJhYTkyZTdhOTFkMjQ0ODdiZGJhMDAxZDdiYmJlNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4NDlmNjgxZTk4NGQwNDlmYmUxMGQ3MDE4NjdlMWYzZmE2Y2Q5M2E4NzJkOGNlZWYxZjRkZGM3YjRjMjViM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWExMmI3YTcyNWZhZWZjM2Q5MzdjM2E1MmQ0ZWU3MGU3ZmQyZTY5OGE3ZTk4Zjg1NTJiY2MwYTA3OGQwNDYifQ"
+        },
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/InternalGrpcClient.cs#L62-L67",
+          "version": "repo-lines-v1:sha256:6f3248dc257196fcf3829f0810079bfcfb760c9b3129c08d9acb8ee4810d82f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI4OWViMGE4MTA3MTFkOTAwYzczZGJmOTVmZWU2ZDc3NGVjZjExNTg4MTU1ZjY4M2VjMjliZTI4MGUzNzU2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q5OWU3YzQ5NzEzYzMzNzY2NzcxMjkxZGJjY2MzNzY0YzQ5OTU3ZTk3ZTQ2ODI3ZTc4MjEzOWIzYWJmOTk0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQxZGNmMTMyY2EyZWZmNGI4OGY0Y2EzMWRhZjAzOWVmZGE0NGE2ZGU5M2M5ODBmYzYzMjQwNzVkYmYzOTQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdlMzMxY2QxYTFlZTEwYzQ4NTZmMDY0MDM5YTM3MTlmZDM1ZDQ1NWVlNWVjNzY1ZmRkZGNiMjg0YTVjODI2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bf96a3fcbeb41feb52b6acd5b34ddd8",
+      "statement": "client 以 round_robin 及每 30 秒 DNS 重新解析分流，keepalive ping 60 秒、逾時 20 秒。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/InternalGrpcClient.cs#L53-L56",
+          "version": "repo-lines-v1:sha256:5cf5c6bc7ad2b1188fd9ee9011d4f7abea2f1224bf6324b9ab27b68cf16fa52a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc0NTAyNTQ2NWI3ZTU0NGZkNTU5YmQ4OGYyMmZmMDk3ZGYzZTMwM2Q5YTYyMDY2MzhmZDkzYjRjNTczMjVlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwMmIyZGVmZjE3ZWQ5YjkzNzZkYjZhYmMyODUyMWQ3ZWMyNDg2YTE2NjRhOWRmZGUxMTQzODU0NWZhZjNhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk3OTc5ZjUwN2Q4NzZhNzYwYWY2MTExNDQ5YzJhOThjNzdiODkyYTE1NDk2ZGM1YWM2OWFiYTRkMjdiNWY5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzExN2M1NDcwNGUxZWRjNzRkMDRmNTNlNTUwYTg2YWU0NThjMDM1ZTE2MGU3NzllMjM0ZDdiNGRlNzJlNDhmYSJ9"
+        },
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/InternalGrpcClient.cs#L72-L88",
+          "version": "repo-lines-v1:sha256:4ac55bec96ce975e9dbec1d1d68d2ccec6a04da9c4c9d9ae6ee2e913c0d2e645:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNjhhM2RjODljYWJlMWE5OGU0NzBlMzA3OWRmZDNiMjg0YTUzOWY0OWQ1ODljNTZlZDdhYTBlZjlhODhmODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyM2FiYTYyNmRiOWE2ODcxOWY2M2RlMDdkOTU0MTE1YTc3ZmZjMWY4MTllNDliMTNlOWNiZmNjOWU0YTE3ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ZDUwNWRmMzE4ZjYzYWQ4NWI2NzAxMWUyOGQ0NzIxY2E3NzM3NTgzNWJiZjJhODFjNzQ1ZDYyMjc1NDg5NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZjBjMTdmOWNmOGZiNmQ2NjIyMDQ2MWIxZWRjNWYyYzY3YjY5MTU1NjIxYzBhYTgxZTVlM2VjYzJiZjdhYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39d73f52034343349905bdf79bdc620a",
+      "statement": "重試只針對 UNAVAILABLE，最多 3 次並有 retry throttling。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/InternalGrpcClient.cs#L89-L107",
+          "version": "repo-lines-v1:sha256:e3ba1e8e8c7e130bc3010d86a0cb40c68090e546bd23bc78022a268f726575f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MDg2MjY1YzBjMjdiZjk0MTkzNjBkMTA4MWQ5M2M2NjgwNTUzNTdjYTg2MzgxZTdkYTlhY2MyMjVkMzA3NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5OWQ4OTRlNjg4YTdhYTU4M2YyM2U1NWY1ZTc3NDEyZmEzMDlmOWQwZjE2NTJmOTQ4ZTVlYjY5NTAxMmQ2NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5MGMzZDFhNzhkYmMwOGJmMWQ4M2M1YTgzOGRmNmQyOWRkYTFlODhmYTdkODExMzQxZjQ1ZDgzY2NmMzVkNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxODIxZDdkODczMWVlMGY4OWIzNjIxNzRmMTRjM2M1MWNkNzMzMmU3Y2JjZTE2ZmE4YmU2MWY1YzkxMWMwZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bee5658cb3e54c79b795daa9232e530b",
+      "statement": "非 https 位址使用明文連線並允許明文上的 call credentials。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/InternalGrpcClient.cs#L111-L118",
+          "version": "repo-lines-v1:sha256:183c414889a43d34d046ce41b38cabefc3f86ef10b206d19a6b5f0cdcac07ad4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMyYmVlZmMxMGYxM2JjMzVkMzZmYWUyNjY1M2VhZTgwMGFjODczYTcxNDEzZWI2OGZiMWVmMDAxOTA3NGNkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDc5Y2MyMzA0NDBmZDQxZTgyMjQyMTg2Nzk2OTg1NTlkMjg5M2JkNjdiNDM4MGFmYWI4MTFiMzhhNTVhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE4MjFkN2Q4NzMxZWUwZjg5YjM2MjE3NGYxNGMzYzUxY2Q3MzMyZTdjYmNlMTZmYThiZTYxZjVjOTExYzBmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJjNTVlMWUwYTc0ZDUyMGQ2NTY3ZDJiYWNhNjFiNzYzOThjYjhkOWQxYzc1YWFjZTRhOWVhM2U1ZmU0MWFlYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ee4f64cdfe34931b4a5fe0f93803aca",
+      "statement": "consult 對 canon client 啟用 call context propagation。",
+      "evidence": [
+        {
+          "resource": "repo://services/consult/src/EnvCite.Consult/Program.cs#L28-L28",
+          "version": "repo-lines-v1:sha256:ec5bacef015b01be8bf19e504d52ae87605e21c7f4fd96bbac410e633ac58846:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM1YmFjZWYwMTViMDFiZThiZjE5ZTUwNGQ1MmFlODc2MDVlMjFjN2Y0ZmQ5NmJiYWM0MTBlNjMzYWM1ODg0NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM1YmFjZWYwMTViMDFiZThiZjE5ZTUwNGQ1MmFlODc2MDVlMjFjN2Y0ZmQ5NmJiYWM0MTBlNjMzYWM1ODg0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYxNGRhMGIzNmFkOGY4NTJjZmMyYjU0NzE4MTg1NzVlYjdjYzJjMmNiMmZlMGJiMWNkNzRhNzg3MDMzYzAwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA3N2ZmNTJjNGIyYzhiYWUyMTM4M2Y4OTAzNzJkOGFmOTU2NWYwY2FmYjVjODQwNDQyZjU4NTI4ZTgxZjA5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e217e2d165b4332abb95f30729a30f2",
+      "statement": "GrpcClientMetrics 以 interceptor 記錄 rpc.client.call.duration，標籤僅 system、service、method 與 status code。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/GrpcClientMetrics.cs#L9-L25",
+          "version": "repo-lines-v1:sha256:b3a73522af45925094c001c7efc169d8a192890845fee8809af05f3adff13d4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMTk3YjE5MDQ4M2YxYjcwZDQxNDEwNmFlNjEyYzk5ODdlMjczMjY3MDE1MGJjYTBjMmM5NzRmNzkzYzBhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMzhhNDVjY2ExNDcyZmYwNzg1NTYwNmM0NjQ2MDEzMDIxNjQ5NGYwZTQ4MGNkYmY4OWFhOGEyODgzOGQ3NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMzhmZTZmODEzYjc4N2U3ZTBhMThiMWJjNzRkY2RmNDkzMjBiOGEwOGI3N2IyMDdlMTExNmQ4NzA0ZmJkNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNzFjZDQwNWE3NTQ0Y2MxMTIwZWNlZWIyMzYyNmViOTAzNGNmZmU1MmUzOGQ1MzYxNzdlYjUwYjk0MTE2ZmIifQ"
+        },
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/RpcMetrics.cs#L22-L31",
+          "version": "repo-lines-v1:sha256:dfd6addd899fde2e926b71518abb1af736c3d98668a984d291f3b1344033fafa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NzhkYmE3MWFhNDYwNDYyMWRmMDNlZmJmMThlZTU1ZWUyZjU2N2EwMjA5NDA4NGYzMGYyYzZiMDNkZGNjNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NTMwMjlkNGFmNDgyZjVkZWExZDkyMTkyZTM4ZmE0M2Q5NDkxYzk3ZTVlMGExOTY4MTQ3ODZiNDhmNTk1ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZTc3NTA1ZDc2YWQ1NGQ4N2ZlYTQ1Yjk3MDcyYmVlMWQ5YjgzMDFlODYxY2VjZDk2MzVmNzMxZTMwZWVlNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMjJiZmNkOWI2MjQ5ZjNmZDMxNTFhNDBjNWVlZDNmZGMxYTkyOWQ5ZWJjODY0ZDQxOTZiZDVkNjEzNTdiOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cca06b71d5b4dddb654af41ec102561",
+      "statement": "AddServiceTelemetry 排除探針追蹤，只有設定 OTEL_EXPORTER_OTLP_ENDPOINT 才匯出。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/Telemetry.cs#L19-L46",
+          "version": "repo-lines-v1:sha256:89774c5017aec2b63c68e08cce1acd410c1c7578affadecd3e6574236c023ad0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MzkyYjJmOTI5ZGFmNzM3ODAxOGVkN2FlZWNkYjQxZDBiNGI5MmEwZGY5YmVlNjU3ZWEwZGFiNzhmYjA1ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NzQ4ZWE0ZjI0NGVlZjAwYWZlY2UxMDJlOTNmZTZhZTg1NzNmZDlkOWVkMjY4OGM5ZTJjYTZmNTE4MTJkZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ODZhZTk3MDQ3MzQ4MTNkNzViZDU0MDVhNjc2MWM0MjAwZWVkNDY0NDY0ZDk0ODgyZjQ3NDk3NGZhMjRmNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_93a147d1b4b64580bd157fd0e4bad78e",
+      "statement": "相關性下界以內嵌 relevance-floors.json 作為最低優先序的設定來源，consult 與 platform 共用，覆寫值亦驗證範圍。",
+      "evidence": [
+        {
+          "resource": "repo://libs/dotnet/EnvCite.ServiceDefaults/RelevanceFloors.cs#L9-L52",
+          "version": "repo-lines-v1:sha256:beda09e34aee3c0263880297cf19d94d1a8eb8e5863ff92b8a41b00ab9ff8187:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMTk3YjE5MDQ4M2YxYjcwZDQxNDEwNmFlNjEyYzk5ODdlMjczMjY3MDE1MGJjYTBjMmM5NzRmNzkzYzBhMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyMzhmZTZmODEzYjc4N2U3ZTBhMThiMWJjNzRkY2RmNDkzMjBiOGEwOGI3N2IyMDdlMTExNmQ4NzA0ZmJkNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        },
+        {
+          "resource": "repo://services/consult/src/EnvCite.Consult/Program.cs#L8-L8",
+          "version": "repo-lines-v1:sha256:34ac8d5c022d7fc6dfa8754a6e6fd750248987a7068e979f08f788d67224d0c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhYzhkNWMwMjJkN2ZjNmRmYTg3NTRhNmU2ZmQ3NTAyNDg5ODdhNzA2OGU5NzlmMDhmNzg4ZDY3MjI0ZDBjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhYzhkNWMwMjJkN2ZjNmRmYTg3NTRhNmU2ZmQ3NTAyNDg5ODdhNzA2OGU5NzlmMDhmNzg4ZDY3MjI0ZDBjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODVmOTJhZjNmNWFjYjA3MTQ3YzE3YmZjZTlhMWU1OTEyNGMwZTUyNTA1NDUwNTJhNmZkMmQyZTE0ZTM5ZGJhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU2ODk1ZDk2NGQxZWNjYzViNWQyNGEwYTc3MjM3NTFkNGZhMWRlZTE4YzIwZTYwMmM5Y2FlMzUxZGJhYmEyYiJ9"
+        },
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Api/Program.cs#L5-L5",
+          "version": "repo-lines-v1:sha256:34ac8d5c022d7fc6dfa8754a6e6fd750248987a7068e979f08f788d67224d0c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhYzhkNWMwMjJkN2ZjNmRmYTg3NTRhNmU2ZmQ3NTAyNDg5ODdhNzA2OGU5NzlmMDhmNzg4ZDY3MjI0ZDBjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhYzhkNWMwMjJkN2ZjNmRmYTg3NTRhNmU2ZmQ3NTAyNDg5ODdhNzA2OGU5NzlmMDhmNzg4ZDY3MjI0ZDBjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI2MzFiODk4NDUyNDFkNzdkOGRmYzFkODg4NmE5NjA5NjdkNjE3MzI2NTRjMjc0NWI4YWUyODU2ZWJlODhkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTE2ZWUzOGI5ZWRhZTkzNjRmYjBkNzZkYzQ5NWE5NTAyM2UzYzQ0ZThlNjQ0ZGYzZTM1ZWRlZTU2MGQxMmZlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1b8b96629734e2d8723f0dd0bdf096b",
+      "statement": "canon 的閾值校準工具讀同一個 relevance-floors.json。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/tools/threshold_calibration.py#L14-L14",
+          "version": "repo-lines-v1:sha256:8f6bc11ec234abf4ddf641fcb5a6138924e4569cbab1de64a0e01f74cdb77060:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY2YmMxMWVjMjM0YWJmNGRkZjY0MWZjYjVhNjEzODkyNGU0NTY5Y2JhYjFkZTY0YTBlMDFmNzRjZGI3NzA2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY2YmMxMWVjMjM0YWJmNGRkZjY0MWZjYjVhNjEzODkyNGU0NTY5Y2JhYjFkZTY0YTBlMDFmNzRjZGI3NzA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzAyODdmNWZiMjdmZjJhNTVlNGYyMTViNzIxYjY5NzdhYjBmZWM3Mjk0MmYzMGM3MzRkOTdkYWIxODU1OGRhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNiOWRjN2FmNGVhMzM5MTkwNmNkOThjZjJkNjRjMDk0YTY4YzA0NTk1NjI2Y2JlNzM4N2QzOTBjZTA0NGIzZCJ9"
+        },
+        {
+          "resource": "repo://services/canon/tools/threshold_calibration.py#L41-L41",
+          "version": "repo-lines-v1:sha256:b6ed8f7df2817d362f3b0d3f5fe5c7f25c8522aed3a21bb9409c6ea9c9b5cc26:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZlZDhmN2RmMjgxN2QzNjJmM2IwZDNmNWZlNWM3ZjI1Yzg1MjJhZWQzYTIxYmI5NDA5YzZlYTljOWI1Y2MyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZlZDhmN2RmMjgxN2QzNjJmM2IwZDNmNWZlNWM3ZjI1Yzg1MjJhZWQzYTIxYmI5NDA5YzZlYTljOWI1Y2MyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWEzZjAwMGU5ODc3ZTY1NTFjYWNhNTI2ZjA5ZjVlMDNiMzI4NDAzYjZjYjM3YzcxYjlmOThlZjc0NjE0ZTk3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTdmZDE3NzU3MjU1MzdhOTcwMmE3MTAxMzRlMmQ5MmM1NTg2MzFmNTE0NTU2YmI3NTMwYTFjMTQxNzlkZTRmYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

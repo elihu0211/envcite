@@ -17,7 +17,8 @@ LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 # 產生物與相依套件目錄，連同 worktree、快取等點開頭目錄一併略過。
-SKIP_DIRS = {"node_modules", "bin", "obj", "__pycache__"}
+# openwiki/ 由 OpenWiki 管理，採用 OKF YAML front-matter，不套用本庫的 Diátaxis 註解規則。
+SKIP_DIRS = {"node_modules", "bin", "obj", "__pycache__", "openwiki"}
 NOT_NODES = {"AGENTS.md", "DESIGN.md", "SKILL.md"}
 NOT_NODE_DIRS = ("services/canon/eval/", ".agents/skills/dispatch-skill-hooks/")
 

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:13ae89e1716d7499ae4bb9bcea7877e0d316f4594efc26b71ae87f02d5c5451a",
+  "claims": [
+    {
+      "id": "claim_d46fb23d65f7495e8c3ded59ad7d5ee9",
+      "statement": "platform、consult、canon 三個服務分別擔任多租戶控制平面、租戶隔離的接地、不分租戶的知識服務。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L13-L19",
+          "version": "repo-lines-v1:sha256:5b66853dd94d4dcfd056536790b860441e1c88383d3ccc55dad0f4184e754a8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdhNzhhOTJiZjEwYjg1NGY3NDYzMjUzNTE3NmE5NTQ2ZWMxMWY3YjVjNmQyZTk3YjFiYzE1MjViMmNlNjIwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMGRiZjk3NDg0YmFiOWI2ZDdjZGY2ZGEzZjM2YmZhOGJlNTcwMDJiN2M5NWU3ZmVhMTkwY2VmZDJlZDhhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE5ZjBiNDdkZGFmNGY3NTU3YTY4ZTI2NjkzMGQ2OWY3MTgzMGI1MWE1YzA2NmUwZmUzNTcyOTUxNzIwNDY0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM4NzQ5MDY2MWZmZGNkZDNmMGVhNTEwY2NjOTkwMzE4YTU3ZmY1Yzc3NjhjN2MyMWY4ZDlhYjE3MDdjYWUzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_82412c2df3c44955b282fc3ad8ccb06d",
+      "statement": "platform 以 typed gRPC client 呼叫 CanonService、ReasoningService 與 ConsultationService。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Modules.Canon/CanonModule.cs#L22-L23",
+          "version": "repo-lines-v1:sha256:40172bfed0053d939a78fecbdd857bf35da763a42a3d9d922abdd6aff109f34c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFiZGU0MDVmZDk4NDIwNTQyZGI3Y2IzYWEyNDYwMWEyYzFlZTBkZjg5YjRiNDY2MTM4OGI2NWYzOGVhZmUxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQzZmE1YmQ5OGUyMWQzZDkyNzBkMTU5N2Y4Mzg5MjIwYjhlNzNiNWM4MDU1YWEyYmFkMmU1YWRlNTc0NTJlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzM3NDVmMzMxYTU1MmEyMjA4OTFiNzA4NjQ4NGU3ODBkYTU1NDU1OTBiZjI0N2I0OWMzMGEzMWU2OGNkNTQxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVkYzY5MjRmODRmZDhhYmU1NTc4NjAyYzhmMDYyNzRjY2FhY2UwY2IwYTVjZmQ4OTNmMDlkN2ZhZjdlZmUyMCJ9"
+        },
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Modules.Consult/ConsultModule.cs#L98-L98",
+          "version": "repo-lines-v1:sha256:cb1a5c256a5a457880cab60110ccfe5fae042d261a5b74f5625c1b1588281533:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IxYTVjMjU2YTVhNDU3ODgwY2FiNjAxMTBjY2ZlNWZhZTA0MmQyNjFhNWI3NGY1NjI1YzFiMTU4ODI4MTUzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IxYTVjMjU2YTVhNDU3ODgwY2FiNjAxMTBjY2ZlNWZhZTA0MmQyNjFhNWI3NGY1NjI1YzFiMTU4ODI4MTUzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA5ZWIyYjRmODZhODM3YmQ3NDU0N2YwNjAwNmNiMjYzOWFlNjdhZDE0YjAxNTJmMzU0NThlMmFlNGZjMjg2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjYyZjAzNDFjOWJiZDQ3ZDQ1YzdiN2E1NjhkMjhjNjA0ZTkyZmU3YzRmNWRjMjQ5ZjYyZWM1YTViOGMwNDM5ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_15900a24f0e644bbb00557acd8d85d4f",
+      "statement": "platform 的 MCP 入口掛在 /v2 資料群組下，共用 API key、方案與限流，預設關閉。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Api/Mcp/PlatformMcp.cs#L11-L11",
+          "version": "repo-lines-v1:sha256:651b07fecaffc2f0d090edc0606600893fcbbedf7a824bef46dcd21992d6fbb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxYjA3ZmVjYWZmYzJmMGQwOTBlZGMwNjA2NjAwODkzZmNiYmVkZjdhODI0YmVmNDZkY2QyMTk5MmQ2ZmJiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUxYjA3ZmVjYWZmYzJmMGQwOTBlZGMwNjA2NjAwODkzZmNiYmVkZjdhODI0YmVmNDZkY2QyMTk5MmQ2ZmJiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q5MDJiMDU0NTBjMmJhMzEyOGY0NzM4ZTZhYTliMjRiZjBiZWYxZWJmZTczMWYyY2IzMDY5NDJiNzhkNDFiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY4ZWZjNGIyYzRjMjM5YTE4YmM3MzFmNDAzOGE4ZTI1Y2I4NjRmZTYwNTY4YmE0MWFlMDQwNmI0NWJmODZkMiJ9"
+        },
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Api/Mcp/PlatformMcp.cs#L42-L43",
+          "version": "repo-lines-v1:sha256:2ef48d167b126e77b6231018a5e1c170d42016ffa3b7febedfa2c239654d1dab:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFiMzE1NGQ1MWY0NjIyMzE5NTVhYjZiMTRlZTE5YTRhZjY1ZDc5MWE4OGU2YjBjNTMzYjYyMzVhMzk4NmIxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM0ZTA4MjRkZTQ3MDFlNjllNGRiNDBlNzA1YzNhOWE2Y2IyODA5MDkyNzNiYWVhMzY2N2U5ODEzNDljMDE3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTFkOWM0NDkyNWYwOTcyYjhjZGIyN2QwMWI1MjI1MzkzMjA0Y2E0MWJiYTFhNGExZTk2ZWM2OGI1ZDk5YThlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQxMjAyZmZkNzlmNDMzN2VlM2Q4YjlhZGVmZGZhODVlNmIzZDc5YWJmZGFmYTU1MzY1NWYzMjIxYWZmMjM2MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_98c7fe873f834ac8be618c7107ab1a12",
+      "statement": "platform 的資料庫連線設定在 ConnectionStrings 區段，canon 以 dsn 設定連接自己的 PostgreSQL。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/settings.py#L21-L21",
+          "version": "repo-lines-v1:sha256:a9508ed9a8ad3763805c5b6c71789e3e0a42b24f925d5aa848d784cdc7e78c77:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk1MDhlZDlhOGFkMzc2MzgwNWM1YjZjNzE3ODllM2UwYTQyYjI0ZjkyNWQ1YWE4NDhkNzg0Y2RjN2U3OGM3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk1MDhlZDlhOGFkMzc2MzgwNWM1YjZjNzE3ODllM2UwYTQyYjI0ZjkyNWQ1YWE4NDhkNzg0Y2RjN2U3OGM3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWY3MTNmODk3ZGQyZjE3OTcxNWM0NjU3ODRjMzU2YTBkODQ5NDU5ZjFmNTBlYjBmNjZjNDQxOGI5NTBhMjM3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY2YzY0M2UzZGM3MmJiNThkN2MzMDVhYzE3NDdhNjg2MTFmNzc0NzMzOGIzMWNhNDcxYWY1YTg2MjdhOWI2YSJ9"
+        },
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.SharedKernel/PlatformOptions.cs#L7-L14",
+          "version": "repo-lines-v1:sha256:a6fa3c34a2707294138eb7de7cb52373f23d7e723d8cfa58fd93a721c4b6f62f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VlZjcyZTQ5ZDA0Nzc0MmM5MjUwOGNhOWZmNzg0MTk2YjU3MjEyZWMzZDA4ZmE1MzBkZDllMGM4N2M1MDc1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I0OTMwNjBlM2QwNTIyMWFhODBlMzkyZjZmY2JlNWU2ZTNjNjY3MmY0ZjI0Nzc2MTdhNWQ3NGFmZDUwY2ZlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJjMjQxYWRjOGFkMjY4M2RlZTZjNmQxNmE5M2ExMzVjNmZmYjE1ZmM1MWZjNmQxMzNhNWU1ZTc3Nzc4Njc1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFmZWI2ZGU5NzViYTE4NDI1MjgyMGU0MmNiOTZjYjdkNjc0OTdlNDdkODEzYmUyNzJiZTEzNjZmOGI3ZjEwZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f41907e5c2d24a87ae31420dd28881e1",
+      "statement": "Python 為單一 uv workspace（services/canon 與 libs/python/*），依賴由一份 uv.lock 解析，映像只安裝自己的成員。",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L1-L6",
+          "version": "repo-lines-v1:sha256:fab1636a178357b07c0bf55f0de0c2f10337c2433e37e8d534df111d02be6550:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFlYzUxZTJkMWI4MWQ5ZWYyZjkzMzRhNzlmMGJkZjRhYzM2YTViZGM2NzllZjk5NGEzZDMyNzE4MGRiZmMxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ3OTI1ZjAxOWUwNDhlNGUzYjU5ZWJlN2M0YWVmYzVkZDJmY2Y5YzE2YTk0NGRiYmM3ZDViYjFmNDdiMGY3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNjYmRiZTBhZjM1MDYxYTVmMTY5ZDlmNDBhM2Y0M2JiYzg0MGJmOWQ3YjlkMGE3Nzg4ZmNlOWJmMDY0N2FlMCJ9"
+        },
+        {
+          "resource": "repo://services/canon/Dockerfile#L36-L47",
+          "version": "repo-lines-v1:sha256:b9c1c72b1795457a41a21859935992fc08377728b847c59c9139af5abdaf85df:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4M2E0OTVjNWI3Y2Q0Y2UwMmZkOWIxMjMwNjk4MWExNzVlNmNmMWYwZmViNTEwOGY3YzEyZDlkYzRjZWVjYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNzdmZmJhOGViNzkzNTk0MzczZjA4MDVlNDVlZjE1MmJjODRkOTUzNGZmODMyZmE1NDMzYWRlZjNkZDkzOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDg3M2I2MmJkOThkMWQ1MDllNjNlNjIxZGY2MWI0ZTAyZWQ0YTNjOTYzYTE1ZDk4ZmFjOGRmZjQ1NGFiZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZDRhODQwNDgwYWYyODFmZGZmYWM5YmQyZWRkYzhmZmRjZjVjOTc0NGU5N2VkZjhiY2ZmYWIyM2EzYjUyZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd79bff015154f628fe4a4753aa8e438",
+      "statement": "consult 與 platform SharedKernel 引用 libs/dotnet 的 EnvCite.ServiceDefaults，canon 以 workspace 來源引用四個 libs/python 套件。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/pyproject.toml#L37-L40",
+          "version": "repo-lines-v1:sha256:4825d4f96d740102ac7b7ab002b5337e6159487860dcd8851385372d471c1dc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBkODY0NTNiOThlNGRhMzRmMTU1MTBkYTVjNDZmZmY2MzI3OTVhMDA0MGNhM2NiZGYyZjIwZjU0MzU0ZDlkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMwNjMzNmI4NDBmYTJlMmVkNWI5NWI3ODBmYWNhYjhlNmY3NTRiMmEwYWIwMzVlYjUwNzMwYWVlZjRmNWRjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAwYmI0YmU3MDYwYTQ0NDVmNjVhNTc0OTEwYTA3NDQwZThmYzhmZWM0NzQwY2ZmODBjYmQ2NjMxYzEwMzkxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk3ZWZhMDU4OWY4MjRhZGY3MGY1MDFlOTdkOWRiYzBkNDUzM2ZjYmRjZWI3M2E4ZmFhYTJlYTE1OGJhNjJhNyJ9"
+        },
+        {
+          "resource": "repo://services/consult/src/EnvCite.Consult/EnvCite.Consult.csproj#L14-L14",
+          "version": "repo-lines-v1:sha256:3f9ed0cf0dab8eff6b7c43e2c9b47b9f0db25041207da58d9e0cf5f874eb0ba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y5ZWQwY2YwZGFiOGVmZjZiN2M0M2UyYzliNDdiOWYwZGIyNTA0MTIwN2RhNThkOWUwY2Y1Zjg3NGViMGJhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y5ZWQwY2YwZGFiOGVmZjZiN2M0M2UyYzliNDdiOWYwZGIyNTA0MTIwN2RhNThkOWUwY2Y1Zjg3NGViMGJhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EwNjdjZTMyYzU2NWE2NTA3YmI1Njk2YmUyMjcyMTIzMGY0NWE3MjNhMjY0MWVkZTBlYjAzMzRmZWVjZTk5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2EwNjdjZTMyYzU2NWE2NTA3YmI1Njk2YmUyMjcyMTIzMGY0NWE3MjNhMjY0MWVkZTBlYjAzMzRmZWVjZTk5NiJ9"
+        },
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.SharedKernel/EnvCite.Platform.SharedKernel.csproj#L15-L15",
+          "version": "repo-lines-v1:sha256:3f9ed0cf0dab8eff6b7c43e2c9b47b9f0db25041207da58d9e0cf5f874eb0ba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y5ZWQwY2YwZGFiOGVmZjZiN2M0M2UyYzliNDdiOWYwZGIyNTA0MTIwN2RhNThkOWUwY2Y1Zjg3NGViMGJhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y5ZWQwY2YwZGFiOGVmZjZiN2M0M2UyYzliNDdiOWYwZGIyNTA0MTIwN2RhNThkOWUwY2Y1Zjg3NGViMGJhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2EwNjdjZTMyYzU2NWE2NTA3YmI1Njk2YmUyMjcyMTIzMGY0NWE3MjNhMjY0MWVkZTBlYjAzMzRmZWVjZTk5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY5ZDBmNDM2YTkxOTU3MjlkYjdhZmY2NjY5NDM1YWVjYmY5MDViOWEzMjc3ZTc2ZTc1YjFlNTYwOTMwMzJlOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_43aa5e490fd24e0dbc2327f49174d94c",
+      "statement": "detect-changes.sh 依路徑決定 job：proto/ 同時觸發 platform、consult、python 與 proto 檢查，libs/dotnet 影響 platform 與 consult。",
+      "evidence": [
+        {
+          "resource": "repo://ci/detect-changes.sh#L47-L54",
+          "version": "repo-lines-v1:sha256:cb4596f71b8aafbd2744e8c8bf11755c239d3fb5bf1dc422cb1458ff56424648:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ0OTAxNDBmMjI3ODNlOGM0OTEyY2E0YjUyNjUwZTdkODhhOGRmYzA0YzdkNTcyMjE5ZTNhZWM0YzgxYTZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY5MGQzMmYyNjc1ZmIwNWFiNTNiZDlhYjE1ZWQ0MTViZjQ1MTA5YzcxY2Q0YmVlZTlkZTMzMjg4NzYyODIzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzMxMjc0YzkwY2QzY2ZmZTIyMGQyNzA5ZmE2YmEzZWJhMTVhYjNlNzlmMjlhNWY4Nzg5ZjBhNjc0MzExM2FhNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjgyMzlmYThmMmUzNzI5MmJlOTc1ZWIyYTljMGMxZDlhNWVmODk5NDNjMzBkZDg2OTUxMzk4MWNiOGExY2JlNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1451a11d89a3459291a993fc57f4c15c",
+      "statement": "修改 workflow 或特定建置腳本時 PR 會打開相關 job，push 時檢查類旗標歸零。",
+      "evidence": [
+        {
+          "resource": "repo://ci/detect-changes.sh#L31-L34",
+          "version": "repo-lines-v1:sha256:2877d8d5e87ac01951e848dec26d0da3832a1d9cc9ca634b41ce9c4f275c6ec1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNhNGI0YjVjZGI5Mzc0NTE0Yzc4YmNlNjQ4ODI1ZDNmZDI2ZDI0MzY4YjI5ODg3NTIxZDEyNDE1ZDcyNTk5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGI1YzEzYzQ3ZTFhYWI4ZGZlM2U1YTMyMzc1YThiMzhlMmU3M2U2YjMwNjk4OGM2NTI5Zjc5NzlkYzEwYjcwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ExYmQ4N2JlZWUzMWQ5NmM5ZDExMGM5ZDVmNmU3MjgyYWNkZWUyZDM1NWMxNjdhNTYwNmRmNDExZDdmZmE4YiJ9"
+        },
+        {
+          "resource": "repo://ci/detect-changes.sh#L62-L64",
+          "version": "repo-lines-v1:sha256:45834f42dc3c4370aca59427ba2fe2bc0f8678cba8f7e5f48e1844ef7de8abef:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYThiNWU4MGQzNzQ2YmViNGE1ODVhN2M0ZDYwYmYwZjRiNzVkNWJmZTRjZTI0Mjk0MzE3ZTc0YmVhYzEyYzNkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU2ZDNhZWRiYmRmNWE2YjU2M2JlNTkwMDg3N2FmYjM2MjgwY2NiMjdkYmRiYjEyZTA1NThlNWM5YzhlYWMwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWI2OWEzNGI5MjI5N2NhMDc2YmNiYWUyNjcwMTY3MDVkNzg2NDBlMDY2NjJkMzIyNWVkMmVjYzc5NDhmZjljZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

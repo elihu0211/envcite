@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d56d205e96f832724fe18c4a8b144eaec671d6da597f6d44152087de2317f3f1",
+  "claims": [
+    {
+      "id": "claim_aac330122ec948719685a6d17917d24d",
+      "statement": "canon sync 依序執行取得、匯入、delegation 與 violation 抽取、投影重建，失敗停止並回結束碼 0/1/2，政策可由 ENVCITE_JOBKIT_* 覆寫。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/sync.py#L1-L10",
+          "version": "repo-lines-v1:sha256:1efe712218a59db08cdeb6198012dbc19b4a8a059b4e5384b5341912f2db870d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YzZkOTUyYzMwMzRkMzEwOTM4YzgxZWFkNjhkOTc0ZGU1YmUxZWVlNWVjYTliNGFmMDc5MTNhNWEyZTM2YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2Y2M4Y2VlYjFhNzgzMWIzY2NiMDM2ZWYyNWJlODY0YjJlZGNjYTU5MzFmM2I4MWU4NWFkZWJhZWJmZDlmZmQifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/sync.py#L29-L59",
+          "version": "repo-lines-v1:sha256:e5687c383103146d2579e87d4443227edcce695e1acf7101d098b654953294b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMWMwZTRlODM1ODMyNzg0ZDQ4YjBhMDE0N2RmMmE2NGNiOGNkNDFiODIwMjE2MzZiZjgxMzk5OGY4MTMxNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NWU5MmJmN2MwYWY0ODAzZWZkNjIwMTc2YzljZmYyYWMyMjgyODU0YjI4NmZlMmJiZTdhNjE1NDI0Y2Y1NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MjUzMGRhYWQ3MDg3NDhhNDdkYjY1NDI4N2VkMDVhZDkxMjE5NGU3YzZiNzk5Mzk3YzAxZjYxNDM4M2IyZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NzhlYjQyOTc4MDFjZTFlY2I0OGJmNmIxYzk3YTZmNDQ5ZTI4M2Y5ODQxYTUxZTJlMjNjMmQ0NjEyODY5NjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8bf51658cc340ea9e6493c16280474b",
+      "statement": "canon 另有 history、guidance、ruling、judgment、annexes 排程子指令。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/cli.py#L18-L31",
+          "version": "repo-lines-v1:sha256:5ea317ed76e4b8da6fb05122263ecfeb1a13b33f197b0518f22adb63f05d1002:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZDY0YjI3Yjc5M2ZkYjMxNTY4MDAxNjdlYmEyZWY2NjJjNTdmNzlmN2M2YmRjNzdhNDIyYzAwY2JjYzY0NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYWJhMjFlNDI0NWRjYWRjNzkxZmY4OTQ2MDc5ZDY4MzA5ZDBiMDMwNDZjYmM0Y2Y2OWQ1ZTA1N2FhMTUyZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1MzVhYTU5ODAzYjdlOWRmZTcwNGQ1YmU0NGIzM2UxZTM1Njk0NTU0MzA2Zjc3OTUwMjY0ZWY1N2Q3YWQ1NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d9cbaec613545d28a57c422962152b8",
+      "statement": "歷史回推對查不到全文的版本寫 text_status = unavailable。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/law/backfill/__init__.py#L8-L8",
+          "version": "repo-lines-v1:sha256:72540acd8a9796eb503449f5cc44fe8d02c9484088237fa19a03491400544f27:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI1NDBhY2Q4YTk3OTZlYjUwMzQ0OWY1Y2M0NGZlOGQwMmM5NDg0MDg4MjM3ZmExOWEwMzQ5MTQwMDU0NGYyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzI1NDBhY2Q4YTk3OTZlYjUwMzQ0OWY1Y2M0NGZlOGQwMmM5NDg0MDg4MjM3ZmExOWEwMzQ5MTQwMDU0NGYyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmYyYzk4MjFmY2FkNzFhNGQ0MDU4NGNjZDFlOGY5YzFlOGYwOGM3YjQzOWJhZWVhODc5MzUwYWQ2ZjY2N2NkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRiOTY2MjAxODFkNzFmOTlmZmE3MmVkMzBiYzYxNzI4MTEyMWM3YzE4YzNhZDEwZTFhYjRkNDgwMzFhMTBkNSJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/law/backfill/models.py#L74-L76",
+          "version": "repo-lines-v1:sha256:60d95fdbf67002371e6d0946bfd5e17c5e466464da7f4a2bcc43bc7573836618:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTZmYzU5YmVjODFmNmExNTIyODdhNTA2Y2UzNDFlNmNmMDA4ZGU4MDM5ODExMWVhZWM4Y2Y4YjIyYmI1MDRmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU4YTg1ZTU5OGEwMmRiZWIyYTkyNmY3MDQ4YTU2MjA1OTI0ZWQwMWFlNTdiMGYxOGQ5NWMyZjZlYTA2ZTZmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjRkM2JmN2Y2YzU5OWNiMzgxN2M1NzQxMDFlYTRhYmMxNDUwMjZiY2QyZmQxZjIyMTAyNDMyMTgzNjZmOWU1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmMxZjAyZmQ3ZWMxZDQ2MmMwY2I4MThiOTQ4ZmZlNGY3MTViMmMyYzQzMjYzMGMyMzJkZmUzNGQ0Mjc0M2ZhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb59f0b2e86e424da55577586d5f0bb2",
+      "statement": "投影以內容雜湊為鍵，passage_lexical 依分詞器版本、passage 只依文字與模型。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/projection.py#L1-L21",
+          "version": "repo-lines-v1:sha256:21ca2d010c8377a141bfea8550c2ae6d35dac1d70ac02d64ffd1015c869a2562:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNWY1YjNhMzgzNTkzMTg0YzQwOWVkZGZiZGE2MGEzZmFjZGVkM2EyOGRlNmU2NGYxN2NlN2M2ZmVlZWJiYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5M2JjMjRjNGRmMzQ3YTBmM2FjNWViNTIxMTVkMDlhMGRhZGI5MGIxMzFjYzhkZjI0ZGZiNTEwOWQ3OTNjNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8da390bb4ab1494888130a31b04f6e91",
+      "statement": "rebuild 先建新分詞器版本的索引與詞頻才切換 serving，退場版本寬限 10 分鐘、放棄版本 1 天後清除。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/projection.py#L103-L170",
+          "version": "repo-lines-v1:sha256:6bab85c44e3bf8d88ec2a18c44f669ce73cc52c4082497f22d628fc9f226b434:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZTM5Njg4ZGQwOTNjNjBiM2NmMWViZjk1YzYwZTczNmQ3OGViZDQ2NTQxYjYzMzJlNzllZDY2NDJjOTVmNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYWRmMzIxNjU0ZDM1OGViMzllOTdmM2FiNWE0OTU5ZDFiYjhjOTU1Nzc0Y2Y5OTQ2NGViNjQ1ZWQ2NDhmMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMzFiOWYxZGFjN2YwNzFlN2RkZTA0YmM4MTIxMzZiN2MwMzNlY2I0OTYyY2Q1Yjg4OWE3MGI2YjMyNjI3MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmOGEzZjJkMzhkZjI0MzllOTk0N2JhNTVlOGJmOGQxYmZlZGFlZDgwMGM2YWFiNTdjNmM2NTE0NmE2ZTQzNGQifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/projection.py#L45-L49",
+          "version": "repo-lines-v1:sha256:998f13d662ce832dac9b96b0271b50bd788fbe6046c89cb9ab6d276d3029d575:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNlNWY2NDE2Y2U5NGNmZTkzODhkZDVmYzJhZjk4NjA4NDYyZGEyNmM5ZTU0ODI1MDliZTA3NGEwZGJhZTQ3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE5NjMzZGRlY2E5YmQxOWI3YTYwZTFiNzIwYWM4YWJjYWQ1NmZmYzM1ZjQ0NmE1YjI1MDI5ZWFmZDAwN2JiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgwNWU3NDg5ZGY5YzgxNjY4NTNkY2RmYTE4N2YxNDNmYzUxNjMxM2M5ZjdjZGIyYjUwMzdmZTAyYzFmNGI5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU5MzAwM2Y1Y2NkMzZiY2M3ODgwYjkyZGZiNDBlYjNjYzIyYWE0ODZkN2E1YTRhMDkyYzQ3YzBhOWJiOTlhZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb19e0260ab6456ea5dc4350bed0dea1",
+      "statement": "嵌入以頁 commit，失敗批次跳過待下次，非 OK 結束碼以 EmbeddingStopped 中止。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/projection.py#L215-L277",
+          "version": "repo-lines-v1:sha256:0858f463e9f952d96f37ed02513e5da3bb3fb4032137bd421086de6ffe91d689:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxM2JjNDYxZjAzOTVkMTRmOThhYmY1NWM5YWYyM2IyOTE0OGFjNmNlNWUxNWQ4OGRhZDM4ZTk5YzgxNDEzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0MWY4OTRjYTc0MzE3ZGE0ZDE3NWQ0NTFiYzM5NzUwYzZiNDQ0N2QxODI4ODkwY2I1ODc2MmZjZjZkNWUxNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MTNjZjFiMzQ4MGI2YTI1Yjk1YjJiN2ZjNTQwNmYwMjZlOTAwMjA3OWY5NjNjNTc4MzJiYzQwYWVmOTU4YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_630d7ea81a924be0ad1904be5439fc73",
+      "statement": "vocabulary.Live 輪詢 serving 熱換詞典，分詞演算法不符時不換，無 serving 用空詞典；間隔預設 30 秒。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/settings.py#L77-L80",
+          "version": "repo-lines-v1:sha256:87845a86371422bdc647449eb3fadce7f7eed9d6ad11a719e772fc4a46fc7f8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwOTFmZWU2NzI5OTQzYjk3MzQ4NDg3MmYyMjI2MWY1NTYzMGQ0MjcyNmI0MWQyYWExOTFhOWE5ZjIxNDE0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNkYTBlOTE4ZTZiM2Q3MGQ4MjkzNGRiMTcwNTNiNzlhMWNlNTI2MTQ1YzhlOTYxZmRmOTUxY2NiYjNlM2Y4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE3OTM0YTFkZjhlODQ0YzZiMzM1ZTAwYjJlOGM3MjU2YzgwM2U4NGUxNjQyYjJjZjIxODBlMmMyYjViN2VkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQ4MmJmNTZmMzQ5MTJjZTI2MGI3MWFmMTRhMjFiYTVlMWI3MmQ3M2YwMTQzZTNhNTQxNTJlOTU2MTQzM2Y2ZSJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/vocabulary.py#L53-L105",
+          "version": "repo-lines-v1:sha256:aa34d90b31d86f5de7d264b8826f305f507888f66878162a3619139caa5ab173:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZmZlZjMzNTM0MGE2ODIzMjJlNGZiZmI3OGM1NzE4NmE0YmI3MmRlNWUzNWFhNmYwYWEyMDExZWVmMGY0YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDQyNGJkZTNhZDkxZmY4ZGFlYTgxYTRhYTUwNGIyZmU5ZDM3OTIzZjU5Mzc5MTUyZDU0M2Q3YjRkZWFmNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwOWU2ZmYyZTI3NzBlNGY1NTFiY2Q3MzliNTU3NWI4NzRhODI5MDNiMGFmNzAxM2JhYjhkNDU5OGQzODYwMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNmVlODhhYjc3YTVjYjY4M2U4OGViMTVhNmUxMGRlNDkyNzYyNjg1NGFjNDhlNzYwZWUyOGMzMGM0YTNiZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9918060a8c4485f98c4298ef8fd9fae",
+      "statement": "SearchArticles 每個請求取一份詞典快照，嵌入名額滿或失敗時只用字面臂。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/endpoints/search.py#L198-L213",
+          "version": "repo-lines-v1:sha256:7f3c64c2fd91191160411993b77a91782f8ac1cbf2278ce5e0c8dadadd85ee29:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZTc3OTgyZGRiNjQwY2I4MDdlMDg1MmQ1NTI1Y2YzMWE2OTIwYTljY2YxNjQ2OTk1MTNiN2Y3OWVkZTVmYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMDkwOGZiZjFmNDJjNGZmZTYxYmViYWViMzE5ZjY3ZDJiNWQzODZlZDIxZWI4Y2NmMWExODc5NjllYjFhYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3N2NmNWRmODg5ZWY1NTE3NzdhYmNlMTU0OTA3YWFlM2QxZmIxMWJkOGEwMmIxMDkwNWIyOTk1MjdlNzlhNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MDY4OWMxM2E3MzQwYWM5MjIwODQwYzg4NmE0YWZjMzdiMzYyYWZhNmJjNjc2YjEwZTc3MGE0ODFkMTY5ZmMifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/endpoints/search.py#L71-L100",
+          "version": "repo-lines-v1:sha256:225e59d01948955a992616243fcecea3c3e8ddf584934e347b094477a5e03155:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiY2Q2MWU1ZTMzOWQyODcyZWU3ZDUwZmM0OWYyZjVlYzNjZDc5MDUzODcyMmI2NDA5MzQxYjZlMWI5ODdhZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MGMzY2VjODFkMzg1YTQ3YTQxZmFmMDk5MDczOTk5ZGVmMzA1NDFlNzFiNzg5YjlmZDNmMWVmOGQwMDIxNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwNTJhZTgxZmFkMzEyNDNmZjA2MWUyNWU0MDk2Y2M0MTc4OGQwNDZmODc0OTQxNjkyNGZmYjUyOWYwZTBjMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a180888d7184a6ead99b551765c0d1d",
+      "statement": "檢索以 prune_terms 修剪高頻詞、點名法規時以 law_scope 限縮且無命中退回全庫，並以 search_expanded 展開處罰條；附表不列入結果。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/store/retrieval.py#L221-L259",
+          "version": "repo-lines-v1:sha256:55454c79f716ed889a7d6435700337525ec42334f166c6abcc10c00bbad3f920:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0MjU4MzE3MDRjYzUxNmM5ZGI4NDk4MWVmYzcxNjFlZGI4ZjhjN2YxZTFjY2VkMGU3OWYyYzY1MzI0NzFkNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwN2M5ZDdlMDAzZTRjNmU3YTg3ZmJhNmU0OTMxZTU4NjUzZDVkOTBmMjIwOGIyZmE4ZDdjMmJlZDcyYzMxYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZGMzZWFlMGQ2NTZlNjY2YWM4ZjkxN2UwMWRmM2VmYWM0M2RiYzZhYmQwMzI1MWU4ZTI0ZjMzYmQ1NDEwZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YTgzNDc1NzI1OTcxNjE5NTUyZTg1M2YzNzdlNmE4OGZjYWU4ZThlNWFlMDExYWI4OWIyMDU5YmU4OGJlOGEifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/store/retrieval.py#L30-L51",
+          "version": "repo-lines-v1:sha256:3e86c2d35943249fea2d33795f3a404fa5ca88f0cf0f07a3ab39762ae450a002:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzZmU2YzM0MTA4YmU1NWNjYzAzZmE1NjRiMDJmMWMyNzQ3NGZlZmE1NjU0YjY5N2VhNDg5Y2FkN2ZjM2YwMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMmQ2OTA1NGNjYjJjMTE4NjIzYTJlYzQ4YjhlYjBlZjJiMTVkN2E2ZWMxNTUyZDY4MGNiYmJlY2Y5YzYzZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwODBiZjI5MTM3MDkxMzE4OWNiODM5Y2FjOTBmNDRjNTg0NWRjMzI4MmIxZWQ4ZjhjMjQzOWZkMDc3MWRmNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a817d4a28c241b79ed1e44a3f8502a1",
+      "statement": "as_of 沒有有效條文時搜尋回空，法規查詢回 NOT_FOUND 而不回現行文字。",
+      "evidence": [
+        {
+          "resource": "repo://proto/envcite/canon/v1/canon.proto#L107-L109",
+          "version": "repo-lines-v1:sha256:5429cea7d601f6b71c95f6e2e342f49d2b879532a8fc928ae24d24aa26c5e40b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjExMmVkODIxZjM0YjBjMDkwNWMzYzMzYTViOTEzNGZjNmYzODEyNzEyMmVlMzljNmViZTYwY2IxNTFiN2UwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNhN2IzNDFiNzU5ZDEwYjMyOTEzOWUyYzI3ODgxOWYzNjExM2U5ZDczNTIxOTNkYjY4MGM1ZjA2MDRmNGQyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZlOTcwNDEyZjM0YjBmY2E1MDNmODg0NDUwNGI2MzBmNjY3YmMzZGMwZTUxMDJlYjMyNjYxZDQ4ZWI4Y2YxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRmOGI5YWZkN2M0MzQyNzY3MzM3NWI3ZmEwMmYyY2JhNWYyODEzYTU2MjkyN2Q1NWI5NDNhYzJiZjM1MzExNyJ9"
+        },
+        {
+          "resource": "repo://services/canon/tests/test_search.py#L106-L125",
+          "version": "repo-lines-v1:sha256:da88e6153e9c9a1efe72ee3967bba76a51386134b93c5c9c6a7cf6553fb4dd9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNTNkZTU2NjIwMTJlNDk2ZjJjNDY2OTZlZjM5NmM2Y2FlNDAyMjM1MzcxNjdlNGQ5MjBlYjM4ZmFiNDlkZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNmE3ZTUyZDA1ZWExZTQ1OGFhZWVhZDdmNDU2Y2YzYzQ4ZTRmZjRjNjNiYWY5OGZmNDYzYTk0ZmVmN2QyODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlY2JmZGEyMjk3Mzg2NzJkNTZmMDlkNDM4Yjk4ODA0NDBjNjI0Zjg2ZmI0NTc3MWM2YWQ1ODgwYTMyNDI3NWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f189048074843d4bcf94c98c4b39c2b",
+      "statement": "include_guidance 把函釋解釋的條文併入結果，函釋不是推論前提，比例超過 max_df 時不納入。",
+      "evidence": [
+        {
+          "resource": "repo://proto/envcite/canon/v1/canon.proto#L141-L145",
+          "version": "repo-lines-v1:sha256:7db3bc0fc48351b8fcfa73975ff5401e67b141c74f53b5d9901792d512cb346f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVmMjk5ZDdhY2Y5OTQ2MDFkNDliYmU4YzVlODA1N2MyZjYwZmU0NGFmZjYxNmRkZmRmMTI2YmM0MjcxYmU4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYzM2MzMzRhMjA0NTAzNWQ3ZTI1Yzg4OWVjODRiYWQ0ZDE2ZDRiNDJjNDljZjQwNTMzZWFkMTIyYWFkNmY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhhZGZiYWY3YmNjOTRkM2VjZGM5ODk2Nzc4MjZiZDBkMzc2MDA1OWZkYWNlODMzOTEyNmExYTQzNWYzMjI0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU5NDA5YzQwNTVhMjc0YTU3NDNiMGI1OThmOWY2MmNmZjJmYWM2MDMwNTk4MGM4Mzk4ZTU4MDcyOTM4ODcyNyJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/store/retrieval.py#L145-L160",
+          "version": "repo-lines-v1:sha256:ac65143cb11b82f79550c190d46a32475c9c7411b68ce6d297a571c39f8b9707:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNTY1MzkxOTQyYjNhMTdlOWZmNTEzOTM1OTc1NjQ4ZmIxZmEyMGRmOTQ1MGQwZmVmMjlhMGMyM2FiNTM4NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZGUyNTg3MTk2MTQ5MjYwNzFjOGZiMTlmZDg2NjE1MDU1NWYxYjAxMzU0ZjhjZDE2MDNhMTA5YTdkZGFlNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZGFjZTJmNTcyYjdkZThiN2M3YmIyYWJmYmMyNTQ0NDA1NDIzMGUxYTQ0YTFjNjQ3NDZjZjMyNDgyNTYwZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzEyM2VmYjNmMTdiNGNiZGYwOTQ4MDIyNTVlOTE4OTAwOGQyNDY2ODlhMjJhZTcwZDY1ZDY5NmZjMDMwNmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0216fffe3f604c11bd1fe89b62bb1756",
+      "statement": "行政規則與行政法院裁判只附在推論結果旁，不參與推論。",
+      "evidence": [
+        {
+          "resource": "repo://proto/envcite/canon/v1/reasoning.proto#L614-L618",
+          "version": "repo-lines-v1:sha256:04a3a658ebecbe58b19f101d7280d222a96d594eb382a9735f588aafceb3c62b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE3Yzk4MWVhNjk0ZjQ5ZGE2ODYxN2ZiZDNkOTI1ODk2MGYwZDY4ZjllYjg2YmZkZjFhNjgyZDJlZTEzM2NmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdjNTk5YzVjNjZhMzk2ZDcxY2Y2ZmYyODU3Mzc4MzY2ODE2MjNjOGU0OWI5ZmFlOTBmY2ZlODRlOWRhMDM4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzk2Y2NkMjE5OTk1YWI2ZTNkNWYwMTgyOTk2NTk1NDdjODNkYzdkOGYwMTE5ZTFkNGJmNTBkNGVmNjgzZmNjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTZmNGExMWYyZDM4MDZhNTdjNzBhMTViM2IyNjVlNTVhMzM5ZmVlYjA5ODZjYTgwMDJjZjE2Yzk1ODhmMzhkMCJ9"
+        },
+        {
+          "resource": "repo://proto/envcite/canon/v1/reasoning.proto#L648-L651",
+          "version": "repo-lines-v1:sha256:63c4d48f130ee8b5eece2fb7be6f9d008d67a2fa3ae9f1b93121e7dc0ac6007e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ0OTk5OTc2YWFjODgzMGE1MjgxMWY5Yjc3YTQwZTgxODkxZjhjYWQ1MjA0ZDhhOWMxN2M2OGJhNDI1ZTA0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkzOWNhMWUzNGE5ZWNiYWJjMDAwZGQxMThkZDAxNzJkYjg0ZTkyMjBhYjU3NTgwNWUxMzg2MDZiZjFmYzdhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkzNjhiYzRiZWVkZGU1OGYyMzYxMjE4OTEyNGE4YjZkYWRjODlhZDJlNzNhZDhkMGEyZmNjYzkyOTU3ODYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWIzN2MzMDE0ODYzMzBhYjg1NzI1Mjk1ODVhNTI1N2RiYmZmYjYxNWMzMjVlNzg0NzRmMmU4NTE3NGY5ODAxZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9a51d95d51f4e59951f617745324772",
+      "statement": "精排單批上限 30、不重試、共用時間預算，失敗或名額滿時退回原次序且不設 rerank_score，函釋條文可補回。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/endpoints/search.py#L148-L196",
+          "version": "repo-lines-v1:sha256:ba32a3ea2fe3902ca2ebcec9c2861e66d42b6aa9460d756f2f34cc48a24cf395:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MWJhNGZiMWE2YmNkOWMxZjc5NWFiMmNiYjYxZjMyNTM3YTAyY2U3NmMwZmZlYzVmMjA2NzVhM2NjMTU0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNTg3NTQ3NDk3ZjQ4YTgyY2U5ZmIwYmFlZDExOGU5MDE5ODRiZWM5NWUzYTVjZTZmNTAxOGFkNGRmOGM1NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNTk5NGEzZDA4Zjk0ODQ0MmMxNWIxMDQwZWEwOWI3MjY3YTQ5OThkZmE3NzhiYTVlMzY5YTRkMzNlYTY0YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ZTY3NzZhNjA1ZGFjY2Y3NWE2N2RlMTRmNDhmMGEwNDdkZGVhNGI0N2E2ZTYzMWZiZmVlOTM4YmE1N2E0YjcifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/reranking.py#L26-L30",
+          "version": "repo-lines-v1:sha256:5ad6312ad6e5e0d150e5fa3d202e74c474f500c4b0e3e5ea362f3a0708b1c117:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk2OWI5MjY1N2ViZjI1N2YxMzczNGRmMDg4MDM2M2NkOGE3MTA2OWE3OWU4MWMyNzU5OWZiMjU1YzI4NTg5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA0NWE3MDRlYjM5Y2U1OGZkNzUxMzgwNDkwMDc5OWRkNDNkM2VkNWM5ZmIyMWZkN2VjNDUwZDFiNjViMGE0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQ2NjExODVhYjFmYzFlZGFkYTc3ZGVlMzg2ZmIxOTIyYmQxOWI4NGU4MGQxZjg3YjM5ODY4ODljMmQ2MjRhNiJ9"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/reranking.py#L67-L86",
+          "version": "repo-lines-v1:sha256:0ec27f9f7681523b1d0725bb7733583a8ac6f5cfdcdae8bc930956740f46ecd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MGJlN2ZhNDc3YzMyMTAxNDA0NzIzOWI0NjZjYjBlYTVhZjBhOTUyZWY0MzBlZmNmOTA4Zjk3MDczYzE5NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNTg3NTQ3NDk3ZjQ4YTgyY2U5ZmIwYmFlZDExOGU5MDE5ODRiZWM5NWUzYTVjZTZmNTAxOGFkNGRmOGM1NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkODAwMDc3OGE4YTc5NzQ0YjczZTg0ZDk3OWNlZmNhNDljODA1ZTZkOTE3OGIwOGY0NzhjM2UxNTA5YzJlOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNzAwMmM2Nzc1YWE4MzYzYTcyNTE2OTlmODcyYjUzYTc1NTAyYTJkYzMxMjUwMWQ3MTgzZDRlMjg1OTNlNGMifQ"
+        },
+        {
+          "resource": "repo://services/canon/src/canon/settings.py#L68-L71",
+          "version": "repo-lines-v1:sha256:fd731bb590270ed0edaa4eecd083345c142ce4e8f501ae25b5b0dbe3c783fb21:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODAwYTY2N2Q2YmJiZWI1NDc2YzI5YjdlMDcxMGQyN2ZkYjAwMWJkODhiZjk0ZGM2MmEzMWYyNTg5NTYzNDMzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM2ZDU3N2Q2MGM0NmE1MWFmYmZhNGJhMmMyZjZhM2Q4NTZjODJiZWI2M2I2YTg3NWFkOTdkN2U4NmQyNmQ0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc0YWFkZGU0N2IwODZlODIyZmQxNjVmNGMyMDdlMGE0ZTM1ZjU5MDExMmMyM2RhNDljMGJhNjIxZDA0ODMyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk1OGQ4NWU3ZjA3ZTkxMDZkZTk5OGYyZmNjYTk0ZTQ5MDhiZDVhNjk3OGZjNTkxNmVkMjY3Mjc4ZjBiNzhlOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_babd6ccaf7154ba1b212fd12a12da714",
+      "statement": "搜尋日誌只記查詢字數。",
+      "evidence": [
+        {
+          "resource": "repo://services/canon/src/canon/endpoints/search.py#L71-L71",
+          "version": "repo-lines-v1:sha256:7bcd61e5e339d2872ee7d50fc49f2f5ec3cd790538722b6409341b6e1b987aff:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JjZDYxZTVlMzM5ZDI4NzJlZTdkNTBmYzQ5ZjJmNWVjM2NkNzkwNTM4NzIyYjY0MDkzNDFiNmUxYjk4N2FmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JjZDYxZTVlMzM5ZDI4NzJlZTdkNTBmYzQ5ZjJmNWVjM2NkNzkwNTM4NzIyYjY0MDkzNDFiNmUxYjk4N2FmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUwYzNjZWM4MWQzODVhNDdhNDFmYWYwOTkwNzM5OTlkZWYzMDU0MWU3MWI3ODliOWZkM2YxZWY4ZDAwMjE2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTVhZjQzZjViZjI0OTdmYjYwYWZkNjFlNzk3ZjMxYjdmZDc5MDNjNWJmNWI1ZWZjNjYwNThjM2M2ZjM5OWU5YSJ9"
+        },
+        {
+          "resource": "repo://services/canon/tests/test_search.py#L93-L105",
+          "version": "repo-lines-v1:sha256:893ad462ada1365263a8a84d1809f35554c6bc8abdd40bb20c55314085c722a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZTM5ZTFiZGFjOGRmY2JjNzJiNDg4MTAyNTRmMjA1YmE2NTZkYzIzZDc1ZGFlZTM0ZGRjMzRkNzUzMWI3ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNDNhOTVhZmQ2ZTI5ZTBiZjBlY2YyMjY4OGJmZjE5NTU3ODdkMDI1MTVjNTg1NDQyOGRlNzc0NjExYzRmYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjNWZlMTdjZmNmM2U4OGRhNzc1MzMyNjMyYWM5OWM3YmQ3OTI0NjQzNTczZjVjNTgzM2JkOWJhYTk4ZDAwYzEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:81d051b45e85f22877a885b399a463d3896f1366af9e9b3f611f94ca9b77a088",
+  "claims": [
+    {
+      "id": "claim_dbc6e862671f4f4e9b99aa3847f08388",
+      "statement": "接地經 platform、consult、canon SearchArticles，由 consult 指派代號並判定可答性。",
+      "evidence": [
+        {
+          "resource": "repo://proto/README.md#L70-L94",
+          "version": "repo-lines-v1:sha256:544d8be7e7edca9db6a4b365f744f4fbad0442990966042e3a76b2f1232743c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMzdkMjVlM2FiMDEzMDNhMDhjOTExNzJjYjQ1YjcxMjA0OWEyZmRhZDcxNjcyZDMzMWIyODUyOTIwMTE5OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMzdiN2M0YzIwNDlhN2JjMWMyOWI4NTU4MzgzNmVkY2RmNDI3ZjhkYWU0MzllMjBlNDU2MWM2YzUxNWY0NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5M2QwY2Q0YzQwMTZlZjY5MWNjODVkMjk1ZWNiNGNhZGMxYzFjZjI0MThmZjY4YTYwYzY3MGU5MjBhNTlkZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMDNhNDIyYjI3YWE1OTg1YzQ0M2M4NzYwYzQ2MTc1N2I5NjRkODA1ZTUyNmFmMjlmMmFmOGIyMmNmYjEyYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_317dcd5d658e47c0a64917760e668f26",
+      "statement": "GroundResponse 恰設 evidence 或 refused，拒答不是錯誤；證據最多 8 筆，含 code、iri、label、text 與信心度。",
+      "evidence": [
+        {
+          "resource": "repo://proto/envcite/consult/v3/consult.proto#L38-L107",
+          "version": "repo-lines-v1:sha256:48674d88dc8f91a7baa34b548d84007c6955155b8a0836ca0dbce205ba7a0856:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNjAwZjIyMjgyYWIxZjkwNWFlOGU4YjRhODVmMDJiMGE0NjFmM2NjNjllOGFiOWZjZjE4MWNkYjZkYzQ1YWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZDAxZDFhNmYwNjllM2Y5YTIxN2E2N2NkMDk1MmViMTQ2ZTUyOWI4ZWVmODMxNTBiN2NiOTFjMzQxZTViMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f259b6797b9465cb154a76d54718866",
+      "statement": "REST 將證據對映為 authorities 與 direct/indirect，拒答原因對映為四個字串。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Modules.Consult/ConsultEndpoints.cs#L141-L168",
+          "version": "repo-lines-v1:sha256:775b643cfa6d862dc4b651723d164491a3b42d2cf244ad92fef93a7a9fb9a4dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZTc1MzRmZjAyMjU4MjViYThlNzNjODBhODA1N2VkNTA0MDQ3ZmNlNzMwZWVmOTQwMmQ1N2VkZDhlMjEwMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZmZkMjYxMWE2M2M3N2Y2OTY0N2MwMzQ1NzE1NDQ1YzcxZDZkOWE2MWMyOTU0ODdhN2NiNmYzM2U1YTBiZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMGIzNmFhNzRhNTliY2Y0YTg4MTg1ODM3ZjY1OGFmYWYzNjQ2ZWZmMmJiMTZjMzkyOGQwZTkzMzVlOTQ1ZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_664234c3b3bb4396bf27e0293ab5b3c7",
+      "statement": "REST 拒答回 200 並計量，輸入錯誤回 400、其餘上游失敗回 503。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Modules.Consult/ConsultEndpoints.cs#L98-L117",
+          "version": "repo-lines-v1:sha256:987c48dfabe00bb1e5996b9dc4706eb60c5f4b59703a81178ad3e7dbef00dddc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYTNkOTZiMTgwYjA0NzJiMWExYmM2YTU5ZDE3MTk1Mzk3ZjA0MDQ0ODlkMTZlOTM2ZmIxNTQ2ODRlOGM1NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NmYxNTQ3ODYzZDE4NDcyYWE1MTdlMWEzZThhMmI1NmQwMGEwZDVjOTI4MjI2NmZjMzkyYTRiNzdlZGRkNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNzkyOWM4OTdjMGNhZDFiODM0ZTE1ZDhmOWQwMTVkNzdkMTkyMjQ4N2IwMTc0ZjQ5ZjBlZjhiYjlhMzQwOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5ZTNiNzhmZGZjMTgxOGViOTgxZTgwNGE2M2FmMGE1MTAyOGFjODgzNjQyOWRhMDA1ODk1NTNjNmNjMWQ2Y2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f7fa20e9c7a4bcebc2a5b3613887e31",
+      "statement": "呼叫端應傳原句、限制引用代號、剥除集合外代號且不持久化代號。",
+      "evidence": [
+        {
+          "resource": "repo://proto/README.md#L135-L153",
+          "version": "repo-lines-v1:sha256:0028dfdaadc1cabd67f49c0f5c2e8fc9e7af0e6b7ec109993af5b87e25639899:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNDcyOGNmYmUzNTVhNmNjMGM5YzQ4YzQ5ZjUyNTllYjhlODk4NTNiMTE0ZDQyNTJhZTVjMTYzZmYyMjU2M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MjE3MTVjMzdkM2I0NjAzNzhjNmU3ODQzYjgzMDU1OGQyNjRiZjFiNTBhMjg5NWFhYjVlN2EzNmI5NTIxMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYzllNmI4NWE2MmFmMWFhMDk0YTdmODNlOTdjMTg4MmRhMjkyOTZlZDA3NjlmNDI4NDRmZjhjZmE5MDdmNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZGJiNjAxMjE3NGMxZjVkZGFmMmRiM2JhNzU4OWExYjlkMWMxZWU4NWM0ZDE1Yzc1ZDA5NDAyY2MyMjQ3NDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad5978a888854521a59ac9845b608292",
+      "statement": "platform 的回答管線對追問以改寫句取證據，任一未知代號即作廢。",
+      "evidence": [
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Modules.Consult/GroundedAnswerer.cs#L116-L119",
+          "version": "repo-lines-v1:sha256:d1f1cae6f9a24d84859020c4a18a65fa83f952783c91c7e8676d79d3b9feeb5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVmZmM3MDRiYzBlY2UwYjE5NzU2NzI5OGNmYjc1MDQ0ZDUyNWIxZDZhY2JiZWI2YWI0NmEyMzVkYjg3MmJiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZkYzU1ZjVhZjNkY2RjMDYzZDg5MzZiZGZlZGE1MzQyYzllYmM3NjZhYzY3OWQwNDYzMjU4YTk0MmMxZThlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTEwMDE2NTRjMDkxODI1MzhlNjJmZDE4YWYzYWM4ZjcyYmFlYmRhNGJiN2ZiNDk5OTc1YzYyZjZiYmJjMzE0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY0MDgzNjdmY2E5Y2JjMWY3NTYzYTkxZDEwMDQ4YmM5YWE4YmJlNDNjYmY2ZTdjNWU1MWE1NzhjOGY3N2NhZCJ9"
+        },
+        {
+          "resource": "repo://services/platform/src/EnvCite.Platform.Modules.Consult/GroundedAnswerer.cs#L386-L394",
+          "version": "repo-lines-v1:sha256:970fdfe04fa4c61d8c90c0278324b30491273e2e7daf6b3b99173de52a368ef3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y5ODM5MGQwZTRmOGFjYmQ2OGExYjJmNTE3NjgzMDViMGY4ODk2ODUyZjc5ZDJhYWQ3ZjQ4ZWQ3ZjI1MDY0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM1OTdhNWYwZWMyMGE1NWQ4YmJiOTExYTk0OGU2MDhlYWY2ZGMxMWI5MWM5MGNiODU3NWQzMmFhOTQ1NzNjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDUwMzkzY2FlYjIyM2Q3Mjk2NDljZDUxNzRhNmFiODExMjFjY2IyYTk4ZTVhMmM0MDQ4MGNlNGM2Y2E4MWVmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6ff34fbcd4e4e0c8193030b4319d9ed",
+      "statement": "GroundingTests 涵蓋代號順序、下界、上限、拒答分流與信心度。",
+      "evidence": [
+        {
+          "resource": "repo://services/consult/tests/EnvCite.Consult.Tests/GroundingTests.cs#L28-L131",
+          "version": "repo-lines-v1:sha256:510bb56af0b363a6b309bad29b4f73593c8d6ed22f6ba65218e319826f57a168:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5MTJhZjFlYWU4MDQ4MzhlZGYyMTdlY2MyZmU5NWE5NDhjNWU0NWNiNzBlM2M4ZDcwMWJhZTA2YWI3ZTdkOWYzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYTFmYWRiMWI1N2YwMTU0YjhhMTg0YjE0ODhkYzY4NWIxOWIwZmNjODE4ODlmNmJjNWY5MDBhNDE1MWFmYTliIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YjljZGE1N2I2NDVjNWZkYjMyNGQ5MWE4OWE1NzZhZmVmYjk3Y2E1ZGFhYTdlZWU5YzMxZDgxMGQzZjA2MjE0In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

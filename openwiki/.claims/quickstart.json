@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:70e697f387855c8483145a5de99c3554fa7b33e664e4bf0a35c0cc7e5df8c7bc",
+  "claims": [
+    {
+      "id": "claim_b2054e8f2e674fbcadd4a9358b8e14ee",
+      "statement": "EnvCite 將可引用材料收成封閉證據集，不足時拒答；服務與 libs、proto 的配置如目錄表。",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L7-L24",
+          "version": "repo-lines-v1:sha256:9656ec3d29a45339c5f5ba72f86085123855ec15e69298bf6987b053bb0a555f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZmQ1OGZkNDI3NjIzMGZmNTgxYmY4ODIwZTdiNzY1YzE0ODc0MzVmNzVmYmQxMDNjNTExZThkNDQyMmIxNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiOGRmZDEwMDYwZjQxMDI0YTNmYTJhN2JhNDRjYjU2NDIyNmQ4YWUwMjUzOTgyZDFmODRlYzM0ZGJhZjQ0NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNWNiMzk0NGVkNWJlN2ZiNGQ3ZDAxOWEzOTdkMzM3OTk1NWUzZmU0NWQwOTJiYmE1MTI1MTdjY2Q0MDE1NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViZDc2NzRlNGMyNTkxZWYwNTM5ZThiMzQ0ZDM1MjZiZDYxY2VkMjA0NDNlZDZmODIzOWI3MjZlM2MyMzkzNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cd3f27377be4484a22498d8873eb54b",
+      "statement": "外部用戶端只經 platform 進入，服務間走 gRPC。",
+      "evidence": [
+        {
+          "resource": "repo://proto/README.md#L66-L66",
+          "version": "repo-lines-v1:sha256:7497c8c2a17dc40b40fa0053781bc81659d4ee35708f401afe1bdbfb6efa8adb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ5N2M4YzJhMTdkYzQwYjQwZmEwMDUzNzgxYmM4MTY1OWQ0ZWUzNTcwOGY0MDFhZmUxYmRiZmI2ZWZhOGFkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQ5N2M4YzJhMTdkYzQwYjQwZmEwMDUzNzgxYmM4MTY1OWQ0ZWUzNTcwOGY0MDFhZmUxYmRiZmI2ZWZhOGFkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE0ZDE1NjAzNjNjNTU4MzJlNDk2M2UwYzJmYjg0YjI3NzNmYzQ2ODAwMmY4ZWZhMDI5YzVjNWRmYWFlMDBkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkzZDBjZDRjNDAxNmVmNjkxY2M4NWQyOTVlY2I0Y2FkYzFjMWNmMjQxOGZmNjhhNjBjNjcwZTkyMGE1OWRmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e37b6b3193734921ad04380ff1996a3b",
+      "statement": "各服務的測試、lint、型別檢查指令如表。",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md#L269-L275",
+          "version": "repo-lines-v1:sha256:e208dceaf1194eb5ec1ea55291ff53c675e7c4fb3477e65cf494a79751a123aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2YmViNWM3MGU2YjVmMjVlZDgzNTI5YWRhMWFjNjA2Mjc0MzhkYTJjNTY0Y2E0NTEwMWZmZjIzMmMyOTIyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQyMjllMGIzY2FkYWM1ZWVjY2QxOWZkOTFlMmY2Njk4YzU2NTM5ZWU0NGMxZWViNjkwZDgyMzg1ZDY3NDdiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI3MTc3ZjY2OWE1MThkMWJlYmEwZjU4ZTQ3MTczZTJkZjNkNWMzYmYxOThmODI5NjdlMzhlMGVmNzQ1ODc2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M2Y2EzYmUwNjUzYTg2MDYxZWMzOGNkZjI0MmVjNjFiY2JhYzM0NjA5NmY2N2ViZWRlMmJlNTU4NGI2NTViYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfd33c1d6290409f9a425757fb1c51aa",
+      "statement": "本機以 wt canon、wt consult、wt platform 啟動，canon 先啟動。",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md#L129-L140",
+          "version": "repo-lines-v1:sha256:ad6612a28bedbc1fdde70e6662f8327d4226b40dffa872ed338fdf17d61b3751:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNGJlZWY3NDZhNmZlMzIzMTNmNmU3NzFkODYxOTE5MjhhMGVlYWM1ZTRiNjg1YzgwZjk4NmJhYTRlYThiZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OTZmNmI5MzNkNmJhMDE4ODQ2NmY0MGVkOWFhMDY5YTNhZTU5YTZjYTA2MmZhN2RhNGQ4YzIxMzhjN2JjNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MzNkZWEyNWVhMjEwYmY3ODUxMWNkNzEwNGFkYzZiMDVmMzYzMjdkYmMxNDVjMzFmYjVmNDEyZTM0ZTljMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ZWNiMWNkMTBjNjkxMjJiZDUyZDRkMmQxMjc2MGNkYjQ5ODY3MTcwNzNlMmM1ZjgxY2IyYzQ0MzJmODRlODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24c212b06c5d425d901159a5ec498d19",
+      "statement": "main 受保護，變更經 pull request 合併。",
+      "evidence": [
+        {
+          "resource": "repo://CONTRIBUTING.md#L291-L292",
+          "version": "repo-lines-v1:sha256:bac874c61b44d281f394309dabcf319319df56ab5d603e78d10d5da2964773df:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTEwODNkY2Y4NjFjZGMyYTUwOTg3YjYyNGUyYTZkMjc4OTdmZWM1MWFlMmExNTZjYTU0ZjBmMTA0Yzk2NTdjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTlmZWExMDk3YzEyYTFmZDhlMmZlYzdlNDQ5YzZiNGM0Zjk5MWM2MzUxMTU4MDQ2Mjc0NDYzOTE3OTVkODVkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAxMWFjMTQ4ODc1ODM0ZjEzZTlkZmQ1OWU3MTlkMWQ1YWE0MDE1NmE1ZDIxZjg2YmRkOThmOTFkYjgyYmQzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RiY2I0YWJjN2JjZTdmOTQ1NGRiODhkNGIxMjg4YTllMGQwZmYyZjJjZjc1NDczYzJmZmRhY2JjMThkNzY3ZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T05:05:43.693Z"
+  }
+}

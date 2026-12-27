@@ -1,0 +1,51 @@
+# 機密與本機設定
+.env
+.env.*
+!.env.example
+CREDENTIALS*
+judicial.local.json
+*.pem
+*.key
+*.pfx
+appsettings.*.local.json
+
+# 建置產物、快取與依賴
+bin/
+obj/
+artifacts/
+TestResults/
+.nuget/
+__pycache__/
+*.py[cod]
+.venv/
+.uv-cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+coverage.xml
+report.xml
+node_modules/
+e2e-shots/
+
+# 鎖檔與本機工具索引
+uv.lock
+skills-lock.json
+.codegraph/
+.serena/
+.claude/worktrees/
+.claude/settings.local.json
+.claude/agent-memory-local/
+
+# 大型第三方前端壓縮檔與靜態二進位
+services/platform/src/EnvCite.Platform.Web/wwwroot/design/mermaid.min.js
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+*.woff
+*.woff2
+*.ttf
+*.pdf
+*.zip
