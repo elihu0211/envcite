@@ -22,7 +22,7 @@ metadata:
 3. 去掉 `--dry-run` 寫入。`--install` 只改派發器自己那一條，其他掛鉤原樣保留；手接的、直接呼叫某個技能 `scripts/hook.py` 的指令要刪掉，否則同一項檢查跑兩次。
 4. `--status` 確認沒有「還沒接」與「不是最新」，改一個檔案實際觸發一次，提交改動。
 
-所有專案都要的檢查（宣告了 `user_args` 的技能）裝在家目錄：從 `~/.agents/skills/` 那一份跑 `--install --user`。專案自己的派發器也有同一個技能時，家目錄那一份讓開，不會跑兩次。
+所有專案都要的檢查（宣告了 `user_args` 的技能）裝在家目錄：從 `~/.agents/skills/` 那一份跑 `--install --user`，目前只接 Claude Code。專案自己的派發器也有同一個技能時，家目錄那一份讓開，不會跑兩次。
 
 ## 日常
 
@@ -32,18 +32,18 @@ metadata:
   ```json
   {
     "skip": ["structure-docs", "build-deck:post_tool"],
-    "enable": ["build-knowledge-book"],
+    "enable": ["build-obsidian-book"],
     "args": { "audit-obsidian-vault": ["--strict"] }
   }
   ```
-- **提交時與 CI 也檢查**：`--check` 不分宿主與事件，每個有檔案檢查的技能跑一次，任一個沒過就非零結束。`--staged` 查暫存區（含刪除），`--all` 查全部檔案，`--only <技能>` 只跑一個：
+- **提交時與 CI 也檢查**：`--check` 不分宿主與事件，每個有編輯後或收尾檢查的技能跑一次，任一個沒過就非零結束；`skip` 只關其中一個事件的技能照樣檢查。`--staged` 查暫存區（含刪除），`--all` 查全部檔案，`--only <技能>` 只跑一個：
 
   ```bash
   uv run --quiet --no-project .agents/skills/dispatch-skill-hooks/scripts/hook.py --check --staged
   uv run --quiet --no-project .agents/skills/dispatch-skill-hooks/scripts/hook.py --check --all
   ```
 
-  用 pre-commit 框架時，一條就涵蓋全部檔案檢查：
+  用 pre-commit 框架時，下面一條就涵蓋上述檢查，各技能自己的 pre-commit 條目不必再接。以下不在內，另接那個技能自己的腳本：只在寫入前檢查的技能（如 `name-files`）、編輯後不查而收尾才查的項目（如 `draw-layered-diagrams` 的 PNG 新鮮度）、vault 不在專案根的 `audit-obsidian-vault`。
 
   ```yaml
   repos:
@@ -55,23 +55,8 @@ metadata:
           language: system
           require_serial: true
   ```
-- **專案自己的檢查**：放成專案的本地技能（`.agents/skills/<名稱>/` 的 `host-hook.json` 與 `scripts/hook.py`），和裝來的技能走同一條路。
-- **沒有觸發**：依序看 `--status`、宿主有沒有信任這個資料夾（見 [references/hosts.md](references/hosts.md)）、工作階段是不是開在這個專案。
-
-## 替技能加上掛鉤
-
-寫 `scripts/hook.py`（用 `_hook_runtime` 讀輸入、回報結果）與一份 `host-hook.json`，只說要檢查什麼，不寫宿主：
-
-```json
-{
-  "hooks": [
-    { "event": "post_tool", "tool": "edit", "files": ["*.md"], "timeout_seconds": 120 },
-    { "event": "stop", "args": ["--stop"] }
-  ]
-}
-```
-
-欄位說明見 `scripts/hook.py` 開頭。時限只寫在 `timeout_seconds`：`hook.py` 用 `_hook_runtime` 的 `budget()` 取得剩下的秒數、用 `run_uv()` 執行檢查腳本，逾時或找不到 uv 都會交回原因，不必自己再定一個比它短的秒數。`--check` 一次查很多檔案，給的是上限 600 秒。
+- **專案自己的檢查**：放成專案的本地技能（`.agents/skills/<名稱>/` 的 `host-hook.json` 與 `scripts/hook.py`），和裝來的技能走同一條路。宣告格式見 [`scripts/manifest.py`](scripts/manifest.py) 開頭，讀輸入、時限與回報用 [`scripts/_hook_runtime.py`](scripts/_hook_runtime.py)。
+- **沒有觸發**：依序看 `--status`、宿主有沒有信任這個資料夾（見 [references/hosts.md](references/hosts.md)）、工作階段是不是開在這個專案。用 shell 重導向寫出的檔案不經過編輯工具，只有收尾時看得到。
 
 ## 驗證
 

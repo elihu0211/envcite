@@ -49,6 +49,7 @@ REPORT_ENV = "SKILL_HOOK_REPORT"
 DEADLINE_ENV = "SKILL_HOOK_DEADLINE"
 #: 秒；檢查要比期限早這麼久收工，才來得及把結果整理好交回去
 GRACE = 5.0
+DIRECT_LIMIT = 600  # 秒；直接執行（命令列、pre-commit）沒有派發器給的期限時的上限
 #: 子行程一律用 UTF-8 輸出，崩潰訊息也讀得回來（Windows 管線預設是地區編碼）
 UTF8_CHILD = {"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
 
@@ -84,17 +85,17 @@ def uv() -> str:
     return os.environ.get("UV") or "uv"
 
 
-def budget(requested: float | None = None, *, default: float) -> float:
+def budget(requested: float | None = None) -> float:
     """這次檢查可以用幾秒。
 
     由派發器執行時取它給的期限（技能在 `host-hook.json` 宣告的 `timeout_seconds`）再留 `GRACE` 秒收尾；
-    `requested`（命令列的 `--timeout`）只能再縮短。直接執行（命令列、pre-commit）沒有期限，用 `requested` 或 `default`。
+    `requested`（命令列的 `--timeout`）只能再縮短。直接執行時沒有期限，用 `requested` 或 `DIRECT_LIMIT`。
     """
     limit = requested
     with contextlib.suppress(KeyError, ValueError):
         remaining = float(os.environ[DEADLINE_ENV]) - time.time() - GRACE
         limit = remaining if limit is None else min(limit, remaining)
-    return max(1.0, default if limit is None else limit)
+    return max(1.0, DIRECT_LIMIT if limit is None else limit)
 
 
 @dataclass(frozen=True)

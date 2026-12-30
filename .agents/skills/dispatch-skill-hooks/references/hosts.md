@@ -21,7 +21,3 @@
 - **Grok Build**：有兩個介面。終端版（`grok`）讀 `.grok/hooks/*.json`，桌面版（原 Cursor）讀 `.cursor/hooks.json`，兩者預設都另外執行 `.claude/settings.json` 的掛鉤，所以不主動新建前兩個檔案。已經有的會維護；兩邊都有接線時只跑它自己那一條。終端版關掉 Claude 相容（`[compat.claude] hooks = false`）時用 `--host grok` 另接。終端版的專案掛鉤要先信任資料夾（`/hooks-trust`）才會執行，桌面版沒有這一步。終端版開了 `[features] cursor_hook_entries`（預設關）也會執行 `.cursor/hooks.json` 的收尾掛鉤；`.claude/settings.json` 也接了時，同一項收尾檢查會跑兩次。
 - **Gemini CLI**：2026-06-18 起不再服務免費與 Google AI Pro／Ultra 使用者，這些人改用 Antigravity CLI；Gemini Code Assist Standard／Enterprise 與付費 API key 不受影響（[公告](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)）。
 - **Antigravity CLI**：掛鉤逾時或結束碼非零一律放行。沒有工作階段結束事件。一個掛鉤要求續跑後，排在它後面的收尾掛鉤這次不執行。通過與執行環境問題沒有欄位可以告訴使用者，只進宿主的 log。
-
-## 新增宿主
-
-協定和現有的相同時，在 `_hook_runtime.toml` 加一段就好；輸入或輸出格式不同才需要在 `_hook_runtime.py` 加一種 adapter。這兩份是共用模組的副本，改來源那一份再同步。
