@@ -1,8 +1,8 @@
 {
   "skills": {
     "dispatch-skill-hooks": {
-      "commit": "0c0fd0c03446d428075cafe170b7ff39a2d36dda",
-      "computedHash": "9ac9c243a5b81af1560c4773120326dc7a07c215db4346dfdabec9e78004def7",
+      "commit": "7b3323cb4eca3c135e5745b0045d3b1705e6feee",
+      "computedHash": "4600b25213e2a5dda164179b924b56d16da117ffbe31a4dd6e791b3f9052ca8b",
       "skillPath": "skills/dispatch-skill-hooks/SKILL.md",
       "source": "elihu0211/agent-skills",
       "sourceType": "github"
