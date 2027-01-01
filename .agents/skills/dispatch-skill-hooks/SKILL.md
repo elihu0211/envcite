@@ -27,13 +27,14 @@ metadata:
 ## 日常
 
 - **新增、移除、升級技能**：不用改宿主設定。技能宣告了原本沒有的事件或工具種類，或派發器升級後寫法變了（宿主改了工具名、時限）時，`--status` 會指出，再跑一次 `--install`。
-- **停用、啟用與專案參數**：改 `.agents/dispatch-hooks.json`。`skip` 的條目是 `技能`、`技能:事件` 或 `技能:事件:宿主`；預設不執行的技能（`--status` 顯示停用、宣告有 `opt_in`）列進 `enable` 才跑。這個專案要多帶的參數寫 `args`，附加在該技能每個事件的參數後面；列到的技能找不到時，全量檢查會失敗。
+- **停用、啟用與專案參數**：改 `.agents/dispatch-hooks.json`。`skip` 的條目是 `技能`、`技能:事件` 或 `技能:事件:宿主`；預設不執行的技能（`--status` 顯示停用、宣告有 `opt_in`）列進 `enable` 才跑。這個專案要多帶的參數寫 `args`，附加在該技能每個事件的參數後面；列到的技能找不到時，全量檢查會失敗。單獨檢查一定不過的檔案（如專案範本）寫 `exclude`（技能 → 相對專案根的樣式，`*` 跨目錄）：全量檢查不交給該技能，編輯時只碰到這些檔案就不啟動；收尾檢查自己依 git 挑檔，不受影響。
 
   ```json
   {
     "skip": ["structure-docs", "build-deck:post_tool"],
     "enable": ["build-obsidian-book"],
-    "args": { "audit-obsidian-vault": ["--strict"] }
+    "args": { "audit-obsidian-vault": ["--strict"] },
+    "exclude": { "build-quarto-docs": ["tools/template/*"] }
   }
   ```
 - **提交時與 CI 也檢查**：`--check` 不分宿主與事件，每個有編輯後或收尾檢查的技能跑一次，任一個沒過就非零結束；`skip` 只關其中一個事件的技能照樣檢查。`--staged` 查暫存區（含刪除），`--all` 查全部檔案，`--only <技能>` 只跑一個。`skills-lock.json` 列的技能副本不交給有編輯後掛鉤的檢查（附的範本與錯誤樣本由來源 repo 檢查），專案自己寫的技能照常檢查：

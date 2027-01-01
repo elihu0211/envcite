@@ -113,6 +113,9 @@ def dispatch(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as e:
         return hr.emit_env(ctx, f"讀不了 {CONFIG.name}，這次不分派：{e}")
     todo = [switches.apply(h) for h in hooks if h.event == args.event and switches.on(h, host, wiring) and h.applies(ctx)]
+    if ctx.files:  # 這次碰到的檔案全被專案排除，就不啟動
+        names = [project_path(str(f)) for f in ctx.files]
+        todo = [h for h in todo if switches.keep(h.skill, names)]
     if user_layer() and host in hr.hosts():
         todo = [h for h in todo if not project_covers(ctx.project_root, h.skill, host, h.event)]
     results = [("warn", line) for line in [*broken, *switches.missing()]]
@@ -229,7 +232,7 @@ def check(args: argparse.Namespace) -> int:
         return 0
     own = own_files(files)
     with ThreadPoolExecutor(len(todo)) as pool:  # 收尾檢查看整個專案，不靠清單挑檔，清單濾空了也要跑
-        results = list(pool.map(lambda h: check_one(h, files if h.event == "stop" else own), todo))
+        results = list(pool.map(lambda h: check_one(h, switches.keep(h.skill, files if h.event == "stop" else own)), todo))
     for skill, passed, output in results:
         print(f"{'✓' if passed else '✗'} {skill}")
         if not passed:

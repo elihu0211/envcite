@@ -580,3 +580,14 @@ def test_full_check_follows_host_links_to_installed_copies(project):
         pytest.skip("這台機器不能建立軟連結")
     call(project, "--check", "--only", "alpha", "--files", ".claude/skills/alpha", "a.yml")
     assert ran(project, "alpha") == ["--adapter plain --files a.yml"]
+
+
+def test_project_exclude_drops_files_for_that_skill_only(project):
+    """專案範本這類單獨檢查一定不過的檔案，由專案逐技能排除；其他技能照查。"""
+    switches(project, exclude={"alpha": ["tools/template/*"]})
+    call(project, "--check", "--files", "tools/template/course/bad.yml", "a.yml")
+    assert ran(project, "alpha") == ["--adapter plain --files a.yml"]
+    assert ran(project, "beta") == ["--adapter plain --files tools/template/course/bad.yml a.yml"]
+    # 編輯時：只碰到排除的檔案就不啟動
+    call(project, "--adapter", "claude", payload=edit(project, "tools/template/x.yml"))
+    assert len(ran(project, "alpha")) == 1 and len(ran(project, "beta")) == 2
