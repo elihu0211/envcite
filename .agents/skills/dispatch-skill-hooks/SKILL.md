@@ -36,7 +36,7 @@ metadata:
     "args": { "audit-obsidian-vault": ["--strict"] }
   }
   ```
-- **提交時與 CI 也檢查**：`--check` 不分宿主與事件，每個有編輯後或收尾檢查的技能跑一次，任一個沒過就非零結束；`skip` 只關其中一個事件的技能照樣檢查。`--staged` 查暫存區（含刪除），`--all` 查全部檔案，`--only <技能>` 只跑一個：
+- **提交時與 CI 也檢查**：`--check` 不分宿主與事件，每個有編輯後或收尾檢查的技能跑一次，任一個沒過就非零結束；`skip` 只關其中一個事件的技能照樣檢查。`--staged` 查暫存區（含刪除），`--all` 查全部檔案，`--only <技能>` 只跑一個。`skills-lock.json` 列的技能副本不交給有編輯後掛鉤的檢查（附的範本與錯誤樣本由來源 repo 檢查），專案自己寫的技能照常檢查：
 
   ```bash
   uv run --quiet --no-project .agents/skills/dispatch-skill-hooks/scripts/hook.py --check --staged
