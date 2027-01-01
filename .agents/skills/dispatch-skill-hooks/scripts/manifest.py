@@ -14,7 +14,8 @@
 
 宿主的設定檔、事件名、工具名與逾時單位在 _hook_runtime.toml。
 專案的開關是 `.agents/dispatch-hooks.json`：`skip` 停用（`技能`、`技能:事件` 或 `技能:事件:宿主`），`enable` 啟用 opt_in 的技能，
-`args`（技能 → 參數清單）附加在那個技能的參數後面。`args` 列到的技能同時是必須在場的宣告，找不到時 `--check` 失敗。
+`args`（技能 → 參數清單）附加在那個技能的參數後面；
+`exclude`（技能 → 樣式清單，相對專案根）讓那個技能不檢查符合的檔案。`args` 列到的技能同時是必須在場的宣告，找不到時 `--check` 失敗。
 """
 
 from __future__ import annotations
@@ -122,6 +123,7 @@ class Switches:
     skip: list[str] = field(default_factory=list)
     enable: list[str] = field(default_factory=list)
     args: dict[str, list[str]] = field(default_factory=dict)
+    exclude: dict[str, list[str]] = field(default_factory=dict)
     unknown: tuple[str, ...] = ()  # 不認得的鍵：不影響分派，只提醒
 
     @classmethod
@@ -132,17 +134,18 @@ class Switches:
         if not isinstance(data, dict):
             raise ValueError("最上層須是物件")  # noqa: TRY004 呼叫端統一接 ValueError
         lists = {key: data.pop(key) for key in ("skip", "enable") if key in data}
-        args = data.pop("args", {})
-        if not isinstance(args, dict):
-            raise ValueError("args 須是物件（技能 → 參數清單）")  # noqa: TRY004 呼叫端統一接 ValueError
-        for key, value in [*lists.items(), *((f"args.{k}", v) for k, v in args.items())]:
+        tables = {key: data.pop(key, {}) for key in ("args", "exclude")}
+        if bad := [key for key, value in tables.items() if not isinstance(value, dict)]:
+            raise ValueError(f"{bad[0]} 須是物件（技能 → 字串清單）")
+        nested = ((f"{key}.{k}", v) for key, table in tables.items() for k, v in table.items())
+        for key, value in [*lists.items(), *nested]:
             if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
                 raise ValueError(f"{key} 須為字串清單")
-        return cls(**lists, args=args, unknown=tuple(data))
+        return cls(**lists, **tables, unknown=tuple(data))
 
     def remind(self) -> None:
         if self.unknown:
-            print(f"{CONFIG.name} 有不認得的鍵，沒有作用：{', '.join(self.unknown)}（可用 skip、enable、args）", file=sys.stderr)
+            print(f"{CONFIG.name} 有不認得的鍵，沒有作用：{', '.join(self.unknown)}（可用 skip、enable、args、exclude）", file=sys.stderr)
 
     def missing(self) -> list[str]:
         """`args` 列到卻不在場的技能。不回報的話，那項檢查和它的參數會默默消失。"""
@@ -154,6 +157,11 @@ class Switches:
 
     def apply(self, hook: Hook) -> Hook:
         return replace(hook, args=(*hook.args, *self.args.get(hook.skill, ())))
+
+    def keep(self, skill: str, files: list[str]) -> list[str]:
+        """拿掉專案替這個技能排除的檔案；`files` 是相對專案根、以 `/` 分隔的路徑。"""
+        globs = self.exclude.get(skill, ())
+        return [name for name in files if not any(fnmatch.fnmatchcase(name, g) for g in globs)]
 
     def on(self, hook: Hook, *hosts: str) -> bool:
         if hook.opt_in and hook.skill not in self.enable:
