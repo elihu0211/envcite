@@ -16,6 +16,8 @@
     hook.py --check --all                                # 追蹤與未追蹤（未忽略）的全部檔案
     hook.py --check --staged [--only 技能]               # git 暫存區（含刪除）
 
+編輯類的全量檢查不看 skills-lock.json 列的技能副本；專案自己寫的技能照常檢查。
+
 管理：
     hook.py --install [--dry-run] [--host 代號] [--user]   接上派發器；只改自己那一條，其他掛鉤不動
     hook.py --status                                       列出技能掛鉤、是否啟用、哪些事件還沒接、接線是不是最新
@@ -27,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import json
 import os
 import subprocess
 import sys
@@ -168,6 +171,21 @@ def batches(files: list[str]) -> list[list[str]]:
     return found
 
 
+def own_files(files: list[str]) -> list[str]:
+    """拿掉裝來的技能副本（skills-lock.json 列的那些）：附的範本與錯誤樣本由來源 repo 檢查。"""
+    try:
+        names = json.loads((ROOT / "skills-lock.json").read_text(encoding="utf-8"))["skills"]
+        copies = [(SKILLS / name).resolve() for name in names]
+    except (OSError, ValueError, KeyError, TypeError):
+        return files  # 沒有或讀不了鎖定檔：寧可全部檢查
+
+    def copied(name: str) -> bool:
+        path = (ROOT / name).resolve()  # 宿主的逐技能軟連結（如 .claude/skills/<名稱>）指到的也是副本
+        return any(path.is_relative_to(copy) for copy in copies)
+
+    return [name for name in files if not copied(name)]
+
+
 def check_one(hook: Hook, files: list[str]) -> tuple[str, bool, str]:
     """回傳（技能, 是否通過, 沒通過時的輸出）。"""
     env = {k: v for k, v in os.environ.items() if k != hr.REPORT_ENV} | hr.UTF8_CHILD
@@ -209,8 +227,9 @@ def check(args: argparse.Namespace) -> int:
     print(f"檢查 {len(todo)} 個技能、{len(files)} 個檔案", flush=True)
     if not files:
         return 0
-    with ThreadPoolExecutor(len(todo)) as pool:
-        results = list(pool.map(lambda h: check_one(h, files), todo))
+    own = own_files(files)
+    with ThreadPoolExecutor(len(todo)) as pool:  # 收尾檢查看整個專案，不靠清單挑檔，清單濾空了也要跑
+        results = list(pool.map(lambda h: check_one(h, files if h.event == "stop" else own), todo))
     for skill, passed, output in results:
         print(f"{'✓' if passed else '✗'} {skill}")
         if not passed:

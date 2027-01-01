@@ -556,3 +556,27 @@ def test_check_splits_long_file_lists(project):
     assert done.returncode == 0, done.stdout + done.stderr
     runs = ran(project, "alpha")
     assert len(runs) > 1 and set(names) <= {word for line in runs for word in line.split()}
+
+
+def test_full_check_leaves_installed_skill_copies_to_their_source(project):
+    """skills-lock.json 裡的是裝來的副本，附的錯誤樣本不是專案的檔案；專案自己寫的技能照常檢查。"""
+    (project / "skills-lock.json").write_text(json.dumps({"skills": {"alpha": {}}}), encoding="utf-8")
+    declare(project / ".agents" / "skills" / "beta", [{"event": "stop"}])
+    vendored, local = ".agents/skills/alpha/assets/bad.yml", ".agents/skills/beta/bad.yml"
+    assert call(project, "--check", "--only", "alpha", "--files", vendored, local, "a.yml").returncode == 1
+    assert ran(project, "alpha") == [f"--adapter plain --files {local} a.yml"]
+    # 只剩副本時，編輯類檢查不啟動；收尾檢查看的是整個專案，照樣拿到原清單
+    assert call(project, "--check", "--files", vendored).returncode == 1
+    assert len(ran(project, "alpha")) == 1 and ran(project, "beta") == [f"--adapter plain --files {vendored}"]
+
+
+def test_full_check_follows_host_links_to_installed_copies(project):
+    (project / "skills-lock.json").write_text(json.dumps({"skills": {"alpha": {}}}), encoding="utf-8")
+    link = project / ".claude" / "skills" / "alpha"
+    link.parent.mkdir(parents=True)
+    try:
+        link.symlink_to(project / ".agents" / "skills" / "alpha", target_is_directory=True)
+    except OSError:
+        pytest.skip("這台機器不能建立軟連結")
+    call(project, "--check", "--only", "alpha", "--files", ".claude/skills/alpha", "a.yml")
+    assert ran(project, "alpha") == ["--adapter plain --files a.yml"]
